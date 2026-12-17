@@ -443,7 +443,7 @@ export function AudioStudioPopover({
               onClick={() => setActiveTab('voice')}
             >
               <IconMic size={13} />
-              <span>Giọng đọc</span>
+              <span>{s.uiLang === 'en' ? 'Voiceover' : 'Giọng đọc'}</span>
               {voiceBadgeText ? <span className="ap-tab-pill num">{voiceBadgeText}</span> : null}
             </button>
             <button
@@ -456,14 +456,14 @@ export function AudioStudioPopover({
               onClick={() => setActiveTab('bgm')}
             >
               <IconMusic size={13} />
-              <span>Nhạc nền</span>
+              <span>{s.uiLang === 'en' ? 'Music' : 'Nhạc nền'}</span>
               {bgmBadgeText ? <span className="ap-tab-pill num">{bgmBadgeText}</span> : null}
             </button>
           </div>
         ) : (
           <div className="ap-head-title">
             {curTab === 'voice' ? <IconMic size={14} /> : <IconMusic size={14} />}
-            <span>{curTab === 'voice' ? 'Giọng đọc (TTS)' : 'Nhạc nền (BGM)'}</span>
+            <span>{curTab === 'voice' ? (s.uiLang === 'en' ? 'Voiceover (TTS)' : 'Giọng đọc (TTS)') : (s.uiLang === 'en' ? 'Background Music (BGM)' : 'Nhạc nền (BGM)')}</span>
             {curTab === 'voice' && voiceBadgeText ? <span className="ap-tab-pill num">{voiceBadgeText}</span> : null}
             {curTab === 'bgm' ? (
               <span className="ap-tab-pill num">{bgmBadgeText || `${builtinTracks.length} có sẵn`}</span>
@@ -572,8 +572,8 @@ export function AudioStudioPopover({
                 >
                   <span className="ap-dropzone-icon"><IconUpload size={15} /></span>
                   <div className="ap-dropzone-text">
-                    <strong>Tải giọng đọc sẵn (VO)</strong>
-                    <span>MP3, WAV, M4A (≤ 50 MB) · Tối đa {maxVoSec}s — video tự khớp đúng độ dài file</span>
+                    <strong>{s.uiLang === 'en' ? 'Upload Custom Voiceover (VO)' : 'Tải giọng đọc sẵn (VO)'}</strong>
+                    <span>{s.uiLang === 'en' ? `MP3, WAV, M4A (<= 50 MB) · Max ${maxVoSec}s — video matches audio length` : `MP3, WAV, M4A (≤ 50 MB) · Tối đa ${maxVoSec}s — video tự khớp đúng độ dài file`}</span>
                   </div>
                   <button
                     type="button"
@@ -581,12 +581,12 @@ export function AudioStudioPopover({
                     disabled={!!s.busy || !!s.customVoUploading}
                     onClick={() => onPickUploadVo?.()}
                   >
-                    Chọn file
+                    {s.uiLang === 'en' ? 'Choose file' : 'Chọn file'}
                   </button>
                 </div>
-                <div className="ap-upload-guide" role="note" aria-label="Lưu ý tải giọng đọc">
-                  <span>• <strong>Khuyên dùng:</strong> giọng đọc sạch, ít tạp âm, câu gọn gàng (tối đa <strong>120s</strong>).</span>
-                  <span>• <strong>Nếu file có sẵn nhạc nền:</strong> hệ thống tự nhận diện BPM và tắt nhạc AI để tránh chồng âm.</span>
+                <div className="ap-upload-guide" role="note" aria-label={s.uiLang === 'en' ? 'Voice upload guide' : 'Lưu ý tải giọng đọc'}>
+                  <span>• <strong>{s.uiLang === 'en' ? 'Recommended:' : 'Khuyên dùng:'}</strong> {s.uiLang === 'en' ? 'clean speech with low noise, up to ' : 'giọng đọc sạch, ít tạp âm, câu gọn gàng (tối đa '}<strong>120s</strong>{s.uiLang === 'en' ? '.' : ').'}</span>
+                  <span>• <strong>{s.uiLang === 'en' ? 'If audio includes music:' : 'Nếu file có sẵn nhạc nền:'}</strong> {s.uiLang === 'en' ? 'BPM is auto-detected and AI BGM is muted to avoid clashing.' : 'hệ thống tự nhận diện BPM và tắt nhạc AI để tránh chồng âm.'}</span>
                 </div>
               </>
             )}
@@ -601,11 +601,11 @@ export function AudioStudioPopover({
                 className="vp-search-input"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Tìm giọng đọc AI (tên, vùng miền, phong cách)..."
-                aria-label="Tìm giọng đọc AI"
+                placeholder={s.uiLang === 'en' ? 'Search AI voices (name, accent, style)...' : 'Tìm giọng đọc AI (tên, vùng miền, phong cách)...'}
+                aria-label={s.uiLang === 'en' ? 'Search AI voices' : 'Tìm giọng đọc AI'}
               />
               {query ? (
-                <button type="button" className="vp-search-clear" aria-label="Xóa từ khóa" onClick={() => setQuery('')}>
+                <button type="button" className="vp-search-clear" aria-label={s.uiLang === 'en' ? 'Clear search' : 'Xóa từ khóa'} onClick={() => setQuery('')}>
                   ×
                 </button>
               ) : null}
@@ -613,30 +613,30 @@ export function AudioStudioPopover({
             <VoiceLanguagePills view={view} languageFilter={languageFilter} onChangeLanguage={next => { setLanguageFilter(next); setRegionFilter('all'); }} />
             <VoiceProviderPills view={view} providerFilter={providerFilter} onChangeProvider={setProviderFilter} />
             <div className="vp-filter-row">
-              <div className="vp-filter-group" role="group" aria-label="Lọc theo giới tính">
+              <div className="vp-filter-group" role="group" aria-label={s.uiLang === 'en' ? 'Filter by gender' : 'Lọc theo giới tính'}>
                 <button type="button" className={`vp-pill${genderFilter === 'all' ? ' is-active' : ''}`} onClick={() => setGenderFilter('all')}>
-                  Tất cả
+                  {s.uiLang === 'en' ? 'All' : 'Tất cả'}
                 </button>
                 {baseGroups.female.length ? (
                   <button type="button" className={`vp-pill${genderFilter === 'female' ? ' is-active' : ''}`} onClick={() => setGenderFilter('female')}>
-                    Nữ ({baseGroups.female.length})
+                    {s.uiLang === 'en' ? 'Female' : 'Nữ'} ({baseGroups.female.length})
                   </button>
                 ) : null}
                 {baseGroups.male.length ? (
                   <button type="button" className={`vp-pill${genderFilter === 'male' ? ' is-active' : ''}`} onClick={() => setGenderFilter('male')}>
-                    Nam ({baseGroups.male.length})
+                    {s.uiLang === 'en' ? 'Male' : 'Nam'} ({baseGroups.male.length})
                   </button>
                 ) : null}
                 {baseGroups.other.length ? (
                   <button type="button" className={`vp-pill${genderFilter === 'other' ? ' is-active' : ''}`} onClick={() => setGenderFilter('other')}>
-                    Khác ({baseGroups.other.length})
+                    {s.uiLang === 'en' ? 'Other' : 'Khác'} ({baseGroups.other.length})
                   </button>
                 ) : null}
               </div>
               {regions.length > 1 ? (
-                <div className="vp-filter-group" role="group" aria-label="Lọc theo vùng miền">
+                <div className="vp-filter-group" role="group" aria-label={s.uiLang === 'en' ? 'Filter by region' : 'Lọc theo vùng miền'}>
                   <button type="button" className={`vp-pill${regionFilter === 'all' ? ' is-active' : ''}`} onClick={() => setRegionFilter('all')}>
-                    Mọi vùng
+                    {s.uiLang === 'en' ? 'All regions' : 'Mọi vùng'}
                   </button>
                   {regions.map(reg => (
                     <button
@@ -657,8 +657,8 @@ export function AudioStudioPopover({
             <div className="vp-special-row">
               <div className={`vp-special-card${!activeCustomVo && voiceValue === '' ? ' is-selected' : ''}`}>
                 <button type="button" className="vp-special-pick" onClick={() => pickVoiceAndClose('')}>
-                  <strong>Mặc định ({defVoice})</strong>
-                  <span>Giọng chuẩn hệ thống</span>
+                  <strong>{s.uiLang === 'en' ? `Default (${defVoice})` : `Mặc định (${defVoice})`}</strong>
+                  <span>{s.uiLang === 'en' ? 'System default voice' : 'Giọng chuẩn hệ thống'}</span>
                 </button>
                 {renderVoicePlay(defVoice, `mặc định ${defVoice}`)}
               </div>
@@ -992,15 +992,15 @@ export function VoiceStudioTrigger({
   const isCustomVo = Boolean(activeCustomVo && voiceValue !== 'none');
   const pickedVoice = (s.ttsVoices || []).find(v => v.id === voiceValue);
   const voiceLabel = isCustomVo
-    ? (activeCustomVo.originalName || 'VO tải lên')
+    ? (activeCustomVo.originalName || (s.uiLang === 'en' ? 'Custom VO' : 'VO tải lên'))
     : voiceValue === 'none'
-      ? 'Không thoại'
+      ? (s.uiLang === 'en' ? 'No Voice' : 'Không thoại')
       : (pickedVoice?.name || voiceValue || defVoice);
 
   const displayLabel = s.customVoUploading
-    ? `Đang tải VO ${s.customVoUploadPct || 0}%`
+    ? `${s.uiLang === 'en' ? 'Uploading VO' : 'Đang tải VO'} ${s.customVoUploadPct || 0}%`
     : voiceValue === 'none'
-      ? 'TTS: Không thoại'
+      ? (s.uiLang === 'en' ? 'TTS: No Voice' : 'TTS: Không thoại')
       : isCustomVo
         ? `VO: ${voiceLabel}`
         : `TTS: ${voiceLabel}`;
@@ -1085,17 +1085,22 @@ export function BgmStudioTrigger({
   const voBpm = Math.round(activeCustomVo?.rhythm?.bpm || 0);
   const isBgmOff = selectedBgm?.mode === 'none';
 
+  const isEnUi = s.uiLang === 'en';
   const bgmLabel = isBgmOff
-    ? 'Tắt'
+    ? (isEnUi ? 'Off' : 'Tắt')
     : hasExplicitBgm
-      ? (userMatch?.name || TRACK_LABELS[selectedBgm.id] || selectedBgm.name || MOOD_LABEL[builtinMatch?.mood] || selectedBgm.id || 'Nhạc riêng')
-      : (voHasEmbeddedMusic ? (voBpm ? `Theo VO (~${voBpm} BPM)` : 'Theo VO') : 'Tự động');
+      ? (userMatch?.name || TRACK_LABELS[selectedBgm.id] || selectedBgm.name || MOOD_LABEL[builtinMatch?.mood] || selectedBgm.id || (isEnUi ? 'Custom' : 'Nhạc riêng'))
+      : (voHasEmbeddedMusic ? (voBpm ? `${isEnUi ? 'From VO' : 'Theo VO'} (~${voBpm} BPM)` : (isEnUi ? 'From VO' : 'Theo VO')) : (isEnUi ? 'Auto' : 'Tự động'));
 
   const curSfxMode = s.sfxMode || s.meta?.sfxMode || 'auto';
-  const sfxTag = curSfxMode === 'off' ? ' · Tắt SFX' : curSfxMode === 'minimal' ? ' · Ít SFX' : '';
+  const sfxTag = curSfxMode === 'off'
+    ? (isEnUi ? ' · SFX Off' : ' · Tắt SFX')
+    : curSfxMode === 'minimal'
+      ? (isEnUi ? ' · Minimal SFX' : ' · Ít SFX')
+      : '';
   const displayLabel = s.bgmUploading
-    ? `Đang tải nhạc ${s.bgmUploadPct || 0}%`
-    : `Nhạc: ${bgmLabel}${sfxTag}`;
+    ? `${isEnUi ? 'Uploading music' : 'Đang tải nhạc'} ${s.bgmUploadPct || 0}%`
+    : `${isEnUi ? 'Music' : 'Nhạc'}: ${bgmLabel}${sfxTag}`;
 
   const tooltip = isBgmOff
     ? 'Nhạc nền đang TẮT — bấm để bật lại hoặc chọn bài từ thư viện'

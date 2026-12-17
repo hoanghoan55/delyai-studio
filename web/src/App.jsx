@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, getLastProjectsSync } from './api.mjs';
-import { useS, setS, reload, setDraftFor, selectProject, collectionFromUrl, projectFromUrl, openCollection, newVideoDraft, setView, refreshProjects, refreshBrandKits, openBrandKitModal, openSettingsModal, cancelAllActiveJobs, toggleTheme, setAccent, notify } from './state.mjs';
+import { useS, setS, reload, setDraftFor, selectProject, collectionFromUrl, projectFromUrl, openCollection, newVideoDraft, setView, refreshProjects, refreshBrandKits, openBrandKitModal, openSettingsModal, cancelAllActiveJobs, toggleTheme, setAccent, setUiLang, notify } from './state.mjs';
+import { useI18n } from './i18n.mjs';
 import { ACCEPT_MEDIA, MAX_PROJECT_MEDIA_BYTES, formatFileSize, readMediaFiles, revokeMediaItem } from './media-upload.mjs';
 import { SectionErrorBoundary } from './ErrorBoundary.jsx';
 import Sidebar from './Sidebar.jsx';
@@ -828,6 +829,7 @@ export default function App() {
     requestAnimationFrame(() => document.getElementById('msg')?.focus());
   };
 
+  const { isEn, tx } = useI18n();
   const theme = s.theme === 'dark' ? 'dark' : 'light';
   const accent = s.accent || 'minimal';
   return (<div className={'app' + (sheet ? ' sheet-open' : '') + (projects ? ' app-editorial-studio app-projects' : '') + (guide ? ' app-editorial-studio app-guide' : '') + (studioMode && !projects && !guide ? ` app-studio-editor app-editorial-studio studio-mobile-${mobilePane}${sidebarOpen ? ' is-sidebar-open' : ''}` : '') + (s.meta?.awaiting && !s.hasPreview ? ' app-awaiting' : '')} data-aud={s.aud} data-theme={theme} data-accent={accent} style={studioMode ? { '--studio-rail-width': `${layoutWidths.rail}px`, '--studio-canvas-width': `${layoutWidths.canvas}px` } : undefined}>
@@ -859,28 +861,28 @@ export default function App() {
         requestAnimationFrame(() => document.getElementById('msg')?.focus());
       };
       return (
-        <aside className="editorial-tool-rail" aria-label="Thanh công cụ nhanh">
+        <aside className="editorial-tool-rail" aria-label={tx('Thanh công cụ nhanh', 'Quick tools')}>
           <div className="editorial-rail-group">
             <button
               type="button"
               className={'editorial-rail-item is-folder' + (sidebarOpen ? ' active' : '')}
               onClick={() => setSidebarOpen(v => !v)}
-              title="Mở hoặc đóng danh sách dự án & video đã tạo"
-              aria-label="Dự án"
+              title={tx('Mở hoặc đóng danh sách dự án & video đã tạo', 'Toggle projects & videos list')}
+              aria-label={tx('Dự án', 'Projects')}
               aria-pressed={sidebarOpen}
             >
               <span className="editorial-rail-icon"><IconFolder size={16} /></span>
-              <span className="editorial-rail-label">Dự án</span>
+              <span className="editorial-rail-label">{tx('Dự án', 'Projects')}</span>
             </button>
             <button
               type="button"
               className="editorial-rail-item is-new"
               onClick={startFreshVideo}
-              title="Tạo một video mới ngay"
-              aria-label="Tạo mới"
+              title={tx('Tạo một video mới ngay', 'Create a new video')}
+              aria-label={tx('Tạo mới', 'New')}
             >
               <span className="editorial-rail-icon"><IconPlus size={16} /></span>
-              <span className="editorial-rail-label">Tạo mới</span>
+              <span className="editorial-rail-label">{tx('Tạo mới', 'New')}</span>
             </button>
           </div>
 
@@ -891,52 +893,52 @@ export default function App() {
               type="button"
               className={'editorial-rail-item' + ((rightTab === 'plan' || rightTab === 'chat') ? ' active' : '')}
               onClick={() => { setRightTab('plan'); requestAnimationFrame(() => document.getElementById('msg')?.focus()); }}
-              title="Trò chuyện cùng đội ngũ AI & Lập kế hoạch"
+              title={tx('Trò chuyện cùng đội ngũ AI & Lập kế hoạch', 'Chat with AI & Plan')}
               aria-label="Chat AI"
             >
               <span className="editorial-rail-icon"><IconSpark size={16} /></span>
-              <span className="editorial-rail-label">Chat AI</span>
+              <span className="editorial-rail-label">{tx('Chat AI', 'AI Chat')}</span>
             </button>
             <button
               type="button"
               className={'editorial-rail-item' + (rightTab === 'storyboard' ? ' active' : '')}
               onClick={() => setRightTab('storyboard')}
-              title="Xem kịch bản & danh sách phân cảnh"
-              aria-label="Kịch bản"
+              title={tx('Xem kịch bản & danh sách phân cảnh', 'View script & scene list')}
+              aria-label={tx('Kịch bản', 'Script')}
             >
               <span className="editorial-rail-icon"><IconFileText size={16} /></span>
-              <span className="editorial-rail-label">Kịch bản</span>
+              <span className="editorial-rail-label">{tx('Kịch bản', 'Script')}</span>
             </button>
             <button
               type="button"
               className={'editorial-rail-item' + (rightTab === 'assets' ? ' active' : '')}
               onClick={() => setRightTab('assets')}
-              title="Quản lý ảnh, video demo & tư liệu dự án"
-              aria-label="Tư liệu"
+              title={tx('Quản lý ảnh, video demo & tư liệu dự án', 'Manage images, clips & project assets')}
+              aria-label={tx('Tư liệu', 'Assets')}
             >
               <span className="editorial-rail-icon">
                 <IconFilm size={16} />
                 {assetCount > 0 ? <em className="editorial-rail-badge num">{assetCount}</em> : null}
               </span>
-              <span className="editorial-rail-label">Tư liệu</span>
+              <span className="editorial-rail-label">{tx('Tư liệu', 'Assets')}</span>
             </button>
             <button
               type="button"
               className={'editorial-rail-item' + ((rightTab === 'config' || rightTab === 'inspector') ? ' active' : '')}
               onClick={() => setRightTab('config')}
-              title="Chỉnh sửa chữ, giọng đọc & thuộc tính cảnh"
-              aria-label="Cấu hình"
+              title={tx('Chỉnh sửa chữ, giọng đọc & thuộc tính cảnh', 'Edit text, voice & scene properties')}
+              aria-label={tx('Cấu hình', 'Config')}
             >
               <span className="editorial-rail-icon"><IconSliders size={16} /></span>
-              <span className="editorial-rail-label">Cấu hình</span>
+              <span className="editorial-rail-label">{tx('Cấu hình', 'Config')}</span>
             </button>
             <button
               type="button"
               className={'editorial-rail-item' + (s.brandKitModalOpen ? ' active' : (s.selectedBrandKit?.id ? ' has-brandkit' : ''))}
               onClick={openBrandKitModal}
               title={s.selectedBrandKit?.name
-                ? `Brand Kit đang bật: ${s.selectedBrandKit.name} — bấm để đổi hoặc chỉnh màu, logo & mascot`
-                : 'Thiết lập Brand Kit: văn phong thương hiệu, mascot nhép miệng & màu mặc định'}
+                ? tx(`Brand Kit đang bật: ${s.selectedBrandKit.name}`, `Active Brand Kit: ${s.selectedBrandKit.name}`)
+                : tx('Thiết lập Brand Kit: văn phong thương hiệu, mascot & màu mặc định', 'Configure Brand Kit: voice DNA, mascot & brand colors')}
               aria-label="Brand Kit"
               aria-pressed={!!s.brandKitModalOpen}
             >
@@ -956,24 +958,24 @@ export default function App() {
               type="button"
               className={'editorial-rail-item' + (activeStageTab === 'preview' ? ' active' : '')}
               onClick={() => setS({ tabReq: { tab: 'preview', seq: Date.now() }, activePanelTab: 'preview' })}
-              title="Chuyển khung bên phải về trình Xem trước video"
-              aria-label="Xem trước"
+              title={tx('Chuyển khung bên phải về trình Xem trước video', 'Switch stage to video Preview')}
+              aria-label={tx('Xem trước', 'Preview')}
             >
               <span className="editorial-rail-icon"><IconMonitor size={16} /></span>
-              <span className="editorial-rail-label">Xem</span>
+              <span className="editorial-rail-label">{tx('Xem', 'Preview')}</span>
             </button>
             <button
               type="button"
               className={'editorial-rail-item' + (activeStageTab === 'checks' ? ' active' : '')}
               onClick={() => setS({ tabReq: { tab: 'checks', seq: Date.now() }, activePanelTab: 'checks' })}
-              title="Mở bảng Kiểm tra chất lượng (QA) & xuất bản"
-              aria-label="Kiểm tra"
+              title={tx('Mở bảng Kiểm tra chất lượng (QA) & xuất bản', 'Open QA checks & export report')}
+              aria-label={tx('Kiểm tra', 'Checks')}
             >
               <span className="editorial-rail-icon">
                 <IconCheck size={16} />
                 {qaProblemCount > 0 ? <i className="editorial-rail-dot is-warn" aria-hidden="true" /> : null}
               </span>
-              <span className="editorial-rail-label">Kiểm tra</span>
+              <span className="editorial-rail-label">{tx('Kiểm tra', 'Checks')}</span>
             </button>
           </div>
         </aside>
@@ -997,7 +999,7 @@ export default function App() {
             title="Phân tích & Kế hoạch"
           >
             <span className="tab-badge-dollar">$</span>
-            <span>Kế hoạch</span>
+            <span>{tx('Kế hoạch', 'Plan')}</span>
           </button>
           <button
             type="button"
@@ -1005,10 +1007,10 @@ export default function App() {
             aria-selected={rightTab === 'storyboard'}
             className={rightTab === 'storyboard' ? 'active' : ''}
             onClick={() => setRightTab('storyboard')}
-            title="Kịch bản phân cảnh"
+            title={tx('Kịch bản phân cảnh', 'Storyboard')}
           >
             <IconFilm size={14} />
-            <span>Kịch bản</span>
+            <span>{tx('Kịch bản', 'Script')}</span>
           </button>
           <button
             type="button"
@@ -1016,7 +1018,7 @@ export default function App() {
             aria-selected={rightTab === 'assets'}
             className={rightTab === 'assets' ? 'active' : ''}
             onClick={() => setRightTab('assets')}
-            title="Tư liệu & Assets"
+            title={tx('Tư liệu & Assets', 'Media & Assets')}
           >
             <IconFileText size={14} />
             <span>Assets</span>
@@ -1027,10 +1029,10 @@ export default function App() {
             aria-selected={rightTab === 'config' || rightTab === 'inspector'}
             className={(rightTab === 'config' || rightTab === 'inspector') ? 'active' : ''}
             onClick={() => setRightTab('config')}
-            title="Cấu hình & Thuộc tính"
+            title={tx('Cấu hình & Thuộc tính', 'Settings & Inspector')}
           >
             <IconSliders size={14} />
-            <span>Cấu hình</span>
+            <span>{tx('Cấu hình', 'Config')}</span>
           </button>
         </div>
       </div>
@@ -1287,48 +1289,72 @@ export function StudioTopbar({ s, libraryTab, onLibraryTab }) {
     }
   };
 
-  return <header className={`studio-globalbar${isElectron ? ' is-electron-titlebar' : ''}`} aria-label="Điều hướng Studio">
+  const isEn = s.uiLang === 'en';
+  const tx = (vi, en) => (isEn ? en : vi);
+
+  return <header className={`studio-globalbar${isElectron ? ' is-electron-titlebar' : ''}`} aria-label={tx('Điều hướng Studio', 'Studio Navigation')}>
     <div className="pd-top-left">
-      <button type="button" className="studio-global-brand" onClick={openStudio} aria-label="Mở Delyai Studio">
+      <button type="button" className="studio-global-brand" onClick={openStudio} aria-label="Motion Agent Studio">
         <DelyaiMark size={26} />
         <span><strong>Delyai Studio</strong><small>{isElectron ? 'Desktop Studio' : 'AI Motion'}</small></span>
       </button>
-      <span className="editorial-top-pill">{s.busy ? 'Đang dựng' : 'OSS'}</span>
+      <span className="editorial-top-pill">{s.busy ? tx('Đang dựng', 'Building') : 'OSS'}</span>
     </div>
-    <nav className="studio-global-nav" aria-label="Khu vực Studio">
+    <nav className="studio-global-nav" aria-label={tx('Khu vực Studio', 'Studio Views')}>
       <button type="button" className={active === 'studio' ? 'active' : ''} aria-current={active === 'studio' ? 'page' : undefined} onClick={openStudio}><IconStudio size={14} /><span>Studio</span></button>
       <button type="button" className={active === 'projects' ? 'active' : ''} aria-current={active === 'projects' ? 'page' : undefined} onClick={openProjects}><IconFolder size={14} /><span>Projects</span></button>
-      <button type="button" className={active === 'guide' ? 'active' : ''} aria-current={active === 'guide' ? 'page' : undefined} onClick={openGuide} title="Hướng dẫn viết Prompt chuẩn để tạo video đẹp nhất"><IconFileText size={14} /><span>Hướng dẫn</span></button>
+      <button type="button" className={active === 'guide' ? 'active' : ''} aria-current={active === 'guide' ? 'page' : undefined} onClick={openGuide} title={tx('Hướng dẫn viết Prompt chuẩn để tạo video đẹp nhất', 'Prompt guide & examples for better AI videos')}><IconFileText size={14} /><span>{tx('Hướng dẫn', 'Guide')}</span></button>
     </nav>
     <div className="studio-global-right">
       <button
         type="button"
         className={`byok-top-btn${s.byokConfigured === false ? ' is-missing' : ''}`}
         onClick={openSettingsModal}
-        title={s.llmModel ? `API Key & Model (${s.llmModel})` : 'Cài đặt API Key (BYOK)'}
+        title={s.llmModel ? `API Key & Model (${s.llmModel})` : tx('Cài đặt API Key (BYOK)', 'API Key Settings (BYOK)')}
       >
         <span className={`byok-top-dot${s.byokConfigured === false ? ' is-warn' : ''}`} aria-hidden="true" />
-        <span>{s.byokConfigured === false ? 'Cài API Key' : 'API Key'}</span>
+        <span>{s.byokConfigured === false ? tx('Cài API Key', 'Set API Key') : 'API Key'}</span>
       </button>
 
-      <div className="pd-mode-switch pd-seg-mode" role="group" aria-label="Chế độ giao diện">
+      <div className="pd-mode-switch pd-seg-mode" role="group" aria-label={tx('Ngôn ngữ giao diện', 'Interface language')}>
+        <button
+          type="button"
+          className={!isEn ? 'active' : ''}
+          aria-pressed={!isEn}
+          onClick={() => setUiLang('vi')}
+          title="Giao diện Tiếng Việt"
+        >
+          VI
+        </button>
+        <button
+          type="button"
+          className={isEn ? 'active' : ''}
+          aria-pressed={isEn}
+          onClick={() => setUiLang('en')}
+          title="English Interface"
+        >
+          EN
+        </button>
+      </div>
+
+      <div className="pd-mode-switch pd-seg-mode" role="group" aria-label={tx('Chế độ giao diện', 'Theme mode')}>
         <button
           type="button"
           className={!isDark ? 'active' : ''}
           aria-pressed={!isDark}
           onClick={() => toggleTheme('light')}
-          title="Chuyển sang giao diện Sáng tối giản"
+          title={tx('Chuyển sang giao diện Sáng tối giản', 'Switch to Light theme')}
         >
-          Sáng
+          {tx('Sáng', 'Light')}
         </button>
         <button
           type="button"
           className={isDark ? 'active' : ''}
           aria-pressed={isDark}
           onClick={() => toggleTheme('dark')}
-          title="Chuyển sang giao diện Đen thuần (Pure Dark)"
+          title={tx('Chuyển sang giao diện Đen thuần (Pure Dark)', 'Switch to Dark theme')}
         >
-          Tối
+          {tx('Tối', 'Dark')}
         </button>
       </div>
 

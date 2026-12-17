@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useS, setS, getState, send, resumeProject, setDraftFor, syncDraftSilent, openCollection, reload, chooseDesign, startNewVideoInProject, pickVoiceSelection, pickLanguageSelection, refreshVoices, activeCustomVoForState, pickBgmSelection, pickCaptionsSelection, clearCustomVo, uploadCustomVo, uploadAndSelectBgm, dismissUploadProgress, openSaveUserTemplateModal, openUserTemplateGallery, clearSelectedUserTemplate, setUserTemplateMode, openBrandKitModal, clearSelectedBrandKit, toggleBrandKitOverride } from './state.mjs';
+import { useI18n } from './i18n.mjs';
 import { api } from './api.mjs';
 import { ACCEPT_AUDIO, ACCEPT_COMPOSER_MEDIA, MAX_PROJECT_MEDIA_BYTES, formatFileSize, inferMediaInfo, isAudioFile, probeAudioDuration, readMediaFiles, revokeMediaItem } from './media-upload.mjs';
 import { MessageBubble, ActivityBlock, ThinkingBlock, SkillChips, Chip, Spinner, TOOL_LABEL, durationReadout, durationSource, fmtSec, approxSec, isStuck, StudioAnalysisPlanCard, ClaudeThinkingStream, ClaudeCodeCard, ExportedVideoCard, SessionBreakDivider } from './ui.jsx';
@@ -580,12 +581,57 @@ function DoneTurn({ s, onRetry, onOpenPreview }) {
 }
 
 const STARTER_GOAL_TABS = [
-  { id: 'recommended', label: 'Gợi ý nhanh' },
-  { id: 'knowledge', label: 'Kiến thức & Tin' },
-  { id: 'sales', label: 'App & Sản phẩm' },
-  { id: 'story', label: 'Kể chuyện' },
-  { id: 'visual', label: 'Không lời' },
+  { id: 'recommended', label: 'Gợi ý nhanh', labelEn: 'Quick Picks' },
+  { id: 'knowledge', label: 'Kiến thức & Tin', labelEn: 'Knowledge & News' },
+  { id: 'sales', label: 'App & Sản phẩm', labelEn: 'App & Product' },
+  { id: 'story', label: 'Kể chuyện', labelEn: 'Storytelling' },
+  { id: 'visual', label: 'Không lời', labelEn: 'No Voice' },
 ];
+
+const STARTER_EN = {
+  explainer_chart: {
+    title: 'Knowledge Explainer & Charts',
+    desc: 'Turn tech, finance, or science data into clear visual charts and comparisons.',
+    inputHint: '1 topic or question',
+    prompt: 'Create a clear visual explainer video with data charts about: ',
+  },
+  saas_launch: {
+    title: 'App / Website / AI Product Launch',
+    desc: 'Showcase real UI, 3 key features, and crisp minimal metrics.',
+    inputHint: 'Product name + UI screenshots/clips',
+    prompt: 'Create a sleek minimal product launch video highlighting 3 key features and real UI for: ',
+  },
+  cartoon_mascot: {
+    title: '2D Cartoon & Lip-Sync Mascot',
+    desc: 'Expressive SVG character with lip-sync voiceover, speech bubbles, and lively motion.',
+    inputHint: '1 tip or short concept',
+    prompt: 'Create a lively 2D Cartoon SVG video with a lip-syncing mascot character explaining: ',
+  },
+  motion_novoice_15s: {
+    title: '15s Kinetic Motion (Music + Bold Type)',
+    desc: 'Pure visuals and beat-synced SFX for intros, promos, and teasers.',
+    inputHint: '3-4 keywords or short tagline',
+    prompt: 'Create a 15-second no-voice Motion Graphics reel (music + beat-synced SFX + bold kinetic typography) introducing: ',
+  },
+  news_link: {
+    title: 'News Brief from Article Link',
+    desc: 'AI reads an article URL, pulls key figures, and turns it into a punchy news reel.',
+    inputHint: 'Paste an article URL',
+    prompt: 'Create a fast-paced news brief video extracting 3 key takeaways from this article: https://',
+  },
+  investigative_dossier: {
+    title: 'Investigative Dossier & Deep Dive',
+    desc: 'Geo maps, highlighted case files, data timelines, and narrative hooks.',
+    inputHint: 'Case, deal, or mystery topic',
+    prompt: 'Create an investigative documentary video (maps, dossier files, and key figures) about: ',
+  },
+  parable_twist: {
+    title: 'Historical Story / Plot-Twist Short',
+    desc: 'Open with a surprising dilemma, build tension, and land a memorable final twist.',
+    inputHint: 'Historical figure or paradox',
+    prompt: 'Create a suspenseful short story with a memorable twist at the end about: ',
+  },
+};
 
 const ONE_CLICK_STARTER_TEMPLATES = [
   {
@@ -750,6 +796,7 @@ function renderStarterIcon(iconKey) {
 }
 
 function StudioSetupPanel({ s }) {
+  const { isEn, tx } = useI18n();
   const key = s.collectionId ? `collection:${s.collectionId}` : '_new';
   const [activeCat, setActiveCat] = useState('recommended');
   const [selectedTplId, setSelectedTplId] = useState(null);
@@ -763,6 +810,9 @@ function StudioSetupPanel({ s }) {
   const applyStarterTemplate = (tpl) => {
     const safeDur = tpl.duration;
     const hadUserTemplate = Boolean(s.selectedUserTemplate?.id);
+    const tplEn = STARTER_EN[tpl.id];
+    const tplTitle = isEn && tplEn ? tplEn.title : tpl.title;
+    const tplPrompt = isEn && tplEn ? tplEn.prompt : tpl.prompt;
     setS({
       format: tpl.format,
       duration: safeDur,
@@ -775,18 +825,18 @@ function StudioSetupPanel({ s }) {
       ...(hadUserTemplate
         ? {
             selectedUserTemplate: null,
-            toast: `Đã chọn mẫu "${tpl.title}" (tạm bỏ Khuôn riêng đã chọn).`,
+            toast: tx(`Đã chọn mẫu "${tplTitle}" (tạm bỏ Khuôn riêng đã chọn).`, `Selected "${tplTitle}" (cleared custom template).`),
           }
         : {}),
     });
     setSelectedTplId(tpl.id);
-    setDraftFor(key, tpl.prompt);
+    setDraftFor(key, tplPrompt);
     requestAnimationFrame(() => {
       const el = document.getElementById('msg');
       if (el) {
         el.focus();
         try {
-          el.setSelectionRange(tpl.prompt.length, tpl.prompt.length);
+          el.setSelectionRange(tplPrompt.length, tplPrompt.length);
         } catch {
           /* ignore */
         }
@@ -819,10 +869,10 @@ function StudioSetupPanel({ s }) {
         <div className="pd-starter-hdr-copy">
           <div className="pd-starter-hdr-title">
             <IconSpark size={14} />
-            <strong>Chọn mẫu 1-Click</strong>
+            <strong>{tx('Chọn mẫu 1-Click', '1-Click Starters')}</strong>
           </div>
           <p className="pd-starter-hdr-sub">
-            Chọn đúng mục tiêu — AI tự cài sẵn khung hình, nhịp dựng và phong cách
+            {tx('Chọn đúng mục tiêu — AI tự cài sẵn khung hình, nhịp dựng và phong cách', 'Pick your goal to auto-configure ratio, pacing, and visual style')}
           </p>
         </div>
 
@@ -831,7 +881,7 @@ function StudioSetupPanel({ s }) {
             type="button"
             className={'pd-utpl-gallery-btn' + (s.selectedBrandKit?.id ? ' is-active' : '')}
             onClick={openBrandKitModal}
-            title="Thiết lập Brand Kit: văn phong thương hiệu, mascot nhép miệng và màu mặc định"
+            title={tx('Thiết lập Brand Kit: văn phong thương hiệu, mascot nhép miệng và màu mặc định', 'Configure Brand Kit: tone, mascot, and default palette')}
           >
             <IconShield size={13} />
             <span>{s.selectedBrandKit?.name ? `Brand: ${s.selectedBrandKit.name}` : 'Brand Kit'}</span>
@@ -840,10 +890,10 @@ function StudioSetupPanel({ s }) {
             type="button"
             className="pd-utpl-gallery-btn"
             onClick={openUserTemplateGallery}
-            title="Mở kho Khuôn Video bạn đã lưu từ các video trước"
+            title={tx('Mở kho Khuôn Video bạn đã lưu từ các video trước', 'Open your saved video templates')}
           >
             <IconTemplate size={13} />
-            <span>Khuôn đã lưu</span>
+            <span>{tx('Khuôn đã lưu', 'Saved Templates')}</span>
             {(s.userTemplates || []).length ? <span className="pd-utpl-count-badge num">{s.userTemplates.length}</span> : null}
           </button>
         </div>
@@ -852,12 +902,12 @@ function StudioSetupPanel({ s }) {
       {/* Note if a Saved User Template is currently attached */}
       {s.selectedUserTemplate?.id ? (
         <div className="pd-starter-utpl-hint" role="note">
-          Đang dùng Khuôn riêng <strong>&ldquo;{s.selectedUserTemplate.name}&rdquo;</strong> — bạn có thể nhập chủ đề ngay bên dưới, hoặc bấm mẫu 1-Click để chuyển sang kiểu mới.
+          {tx('Đang dùng Khuôn riêng', 'Using custom template')} <strong>&ldquo;{s.selectedUserTemplate.name}&rdquo;</strong> — {tx('bạn có thể nhập chủ đề ngay bên dưới, hoặc bấm mẫu 1-Click để chuyển sang kiểu mới.', 'type your topic below or pick a 1-Click starter to switch styles.')}
         </div>
       ) : null}
 
       {/* Goal-First Filter Tabs */}
-      <div className="pd-starter-tabs" role="tablist" aria-label="Lọc mẫu 1-Click theo mục tiêu">
+      <div className="pd-starter-tabs" role="tablist" aria-label={tx('Lọc mẫu 1-Click theo mục tiêu', 'Filter starter templates')}>
         {STARTER_GOAL_TABS.map((tab) => {
           const count = tab.id === 'recommended'
             ? ONE_CLICK_STARTER_TEMPLATES.filter((t) => t.featured).length
@@ -873,7 +923,7 @@ function StudioSetupPanel({ s }) {
               className={`pd-starter-tab${isActive ? ' is-active' : ''}`}
               onClick={() => setActiveCat(tab.id)}
             >
-              <span>{tab.label}</span>
+              <span>{isEn ? (tab.labelEn || tab.label) : tab.label}</span>
               <span className="pd-starter-tab-count num">{count}</span>
             </button>
           );
@@ -885,6 +935,7 @@ function StudioSetupPanel({ s }) {
         {visibleTemplates.map((tpl) => {
           const safeDur = tpl.duration;
           const isSelected = selectedTplId === tpl.id;
+          const tplEn = STARTER_EN[tpl.id];
           return (
             <button
               key={tpl.id}
@@ -899,37 +950,37 @@ function StudioSetupPanel({ s }) {
                   <span className="pd-starter-icon" aria-hidden="true">
                     {renderStarterIcon(tpl.icon)}
                   </span>
-                  <strong className="pd-starter-title">{tpl.title}</strong>
+                  <strong className="pd-starter-title">{isEn && tplEn ? tplEn.title : tpl.title}</strong>
                 </div>
                 <span className="pd-starter-meta num">
                   {FMT_LABEL(tpl.format)} · {safeDur}s
                 </span>
               </div>
 
-              <p className="pd-starter-desc">{tpl.desc}</p>
+              <p className="pd-starter-desc">{isEn && tplEn ? tplEn.desc : tpl.desc}</p>
 
               <div className="pd-starter-card-foot">
                 <span className="pd-starter-input-cue">
-                  Cần: <em>{tpl.inputHint}</em>
+                  {tx('Cần:', 'Needs:')} <em>{isEn && tplEn ? tplEn.inputHint : tpl.inputHint}</em>
                 </span>
 
                 <div className="pd-starter-tags">
                   {isSelected ? (
                     <span className="pd-starter-tag is-selected">
                       <IconCheck size={11} />
-                      <span>Đang chọn</span>
+                      <span>{tx('Đang chọn', 'Selected')}</span>
                     </span>
                   ) : tpl.id === 'explainer_chart' ? (
-                    <span className="pd-starter-tag is-popular">Phổ biến</span>
+                    <span className="pd-starter-tag is-popular">{tx('Phổ biến', 'Popular')}</span>
                   ) : tpl.ttsProviderSel === 'none' ? (
-                    <span className="pd-starter-tag is-muted">Không lời</span>
+                    <span className="pd-starter-tag is-muted">{tx('Không lời', 'No Voice')}</span>
                   ) : null}
 
                   {s.selectedBrandKit?.id && !isSelected ? (
                     tpl.brandKitMode === 'compatible' ? (
-                      <span className="pd-starter-tag is-compat">Hợp Brand Kit</span>
+                      <span className="pd-starter-tag is-compat">{tx('Hợp Brand Kit', 'Brand Ready')}</span>
                     ) : (
-                      <span className="pd-starter-tag is-own">Nhân vật riêng</span>
+                      <span className="pd-starter-tag is-own">{tx('Nhân vật riêng', 'Own Mascot')}</span>
                     )
                   ) : null}
                 </div>
@@ -1198,6 +1249,7 @@ export function StudioTopConfigBar({ s, voiceOpenReq = null, bgmOpenReq = null }
 
 export default function Chat({ embedded = false, onOpenPreview }) {
   const s = useS();
+  const { isEn, tx } = useI18n();
   const ref = useRef(null);
   const scrollRafRef = useRef(0);
   const prevBusyRef = useRef(!!s.busy);
@@ -1244,42 +1296,42 @@ export default function Chat({ embedded = false, onOpenPreview }) {
   const retry = from => api.rebuild(s.id, from).catch(e => setS({ sendError: e.message }));
   const Container = embedded ? 'div' : 'main';
 
-  const roomSlug = (s.meta?.title || s.id || 'video-moi')
+  const roomSlug = (s.meta?.title || s.id || (isEn ? 'new-video' : 'video-moi'))
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 26) || 'delyai-studio';
+    .slice(0, 26) || 'motion-studio';
 
   return (<Container className={'chat' + (embedded ? ' embedded-chat' : '')}>
     <div className="editorial-chat-room-head">
       <div className="editorial-chat-room-meta">
         <strong className="editorial-chat-room-slug">#{roomSlug}</strong>
-        <span className="editorial-chat-online" title={s.busy ? 'Đội ngũ AI đang dựng video' : '5 AI trực tuyến'}>
+        <span className="editorial-chat-online" title={s.busy ? tx('Đội ngũ AI đang dựng video', 'AI crew is building your video') : tx('5 AI trực tuyến', '5 AI agents online')}>
           <i className="editorial-online-dot" aria-hidden="true" />
-          <span>{s.busy ? 'Đang dựng' : '5 AI'}</span>
+          <span>{s.busy ? tx('Đang dựng', 'Building') : '5 AI'}</span>
         </span>
       </div>
       <div className="editorial-chat-head-right">
-        <div className="pd-mode-switch" role="group" aria-label="Chế độ chạy AI">
+        <div className="pd-mode-switch" role="group" aria-label={tx('Chế độ chạy AI', 'AI execution mode')}>
           <button
             type="button"
             className={s.autoPilot !== false ? 'active' : ''}
             aria-pressed={s.autoPilot !== false}
-            title="Chế độ Tự động A–Z: AI tự hoàn thành toàn bộ video"
-            onClick={() => setS({ autoPilot: true, toast: 'Đã bật chế độ Tự động A–Z.' })}
+            title={tx('Chế độ Tự động A–Z: AI tự hoàn thành toàn bộ video', 'Auto-Pilot mode: AI completes the full video end-to-end')}
+            onClick={() => setS({ autoPilot: true, toast: tx('Đã bật chế độ Tự động A–Z.', 'Auto-Pilot mode enabled.') })}
           >
-            Tự động
+            {tx('Tự động', 'Auto')}
           </button>
           <button
             type="button"
             className={s.autoPilot === false ? 'active' : ''}
             aria-pressed={s.autoPilot === false}
-            title="Chế độ Từng bước: Dừng ở mỗi khâu quan trọng để bạn duyệt"
-            onClick={() => setS({ autoPilot: false, toast: 'Đã bật chế độ Duyệt từng bước.' })}
+            title={tx('Chế độ Từng bước: Dừng ở mỗi khâu quan trọng để bạn duyệt', 'Step-by-step mode: pause at key milestones for approval')}
+            onClick={() => setS({ autoPilot: false, toast: tx('Đã bật chế độ Duyệt từng bước.', 'Step-by-step approval enabled.') })}
           >
-            Từng bước
+            {tx('Từng bước', 'Step-by-step')}
           </button>
         </div>
         {s.id ? (
@@ -1727,11 +1779,13 @@ function Composer() {
   };
 
   const sendCtaLabel = (s.targetScene && s.sceneEditScopedEnabled)
-    ? 'Ước tính'
-    : (isFreshOrBranch ? 'Tạo video' : 'Gửi sửa');
+    ? (s.uiLang === 'en' ? 'Estimate' : 'Ước tính')
+    : (isFreshOrBranch ? (s.uiLang === 'en' ? 'Generate' : 'Tạo video') : (s.uiLang === 'en' ? 'Apply Edit' : 'Gửi sửa'));
   const composerLeadTitle = s.targetScene
-    ? `Chỉnh sửa Cảnh ${s.targetScene.index + 1}`
-    : (isFreshOrBranch ? 'Nhập yêu cầu tạo video AI' : 'Chat chỉnh sửa video hiện tại');
+    ? (s.uiLang === 'en' ? `Edit Scene ${s.targetScene.index + 1}` : `Chỉnh sửa Cảnh ${s.targetScene.index + 1}`)
+    : (isFreshOrBranch
+      ? (s.uiLang === 'en' ? 'Describe your AI video' : 'Nhập yêu cầu tạo video AI')
+      : (s.uiLang === 'en' ? 'Chat to refine this video' : 'Chat chỉnh sửa video hiện tại'));
   const canSendNow = (draft.trim() || attachments.length > 0) && !uploadActive;
   const near = 2400 - draft.length < 600;
   return (<div className="composer">
@@ -2212,7 +2266,7 @@ function Composer() {
             <strong>{composerLeadTitle}</strong>
           </span>
           <span className={`pd-composer-lead-badge num${!isFreshOrBranch ? ' is-free' : ''}`}>
-            {isFreshOrBranch ? 'Enter ↵' : 'Sửa AI · Enter ↵'}
+            {isFreshOrBranch ? 'Enter ↵' : (s.uiLang === 'en' ? 'AI Edit · Enter ↵' : 'Sửa AI · Enter ↵')}
           </span>
         </div>
         <div className="studio-input-row">
@@ -2220,13 +2274,13 @@ function Composer() {
             <textarea id="msg" ref={taRef} rows={2} value={draft}
               placeholder={
                 attachments.length
-                  ? 'Mô tả cách bạn muốn dùng ảnh, video hoặc tài liệu đính kèm…'
+                  ? (s.uiLang === 'en' ? 'Describe how to use the attached images, clips, or documents...' : 'Mô tả cách bạn muốn dùng ảnh, video hoặc tài liệu đính kèm…')
                   : (isFreshOrBranch
-                    ? 'Mô tả ý tưởng video, dán link bài báo hoặc chọn mẫu 1-Click ở trên…'
-                    : 'Nhập yêu cầu chỉnh sửa cảnh, lời thoại, tốc độ hoặc hiệu ứng…')
+                    ? (s.uiLang === 'en' ? 'Describe your video idea, paste an article URL, or pick a 1-Click starter above...' : 'Mô tả ý tưởng video, dán link bài báo hoặc chọn mẫu 1-Click ở trên…')
+                    : (s.uiLang === 'en' ? 'Request edits to scenes, script, pacing, colors, or effects...' : 'Nhập yêu cầu chỉnh sửa cảnh, lời thoại, tốc độ hoặc hiệu ứng…'))
               }
-              aria-label="Nội dung tin nhắn" maxLength={2400}
-              title="Nhấn Enter để gửi · Shift + Enter để xuống dòng · Kéo thả hoặc dán ảnh, video, tài liệu, âm thanh"
+              aria-label={s.uiLang === 'en' ? 'Message input' : 'Nội dung tin nhắn'} maxLength={2400}
+              title={s.uiLang === 'en' ? 'Enter to send · Shift+Enter for new line · Drop or paste images, video, docs, or audio' : 'Nhấn Enter để gửi · Shift + Enter để xuống dòng · Kéo thả hoặc dán ảnh, video, tài liệu, âm thanh'}
               onChange={e => { setDraft(e.target.value); setEditPreview(null); }}
               onPaste={onPasteMedia}
               onKeyDown={e => {
@@ -2330,33 +2384,33 @@ function Composer() {
                 <button
                   type="button"
                   className={'pd-tool-btn has-label' + (s.selectedUserTemplate?.id ? ' has-files' : '')}
-                  title="Chọn Khuôn Video bạn đã lưu để nhân bản nội dung mới"
-                  aria-label="Chọn khuôn video"
+                  title={s.uiLang === 'en' ? 'Pick a saved video template to reuse its layout & style' : 'Chọn Khuôn Video bạn đã lưu để nhân bản nội dung mới'}
+                  aria-label={s.uiLang === 'en' ? 'Templates' : 'Chọn khuôn video'}
                   disabled={busy}
                   onClick={openUserTemplateGallery}
                 >
                   <IconTemplate size={13} />
-                  <span>Khuôn mẫu</span>
+                  <span>{s.uiLang === 'en' ? 'Templates' : 'Khuôn mẫu'}</span>
                   {(s.userTemplates || []).length ? <span className="studio-attach-badge num">{s.userTemplates.length}</span> : null}
                 </button>
               ) : null}
               <button
                 type="button"
                 className={'pd-tool-btn has-label' + (attachments.length || pendingAudio ? ' has-files' : '')}
-                title="Đính kèm ảnh, video, tài liệu hoặc âm thanh (MP3, WAV, M4A, PDF, PNG, MP4…)"
-                aria-label="Đính kèm tệp hoặc âm thanh"
+                title={s.uiLang === 'en' ? 'Attach images, videos, documents, or audio (MP3, WAV, M4A, PDF, PNG, MP4...)' : 'Đính kèm ảnh, video, tài liệu hoặc âm thanh (MP3, WAV, M4A, PDF, PNG, MP4…)'}
+                aria-label={s.uiLang === 'en' ? 'Attach files or audio' : 'Đính kèm tệp hoặc âm thanh'}
                 disabled={uploadActive || pendingAudioBusy}
                 onClick={() => fileRef.current?.click()}
               >
                 <IconPlus size={13} />
-                <span>Đính kèm</span>
+                <span>{s.uiLang === 'en' ? 'Attach' : 'Đính kèm'}</span>
                 {attachments.length ? <span className="studio-attach-badge num">{attachments.length}</span> : null}
               </button>
             </div>
 
             {busy ? (
               <button type="button" className="pd-stop-btn stop" onClick={cancelNow} disabled={stopping}>
-                {stopping ? 'Đang dừng…' : 'Dừng'}
+                {stopping ? (s.uiLang === 'en' ? 'Stopping...' : 'Đang dừng…') : (s.uiLang === 'en' ? 'Stop' : 'Dừng')}
               </button>
             ) : (
               <button

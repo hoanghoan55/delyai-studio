@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useI18n } from './i18n.mjs';
 import {
   IconAlertTriangle,
   IconCaptions,
@@ -127,6 +128,7 @@ export function SpecsMenuTrigger({
   onSelectFormat,
   onSelectDuration,
 }) {
+  const { tx } = useI18n();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
   const activeFmtMeta = FORMAT_META[fmtVal] || FORMAT_META.youtube;
@@ -171,15 +173,15 @@ export function SpecsMenuTrigger({
         className="is-specs-popover"
       >
         <div className="pd-vpop-head">
-          <span className="pd-vpop-title">Khung hình &amp; Thời lượng</span>
-          <button type="button" className="pd-vpop-close" aria-label="Đóng" onClick={() => setOpen(false)}>
+          <span className="pd-vpop-title">{tx('Khung hình & Thời lượng', 'Aspect Ratio & Duration')}</span>
+          <button type="button" className="pd-vpop-close" aria-label={tx('Đóng', 'Close')} onClick={() => setOpen(false)}>
             <IconClose size={13} />
           </button>
         </div>
 
         <div className="pd-vpop-body">
           <div className="pd-vpop-sec">
-            <div className="pd-vpop-sec-label">Tỷ lệ khung hình</div>
+            <div className="pd-vpop-sec-label">{tx('Tỷ lệ khung hình', 'Aspect Ratio')}</div>
             <div className="pd-fmt-grid">
               {fmtList.map(f => {
                 const meta = FORMAT_META[f.key] || FORMAT_META.youtube;
@@ -206,16 +208,16 @@ export function SpecsMenuTrigger({
 
           <div className="pd-vpop-sec">
             <div className="pd-vpop-sec-head">
-              <span className="pd-vpop-sec-label">Thời lượng video</span>
+              <span className="pd-vpop-sec-label">{tx('Thời lượng video', 'Video Duration')}</span>
               {hasCustomVo ? (
-                <span className="pd-vpop-hint-tag num">Khớp VO ~{voSec}s</span>
+                <span className="pd-vpop-hint-tag num">{tx(`Khớp VO ~${voSec}s`, `Matches VO ~${voSec}s`)}</span>
               ) : locked ? (
-                <span className="pd-vpop-hint-tag">Đã chốt theo dự án</span>
+                <span className="pd-vpop-hint-tag">{tx('Đã chốt theo dự án', 'Locked to project')}</span>
               ) : null}
             </div>
             {hasCustomVo ? (
               <div className="pd-vpop-banner">
-                Thời lượng video tự khớp đúng độ dài file giọng đọc tải lên (<strong className="num">~{voSec}s</strong>).
+                {tx('Thời lượng video tự khớp đúng độ dài file giọng đọc tải lên', 'Video duration automatically matches your uploaded voiceover')} (<strong className="num">~{voSec}s</strong>).
               </div>
             ) : (
               <div className="pd-dur-grid">
@@ -304,12 +306,13 @@ export function CaptionsMenuTrigger({
   busy,
   onSelectCaptionStyle,
 }) {
+  const { tx } = useI18n();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
   const activeStyle = captionStyleVal ? styles.find(cs => cs.id === captionStyleVal) : null;
   const label = !effectiveCaptionsOn
-    ? 'Phụ đề: Tắt'
-    : (activeStyle ? activeStyle.shortLabel : 'Phụ đề');
+    ? tx('Phụ đề: Tắt', 'Captions: Off')
+    : (activeStyle ? activeStyle.shortLabel : tx('Phụ đề', 'Captions'));
   const isCustom = effectiveCaptionsOn && Boolean(captionStyleVal);
 
   const pick = val => {
@@ -351,25 +354,25 @@ export function CaptionsMenuTrigger({
       >
         <div className="pd-vpop-head">
           <div className="pd-vpop-title-group">
-            <span className="pd-vpop-title">Kiểu phụ đề</span>
+            <span className="pd-vpop-title">{tx('Kiểu phụ đề', 'Caption Style')}</span>
             <div className="pd-vpop-quick-pills">
               <button
                 type="button"
                 className={`pd-vpop-mini-pill${captionStyleVal === '' ? ' is-selected' : ''}`}
                 onClick={() => pick('')}
               >
-                Tự động
+                {tx('Tự động', 'Auto')}
               </button>
               <button
                 type="button"
                 className={`pd-vpop-mini-pill is-off-opt${captionStyleVal === 'off' ? ' is-selected' : ''}`}
                 onClick={() => pick('off')}
               >
-                Tắt phụ đề
+                {tx('Tắt phụ đề', 'Captions Off')}
               </button>
             </div>
           </div>
-          <button type="button" className="pd-vpop-close" aria-label="Đóng" onClick={() => setOpen(false)}>
+          <button type="button" className="pd-vpop-close" aria-label={tx('Đóng', 'Close')} onClick={() => setOpen(false)}>
             <IconClose size={13} />
           </button>
         </div>
@@ -409,10 +412,11 @@ export function GenreMenuTrigger({
   busy,
   onSelectGenre,
 }) {
+  const { tx } = useI18n();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
   const activeGenre = genreVal ? genres.find(g => g.id === genreVal) : null;
-  const label = activeGenre ? activeGenre.shortLabel : 'Kịch bản';
+  const label = activeGenre ? activeGenre.shortLabel : tx('Kịch bản', 'Script');
 
   const pick = id => {
     if (locked) return;
@@ -456,10 +460,10 @@ export function GenreMenuTrigger({
         className="is-list-popover"
       >
         <div className="pd-vpop-head">
-          <span className="pd-vpop-title">Cấu trúc kịch bản</span>
+          <span className="pd-vpop-title">{tx('Cấu trúc kịch bản', 'Script Structure')}</span>
           <div className="pd-vpop-head-right">
-            {locked ? <span className="pd-vpop-hint-tag">Đã chốt dự án</span> : null}
-            <button type="button" className="pd-vpop-close" aria-label="Đóng" onClick={() => setOpen(false)}>
+            {locked ? <span className="pd-vpop-hint-tag">{tx('Đã chốt dự án', 'Locked')}</span> : null}
+            <button type="button" className="pd-vpop-close" aria-label={tx('Đóng', 'Close')} onClick={() => setOpen(false)}>
               <IconClose size={13} />
             </button>
           </div>
@@ -475,10 +479,10 @@ export function GenreMenuTrigger({
             <div className="pd-vpop-row-icon"><IconSpark size={14} /></div>
             <div className="pd-vpop-row-copy">
               <div className="pd-vpop-row-title">
-                <strong>Tự động chọn theo chủ đề</strong>
-                <span className="pd-vpop-rec-badge">Khuyên dùng</span>
+                <strong>{tx('Tự động chọn theo chủ đề', 'Auto-pick by topic')}</strong>
+                <span className="pd-vpop-rec-badge">{tx('Khuyên dùng', 'Recommended')}</span>
               </div>
-              <span>AI phân tích chủ đề &amp; độ dài để chọn cấu trúc cuốn nhất.</span>
+              <span>{tx('AI phân tích chủ đề & độ dài để chọn cấu trúc cuốn nhất.', 'AI analyzes your topic and duration to pick the best narrative arc.')}</span>
             </div>
             {genreVal === '' ? <span className="pd-row-check"><IconCheck size={13} /></span> : null}
           </button>
@@ -560,6 +564,16 @@ function groupKeyOf(group, idx) {
   return group?.presentationMode || group?.key || `group-${idx}`;
 }
 
+const GROUP_SHORT_TITLE_EN = {
+  world_action: '1 · Visual Action & 3D',
+  editorial_slide: '2 · Typography & Slides',
+};
+
+const GROUP_SHORT_SUB_EN = {
+  world_action: 'Characters & 3D objects synced to speech, no slide text',
+  editorial_slide: 'Bold kinetic type, dossiers, dashboards & data charts',
+};
+
 export function StyleMenuTrigger({
   styleVal,
   activeStylePreset,
@@ -568,6 +582,7 @@ export function StyleMenuTrigger({
   busy,
   onSelectStyle,
 }) {
+  const { isEn, tx } = useI18n();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
 
@@ -593,10 +608,10 @@ export function StyleMenuTrigger({
   const pillLabel = activeStylePreset
     ? (activeStylePreset.shortLabel || activeStylePreset.label.replace(/\s*\([^)]*\)\s*/g, '').trim())
     : styleVal === 'project:latest'
-      ? 'Theo Project'
+      ? tx('Theo Project', 'Project Style')
       : activeProjectDesign
         ? `Project v${activeProjectDesign.version}`
-        : 'Phong cách';
+        : tx('Phong cách', 'Style');
 
   const pick = val => {
     onSelectStyle(val);
@@ -640,22 +655,22 @@ export function StyleMenuTrigger({
         className="is-cascade-popover"
       >
         <div className="pd-vpop-head">
-          <span className="pd-vpop-title">Phong cách hình ảnh &amp; Chuyển động</span>
-          <button type="button" className="pd-vpop-close" aria-label="Đóng" onClick={() => setOpen(false)}>
+          <span className="pd-vpop-title">{tx('Phong cách hình ảnh & Chuyển động', 'Visual & Motion Style')}</span>
+          <button type="button" className="pd-vpop-close" aria-label={tx('Đóng', 'Close')} onClick={() => setOpen(false)}>
             <IconClose size={13} />
           </button>
         </div>
 
         <div className="pd-cascade-layout">
-          <div className="pd-cascade-nav" role="tablist" aria-label="Nhóm phong cách">
+          <div className="pd-cascade-nav" role="tablist" aria-label={tx('Nhóm phong cách', 'Style categories')}>
             <button
               type="button"
               className={`pd-cascade-cat is-auto${styleVal === '' ? ' is-chosen' : ''}`}
               onClick={() => pick('')}
             >
               <div className="pd-cascade-cat-main">
-                <strong>Tự động (AI chọn)</strong>
-                <span>Khớp chủ đề thông minh</span>
+                <strong>{tx('Tự động (AI chọn)', 'Auto (AI picks)')}</strong>
+                <span>{tx('Khớp chủ đề thông minh', 'Smart match for your topic')}</span>
               </div>
               {styleVal === '' ? <span className="pd-row-check"><IconCheck size={12} /></span> : null}
             </button>
@@ -677,8 +692,8 @@ export function StyleMenuTrigger({
                   onClick={() => setActiveCategory(gKey)}
                 >
                   <div className="pd-cascade-cat-main">
-                    <strong>{GROUP_SHORT_TITLE[gKey] || group.group}</strong>
-                    <span>{GROUP_SHORT_SUB[gKey] || `${group.items.length} phong cách`}</span>
+                    <strong>{(isEn ? GROUP_SHORT_TITLE_EN[gKey] : GROUP_SHORT_TITLE[gKey]) || group.group}</strong>
+                    <span>{(isEn ? GROUP_SHORT_SUB_EN[gKey] : GROUP_SHORT_SUB[gKey]) || `${group.items.length} ${tx('phong cách', 'styles')}`}</span>
                   </div>
                   <span className="pd-cascade-cat-right">
                     <span className="pd-cascade-count num">{group.items.length}</span>
@@ -785,7 +800,7 @@ export function StyleMenuTrigger({
                 {currentGroupHas3D ? (
                   <div className="pd-cascade-note" role="note">
                     <IconAlertTriangle size={12} />
-                    <span>Các phong cách 3D đang ở bản Beta và xử lý lâu hơn video 2D thông thường.</span>
+                    <span>{tx('Các phong cách 3D đang ở bản Beta và xử lý lâu hơn video 2D thông thường.', '3D styles are in Beta and take longer to build than standard 2D videos.')}</span>
                   </div>
                 ) : null}
               </>

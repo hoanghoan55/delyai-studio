@@ -147,7 +147,7 @@ export default function UserTemplateModal() {
               className={`pd-utpl-tab${!justSaved ? ' is-active' : ''}`}
               onClick={() => setJustSaved(null)}
             >
-              Lưu khuôn hiện tại
+              {s.uiLang === 'en' ? 'Save Current Template' : 'Lưu khuôn hiện tại'}
             </button>
           ) : null}
           <button
@@ -157,7 +157,7 @@ export default function UserTemplateModal() {
             className={`pd-utpl-tab${(!saveTarget || !!justSaved) ? ' is-active' : ''}`}
             onClick={() => openUserTemplateGallery()}
           >
-            Danh sách khuôn đã lưu ({templates.length})
+            {s.uiLang === 'en' ? `Saved Templates (${templates.length})` : `Danh sách khuôn đã lưu (${templates.length})`}
           </button>
         </div>
 

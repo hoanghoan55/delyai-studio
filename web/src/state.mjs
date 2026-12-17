@@ -120,6 +120,20 @@ const initialLiveCode = (() => {
   try { return localStorage.getItem('delyai:studio-live-code') !== '0'; }
   catch { return true; }
 })();
+const initialUiLang = (() => {
+  try {
+    if (typeof location !== 'undefined' && location.search) {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'vi') {
+        try { localStorage.setItem('ma_ui_lang', q); } catch { /* ignore */ }
+        return q;
+      }
+    }
+    const saved = localStorage.getItem('ma_ui_lang');
+    if (saved === 'en' || saved === 'vi') return saved;
+  } catch { /* ignore */ }
+  return 'vi';
+})();
 const NOTIF_STORAGE_KEY = 'delyai:studio-notifications-v1';
 const MAX_NOTIFICATIONS = 40;
 const MAX_TOASTS = 4;
@@ -172,7 +186,7 @@ function persistNotifications(list) {
 let notifSeq = 0;
 let lastDedupedToast = { key: '', at: 0 };
 
-let S = { id: null, ...EMPTY_PROJECT_STATE, theme: initialTheme, accent: initialAccent, liveCodeEnabled: initialLiveCode, settingsModalOpen: false, byokConfigured: true, llmModel: '', collections: [], collectionsLoading: true, collectionsError: '', collectionsErrorStatus: 0, projectsLoading: true, projectsError: '', projectsErrorStatus: 0, projectsSyncing: false, projectsSyncProgress: null, templatesLoading: true, userTemplates: [], userTemplatesLoading: false, userTemplateModalOpen: false, userTemplateSaveTarget: null, selectedUserTemplate: null, userTemplateMode: 'strict', brandKits: [], brandKitsLoading: false, brandKitModalOpen: false, selectedBrandKit: null, brandKitClearedByUser: false, brandKitOverrides: { ...DEFAULT_BRAND_KIT_OVERRIDES }, configError: '', bootstrapRetry: 0, appVersion: '', buildId: '', cloudUpdateAvailable: false, cloudUpdateBuildId: '', nativeUpdateStatus: null, stylePreset: 'modern', exportSize: 'auto', exportQuality: 'smooth', format: 'youtube', mute: { music: false, vo: false }, toast: '', toasts: [], notifications: loadStoredNotifications(), notificationCenterOpen: false, drafts: {}, draftVersion: 0, view: 'explore', templates: [], projectIntakeOpen: false, showProjectsOverview: false, aud: 'operator', autoPilot: true, ttsProviders: [], ttsProvider: null, ttsProviderSel: '', ttsVoiceSel: '', ttsSpeedSel: 0, ttsVoices: [], defaultTtsVoice: 'Hải Đăng', voicesRefreshing: false, bgmLibrary: { builtin: [], user: [] }, bgmUploading: false, bgmUploadPct: 0, customVoUploading: false, customVoUploadPct: 0 };
+let S = { id: null, ...EMPTY_PROJECT_STATE, theme: initialTheme, accent: initialAccent, liveCodeEnabled: initialLiveCode, uiLang: initialUiLang, settingsModalOpen: false, byokConfigured: true, llmModel: '', collections: [], collectionsLoading: true, collectionsError: '', collectionsErrorStatus: 0, projectsLoading: true, projectsError: '', projectsErrorStatus: 0, projectsSyncing: false, projectsSyncProgress: null, templatesLoading: true, userTemplates: [], userTemplatesLoading: false, userTemplateModalOpen: false, userTemplateSaveTarget: null, selectedUserTemplate: null, userTemplateMode: 'strict', brandKits: [], brandKitsLoading: false, brandKitModalOpen: false, selectedBrandKit: null, brandKitClearedByUser: false, brandKitOverrides: { ...DEFAULT_BRAND_KIT_OVERRIDES }, configError: '', bootstrapRetry: 0, appVersion: '', buildId: '', cloudUpdateAvailable: false, cloudUpdateBuildId: '', nativeUpdateStatus: null, stylePreset: 'modern', exportSize: 'auto', exportQuality: 'smooth', format: 'youtube', mute: { music: false, vo: false }, toast: '', toasts: [], notifications: loadStoredNotifications(), notificationCenterOpen: false, drafts: {}, draftVersion: 0, view: 'explore', templates: [], projectIntakeOpen: false, showProjectsOverview: false, aud: 'operator', autoPilot: true, ttsProviders: [], ttsProvider: null, ttsProviderSel: '', ttsVoiceSel: '', ttsSpeedSel: 0, ttsVoices: [], defaultTtsVoice: 'Hải Đăng', voicesRefreshing: false, bgmLibrary: { builtin: [], user: [] }, bgmUploading: false, bgmUploadPct: 0, customVoUploading: false, customVoUploadPct: 0 };
 const subs = new Set();
 
 function buildNotificationRecord(input) {
@@ -327,6 +341,13 @@ export function toggleBrandKitOverride(key, nextVal) {
 
 export function resetBrandKitOverrides() {
   setS({ brandKitOverrides: { ...DEFAULT_BRAND_KIT_OVERRIDES } });
+}
+export function setUiLang(nextLang) {
+  const target = nextLang === 'en' ? 'en' : 'vi';
+  try { localStorage.setItem('ma_ui_lang', target); } catch { /* ignore */ }
+  try { document.documentElement.lang = target; } catch { /* ignore */ }
+  setS({ uiLang: target });
+  return target;
 }
 export function toggleTheme(nextTheme) {
   const target = nextTheme === 'dark' || nextTheme === 'light' ? nextTheme : (S.theme === 'dark' ? 'light' : 'dark');

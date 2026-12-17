@@ -417,9 +417,11 @@ export default function BrandKitModal() {
           <div className="pd-bkit-title-wrap">
             <span className="pd-bkit-icon" aria-hidden="true"><IconShield size={16} /></span>
             <div>
-              <h2 id="pd-bkit-title">Brand Kit Studio (Văn phong · Nhân vật Nhép miệng · Bản sắc)</h2>
+              <h2 id="pd-bkit-title">{s.uiLang === 'en' ? 'Brand Kit Studio (Voice DNA · Lip-Sync Mascot · Palette)' : 'Brand Kit Studio (Văn phong · Nhân vật Nhép miệng · Bản sắc)'}</h2>
               <p className="pd-bkit-sub">
-                Lưu cố định văn phong viết kịch bản, nhân vật mascot tự nhép miệng theo giọng đọc và bảng màu thương hiệu.
+                {s.uiLang === 'en'
+                  ? 'Save a consistent script voice, lip-syncing mascot character, and brand color palette across videos.'
+                  : 'Lưu cố định văn phong viết kịch bản, nhân vật mascot tự nhép miệng theo giọng đọc và bảng màu thương hiệu.'}
               </p>
             </div>
           </div>

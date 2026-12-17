@@ -1,6 +1,7 @@
 import { memo, useEffect, useState, useRef } from 'react';
 import { setS, selectProject, removeProject, resumeProject, refreshProjects, setView, openCollection, isProjectBusy } from './state.mjs';
 import { useShallowSelector } from './storeHooks.mjs';
+import { useI18n } from './i18n.mjs';
 import { api } from './api.mjs';
 import { TOOL_LABEL, isStuck } from './ui.jsx';
 import {
@@ -32,7 +33,15 @@ function ProjectThumb({ id, index = 0, hasPreview }) {
   );
 }
 
+const STATUS_EN = {
+  ready: 'ready', running: 'running', needs_fix: 'layout fix', needs_qa_fix: 'QA fix',
+  error: 'error', imported: 'imported', created: 'new', awaiting_input: 'waiting for reply',
+  storyboard: 'scripting', voice: 'voicing', analyze: 'analyzing',
+  timeline: 'timing', code: 'building', validate: 'checking', render: 'exporting',
+};
+
 const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChange } = {}) {
+  const { isEn, tx } = useI18n();
   const s = useShallowSelector(st => ({
     id: st.id,
     projects: st.projects,
@@ -106,12 +115,12 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
     e.stopPropagation();
     setMenuProjectId(null);
     const vName = p.title || p.brief?.slice(0, 48) || p.id;
-    if (!confirm(`Xóa dự án "${vName}"? MP4 và dữ liệu sẽ bị xóa.`)) return;
+    if (!confirm(tx(`Xóa dự án "${vName}"? MP4 và dữ liệu sẽ bị xóa.`, `Delete project "${vName}"? Its MP4 and files will be removed.`))) return;
     try {
       await removeProject(p.id);
-      setS({ toast: `Đã xóa "${vName}".` });
+      setS({ toast: tx(`Đã xóa "${vName}".`, `Deleted "${vName}".`) });
     } catch (err) {
-      setS({ toast: err.message || 'Không thể xóa dự án.' });
+      setS({ toast: err.message || tx('Không thể xóa dự án.', 'Failed to delete project.') });
     }
   };
 
@@ -143,21 +152,21 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
       <div className="studio-sidebar-top">
         <button type="button" className="studio-new-project-btn" onClick={startNewInStudio}>
           <IconPlus size={16} />
-          <span>Video mới</span>
+          <span>{tx('Video mới', 'New Video')}</span>
         </button>
         <button type="button" className="studio-sub-new-btn" onClick={() => setCreating(v => !v)}>
-          ＋ Project mới
+          {tx('＋ Project mới', '+ New Project')}
         </button>
       </div>
       {creating ? (
         <form className="collection-create" onSubmit={create}>
-          <label>Tên project<input autoFocus aria-label="Tên project" maxLength={120} value={name} onChange={e => setName(e.target.value)} placeholder="Ví dụ: Giải thích công nghệ" /></label>
-          <button className="pink-btn sm" disabled={!name.trim() || saving}>{saving ? 'Đang tạo…' : 'Tạo project'}</button>
-          <button type="button" className="chip" onClick={() => setCreating(false)}>Hủy</button>
+          <label>{tx('Tên project', 'Project name')}<input autoFocus aria-label={tx('Tên project', 'Project name')} maxLength={120} value={name} onChange={e => setName(e.target.value)} placeholder={tx('Ví dụ: Giải thích công nghệ', 'e.g. Tech Explainer Series')} /></label>
+          <button className="pink-btn sm" disabled={!name.trim() || saving}>{saving ? tx('Đang tạo…', 'Creating...') : tx('Tạo project', 'Create project')}</button>
+          <button type="button" className="chip" onClick={() => setCreating(false)}>{tx('Hủy', 'Cancel')}</button>
         </form>
       ) : null}
 
-      <nav className="studio-nav-links" aria-label="Bộ lọc dự án">
+      <nav className="studio-nav-links" aria-label={tx('Bộ lọc dự án', 'Project filters')}>
         <button
           type="button"
           className={'studio-nav-link' + (activeSection === 'all' ? ' active' : '')}
@@ -165,7 +174,7 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
         >
           <span className="studio-nav-link-left">
             <IconFolder size={15} />
-            <span>Tất cả video</span>
+            <span>{tx('Tất cả video', 'All Videos')}</span>
           </span>
           <span className="studio-nav-link-count num">{usable.length}</span>
         </button>
@@ -177,7 +186,7 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
         >
           <span className="studio-nav-link-left">
             <IconClock size={15} />
-            <span>Gần đây</span>
+            <span>{tx('Gần đây', 'Recent')}</span>
           </span>
           <span className="studio-nav-link-count num">{Math.min(12, usable.length)}</span>
         </button>
@@ -189,7 +198,7 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
         >
           <span className="studio-nav-link-left">
             <IconStar size={15} />
-            <span>Yêu thích</span>
+            <span>{tx('Yêu thích', 'Starred')}</span>
           </span>
           <span className="studio-nav-link-count num">{usable.filter(p => p.starred).length}</span>
         </button>
@@ -201,20 +210,20 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
         >
           <span className="studio-nav-link-left">
             <IconTrash size={15} />
-            <span>Lỗi / Thùng rác</span>
+            <span>{tx('Lỗi / Thùng rác', 'Errors / Trash')}</span>
           </span>
           <span className="studio-nav-link-count num">{broken}</span>
         </button>
       </nav>
 
       <div className="studio-sidebar-section-head">
-        <span>VIDEO GẦN ĐÂY</span>
+        <span>{tx('VIDEO GẦN ĐÂY', 'RECENT VIDEOS')}</span>
         <button
           type="button"
           className="studio-sidebar-section-plus"
           onClick={startNewInStudio}
-          title="Tạo dự án mới"
-          aria-label="Tạo dự án mới"
+          title={tx('Tạo dự án mới', 'Create new video')}
+          aria-label={tx('Tạo dự án mới', 'Create new video')}
         >
           <IconPlus size={14} />
         </button>
@@ -225,32 +234,22 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
         <input
           value={q}
           onChange={e => setQ(e.target.value)}
-          placeholder="Tìm dự án..."
-          aria-label="Tìm dự án"
+          placeholder={tx('Tìm dự án...', 'Search projects...')}
+          aria-label={tx('Tìm dự án', 'Search projects')}
         />
-        {q ? <button type="button" onClick={() => setQ('')} aria-label="Xóa từ khóa">×</button> : null}
+        {q ? <button type="button" onClick={() => setQ('')} aria-label={tx('Xóa từ khóa', 'Clear search')}>×</button> : null}
       </div>
 
       <div className="plist">
-        {s.projectsSyncing ? (
-          <div className="studio-sync-banner" role="status" aria-live="polite">
-            <span className="workspace-update-dot is-loading" aria-hidden="true" />
-            <span>
-              {s.projectsSyncProgress?.totalRemote > 0
-                ? `Đang đồng bộ dự án (${s.projectsSyncProgress.syncedProjects || 0}/${s.projectsSyncProgress.totalRemote})...`
-                : 'Đang đồng bộ dự án từ máy chủ...'}
-            </span>
-          </div>
-        ) : null}
         {s.projectsError ? (
           <div className="inline-error" role="alert">
-            Không tải được danh sách. <button type="button" onClick={() => setS({ bootstrapRetry: s.bootstrapRetry + 1 })}>Thử lại</button>
+            {tx('Không tải được danh sách.', 'Failed to load list.')} <button type="button" onClick={() => setS({ bootstrapRetry: s.bootstrapRetry + 1 })}>{tx('Thử lại', 'Retry')}</button>
           </div>
         ) : null}
 
         {/* Nhóm theo ngày */}
         <div className="pgroup groupByDay">
-          <div className="pday" data-createdAt>{new Date().toLocaleDateString('vi-VN')}</div>
+          <div className="pday" data-createdAt>{new Date().toLocaleDateString(isEn ? 'en-US' : 'vi-VN')}</div>
           {filteredProjects.map((p, idx) => {
             const isSelected = p.id === s.id;
             const isBusy = isProjectBusy(p.id) || !!p.running;
@@ -261,7 +260,8 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
             const menuOpen = menuProjectId === p.id;
             const st = p.status;
             const tone = projectTone(p);
-            const label = STATUS[st] || st || 'mới';
+            const viLabel = STATUS[st] || st || 'mới';
+            const label = isEn ? (STATUS_EN[st] || st || 'new') : viLabel;
             const dotLabel = !QUIET.has(tone) ? label : '';
 
             return (
@@ -286,8 +286,8 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
                     type="button"
                     className="presume"
                     onClick={e => handleResume(p, e)}
-                    title="Chạy tiếp dự án này từ bước còn dở"
-                    aria-label="Chạy tiếp dự án này từ bước còn dở"
+                    title={tx('Chạy tiếp dự án này từ bước còn dở', 'Resume from last completed step')}
+                    aria-label={tx('Chạy tiếp dự án này từ bước còn dở', 'Resume from last completed step')}
                   >
                     ▶
                   </button>
@@ -296,8 +296,8 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
                   type="button"
                   className="prm"
                   onClick={e => handleDelete(p, e)}
-                  title="Xóa dự án này"
-                  aria-label="Xóa dự án này"
+                  title={tx('Xóa dự án này', 'Delete this project')}
+                  aria-label={tx('Xóa dự án này', 'Delete this project')}
                 >
                   ×
                 </button>
@@ -308,10 +308,9 @@ const Sidebar = memo(function Sidebar({ studioLibraryTab, onStudioLibraryTabChan
 
         {!filteredProjects.length ? (
           <div className="studio-empty-list">
-            {s.projectsSyncing ? 'Đang khôi phục danh sách dự án từ cloud...'
-              : s.projectsLoading ? 'Đang tải dự án...'
-              : needle ? `Không dự án nào khớp "${q}".`
-              : 'Chưa có dự án nào. Bấm "+ New Project" để tạo.'}
+            {s.projectsLoading ? tx('Đang tải dự án...', 'Loading projects...')
+              : needle ? tx(`Không dự án nào khớp "${q}".`, `No projects match "${q}".`)
+              : tx('Chưa có dự án nào. Bấm "Video mới" để tạo.', 'No projects yet. Click "New Video" to start.')}
           </div>
         ) : null}
       </div>

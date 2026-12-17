@@ -97,22 +97,23 @@ export default function ExportModal({
     ? (result?.blobUrl || (s?.id && (d?.hasVideo || s?.hasVideo) ? `/projects/${encodeURIComponent(s.id)}/out.mp4?v=${encodeURIComponent((meta.render?.at || Date.now()).toString())}` : ''))
     : '';
 
+  const isEn = s?.uiLang === 'en';
   const heading = isDone
-    ? 'Xuất video hoàn tất'
+    ? (isEn ? 'Export Complete' : 'Xuất video hoàn tất')
     : isError
-      ? (phase === 'cancelled' ? 'Đã dừng xuất video' : 'Xuất video chưa thành công')
+      ? (phase === 'cancelled' ? (isEn ? 'Export Cancelled' : 'Đã dừng xuất video') : (isEn ? 'Export Failed' : 'Xuất video chưa thành công'))
       : 'Exporting';
 
   const trialUpsellBanner = null;
 
   const rows = [
-    ['Tên video', videoName],
-    ['Thời lượng', formatExportDuration(durSec)],
-    ['Dung lượng', sizeText],
-    ['Độ phân giải', resLabel],
-    ['Chất lượng', quality === 'studio' ? 'Cao (Studio)' : 'Khuyến nghị'],
-    ['Định dạng', ext.toUpperCase()],
-    ['Tốc độ khung hình', `${fps} fps`],
+    [isEn ? 'Video Title' : 'Tên video', videoName],
+    [isEn ? 'Duration' : 'Thời lượng', formatExportDuration(durSec)],
+    [isEn ? 'File Size' : 'Dung lượng', sizeText],
+    [isEn ? 'Resolution' : 'Độ phân giải', resLabel],
+    [isEn ? 'Quality' : 'Chất lượng', quality === 'studio' ? (isEn ? 'High (Studio)' : 'Cao (Studio)') : (isEn ? 'Recommended' : 'Khuyến nghị')],
+    [isEn ? 'Format' : 'Định dạng', ext.toUpperCase()],
+    [isEn ? 'Frame Rate' : 'Tốc độ khung hình', `${fps} fps`],
   ];
 
   return createPortal(

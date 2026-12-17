@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api.mjs';
 import { chooseProjectDesign, openCollection, refreshProjects, removeProject, resumeProject, selectProject, setS, useS } from './state.mjs';
+import { useI18n } from './i18n.mjs';
 import { isStuck } from './ui.jsx';
 import ProjectVideoIntake from './ProjectVideoIntake.jsx';
 import { useDialogFocus } from './useDialogFocus.js';
@@ -20,11 +21,16 @@ const STATUS = {
   error: 'Có lỗi', needs_fix: 'Cần sửa hình', needs_qa_fix: 'Cần kiểm tra',
   created: 'Bản nháp', imported: 'Đã nhập',
 };
+const STATUS_EN = {
+  ready: 'Ready', running: 'Building', awaiting_input: 'Awaiting Reply',
+  error: 'Error', needs_fix: 'Needs Fix', needs_qa_fix: 'QA Review',
+  created: 'Draft', imported: 'Imported',
+};
 const STATUS_FILTERS = [
-  { id: 'all', label: 'Tất cả' },
-  { id: 'ready', label: 'Sẵn sàng' },
-  { id: 'active', label: 'Đang dựng' },
-  { id: 'issue', label: 'Cần sửa' },
+  { id: 'all', label: 'Tất cả', labelEn: 'All' },
+  { id: 'ready', label: 'Sẵn sàng', labelEn: 'Ready' },
+  { id: 'active', label: 'Đang dựng', labelEn: 'Building' },
+  { id: 'issue', label: 'Cần sửa', labelEn: 'Issues' },
 ];
 const formatName = value => ({ youtube: '16:9', tiktok: '9:16', instagram: '1:1', square: '1:1' }[value] || value || '16:9');
 const dateName = value => value ? new Date(value).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
@@ -36,6 +42,7 @@ function PreviewImage({ src }) {
 }
 
 function VideoCard({ video }) {
+  const { isEn, tx } = useI18n();
   const player = useRef(null);
   const [hovering, setHovering] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -66,30 +73,30 @@ function VideoCard({ video }) {
       {playable ? <video ref={player} src={`/projects/${encodeURIComponent(video.id)}/out.mp4`} {...(preview ? { poster: preview } : {})} muted loop playsInline preload="none" className={hovering ? 'playing' : ''} /> : null}
       <span className="overview-video-play">
         <IconPlay size={11} filled />
-        <span>{hovering ? 'Đang phát' : 'Mở video'}</span>
+        <span>{hovering ? tx('Đang phát', 'Playing') : tx('Mở video', 'Open video')}</span>
       </span>
       <span className="po-video-badges">
         <span className="num">{formatName(video.format)}</span>
-        <span className="num" title={measuredSeconds > 0 ? 'Thời lượng đo từ bản dựng' : 'Thời lượng yêu cầu'}>{durLabel}</span>
+        <span className="num" title={measuredSeconds > 0 ? tx('Thời lượng đo từ bản dựng', 'Measured duration') : tx('Thời lượng yêu cầu', 'Target duration')}>{durLabel}</span>
       </span>
     </button>
     <div className="overview-video-info">
       <strong title={title}>{title}</strong>
       <div className="overview-video-facts">
-        <span className={'overview-status overview-status-' + (video.status || 'created')}>{STATUS[video.status] || 'Đang thực hiện'}</span>
-        <span className="num">{dateName(video.render?.at || video.createdAt || video.created) || 'Mới tạo'}</span>
+        <span className={'overview-status overview-status-' + (video.status || 'created')}>{(isEn ? STATUS_EN[video.status] : STATUS[video.status]) || tx('Đang thực hiện', 'In progress')}</span>
+        <span className="num">{dateName(video.render?.at || video.createdAt || video.created) || tx('Mới tạo', 'Just now')}</span>
       </div>
       <div className="overview-card-actions">
-        <button type="button" onClick={() => selectProject(video.id)}>Mở trong Studio</button>
-        {isStuck(video.status) ? <button type="button" onClick={() => resumeProject(video.id).catch(error => setS({ toast: error.message }))}>Chạy tiếp</button> : null}
+        <button type="button" onClick={() => selectProject(video.id)}>{tx('Mở trong Studio', 'Open in Studio')}</button>
+        {isStuck(video.status) ? <button type="button" onClick={() => resumeProject(video.id).catch(error => setS({ toast: error.message }))}>{tx('Chạy tiếp', 'Resume')}</button> : null}
         {confirming ? (
-          <span className="overview-delete-confirm" role="group" aria-label={`Xác nhận xóa video ${title}`}>
-            <span>Xóa MP4?</span>
-            <button type="button" onClick={remove}>Xác nhận</button>
-            <button type="button" onClick={() => setConfirming(false)}>Hủy</button>
+          <span className="overview-delete-confirm" role="group" aria-label={`Delete ${title}`}>
+            <span>{tx('Xóa MP4?', 'Delete MP4?')}</span>
+            <button type="button" onClick={remove}>{tx('Xác nhận', 'Confirm')}</button>
+            <button type="button" onClick={() => setConfirming(false)}>{tx('Hủy', 'Cancel')}</button>
           </span>
         ) : (
-          <button type="button" className="overview-delete" onClick={() => setConfirming(true)} aria-label={`Xóa video ${title}`}>Xóa</button>
+          <button type="button" className="overview-delete" onClick={() => setConfirming(true)} aria-label={`Delete ${title}`}>{tx('Xóa', 'Delete')}</button>
         )}
       </div>
     </div>
@@ -98,6 +105,7 @@ function VideoCard({ video }) {
 
 export default function ProjectOverview() {
   const s = useS();
+  const { isEn, tx } = useI18n();
   const collections = s.collections || [];
   const project = collections.find(item => item.id === s.collectionId);
   const [query, setQuery] = useState('');
@@ -267,24 +275,24 @@ export default function ProjectOverview() {
           <div className="po-hero-copy">
             <span className="po-kicker">
               <IconFolder size={13} />
-              <span>Không gian dự án · Delyai Studio</span>
+              <span>{tx('Không gian dự án · Delyai Studio', 'Workspace · Motion Studio')}</span>
             </span>
-            <h1>Project của tôi</h1>
-            <p>Mỗi project lưu thiết kế đồ họa dùng chung và quản lý nhiều video độc lập.</p>
+            <h1>{tx('Project của tôi', 'My Projects')}</h1>
+            <p>{tx('Mỗi project lưu thiết kế đồ họa dùng chung và quản lý nhiều video độc lập.', 'Each project stores a shared visual design system and groups multiple videos.')}</p>
             <div className="po-stat-strip num">
-              <span><strong>{collections.length}</strong> Project</span>
-              <span><strong>{totalVideoCount}</strong> Video</span>
-              <span><strong>{readyTotalCount}</strong> Sẵn sàng</span>
+              <span><strong>{collections.length}</strong> {tx('Project', 'Projects')}</span>
+              <span><strong>{totalVideoCount}</strong> {tx('Video', 'Videos')}</span>
+              <span><strong>{readyTotalCount}</strong> {tx('Sẵn sàng', 'Ready')}</span>
             </div>
           </div>
           <div className="po-hero-actions">
             <button type="button" className="po-btn-secondary" onClick={openStudioFresh}>
               <IconStudio size={14} />
-              <span>Mở Studio</span>
+              <span>{tx('Mở Studio', 'Open Studio')}</span>
             </button>
             <button className="po-btn-primary" type="button" onClick={() => setCreating(value => !value)}>
               <IconPlus size={14} />
-              <span>Project mới</span>
+              <span>{tx('Project mới', 'New Project')}</span>
             </button>
           </div>
         </header>
@@ -292,24 +300,24 @@ export default function ProjectOverview() {
         {creating ? (
           <form className="po-create-card overview-create" onSubmit={createProject}>
             <label>
-              Tên project
-              <input autoFocus value={projectName} onChange={event => setProjectName(event.target.value)} maxLength={120} placeholder="Ví dụ: Giải thích công nghệ" />
+              {tx('Tên project', 'Project name')}
+              <input autoFocus value={projectName} onChange={event => setProjectName(event.target.value)} maxLength={120} placeholder={tx('Ví dụ: Giải thích công nghệ', 'e.g. Tech Explainers')} />
             </label>
             <div className="po-create-actions">
-              <button className="po-btn-primary sm" disabled={saving || !projectName.trim()}>{saving ? 'Đang tạo…' : 'Tạo project'}</button>
-              <button type="button" className="po-btn-secondary sm" onClick={() => setCreating(false)}>Hủy</button>
+              <button className="po-btn-primary sm" disabled={saving || !projectName.trim()}>{saving ? tx('Đang tạo…', 'Creating...') : tx('Tạo project', 'Create project')}</button>
+              <button type="button" className="po-btn-secondary sm" onClick={() => setCreating(false)}>{tx('Hủy', 'Cancel')}</button>
             </div>
           </form>
         ) : null}
 
         <div className="overview-section-head">
           <div>
-            <h2>Tất cả project <small className="num">{collections.length}</small></h2>
+            <h2>{tx('Tất cả project', 'All projects')} <small className="num">{collections.length}</small></h2>
           </div>
           {collections.length ? (
             <label className="po-search-box">
               <IconSearch size={14} />
-              <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Tìm project hoặc video…" aria-label="Tìm project" />
+              <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={tx('Tìm project hoặc video…', 'Search projects or videos...')} aria-label={tx('Tìm project', 'Search projects')} />
             </label>
           ) : null}
         </div>

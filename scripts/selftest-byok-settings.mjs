@@ -33,7 +33,7 @@ const savedEnv = Object.fromEntries(envKeys.map((k) => [k, process.env[k]]));
 
 const mockLlm = http.createServer((req, res) => {
   if (req.url === '/v1/models' && req.method === 'GET') {
-    if (req.headers.authorization !== 'Bearer sk-live-secret-9999') {
+    if (req.headers.authorization !== 'Bearer test-api-token-9999') {
       res.writeHead(401, { 'content-type': 'application/json' });
       return res.end(JSON.stringify({ error: { message: 'Invalid API key' } }));
     }
@@ -73,7 +73,7 @@ try {
   const badTest = await fetch(`${base}/api/settings/test`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ llmBaseUrl: mockUrl, llmApiKey: 'sk-wrong', llmModel: 'google/gemini-2.5-flash' }),
+    body: JSON.stringify({ llmBaseUrl: mockUrl, llmApiKey: 'bad-token', llmModel: 'google/gemini-2.5-flash' }),
   }).then((r) => r.json());
   assert.equal(badTest.ok, false);
   assert.equal(badTest.status, 401);
@@ -81,7 +81,7 @@ try {
   const okTest = await fetch(`${base}/api/settings/test`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ llmBaseUrl: mockUrl, llmApiKey: 'sk-live-secret-9999', llmModel: 'google/gemini-2.5-flash' }),
+    body: JSON.stringify({ llmBaseUrl: mockUrl, llmApiKey: 'test-api-token-9999', llmModel: 'google/gemini-2.5-flash' }),
   }).then((r) => r.json());
   assert.equal(okTest.ok, true);
   assert.equal(okTest.modelsCount, 2);
@@ -94,10 +94,10 @@ try {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       llmBaseUrl: mockUrl,
-      llmApiKey: 'sk-live-secret-9999',
+      llmApiKey: 'test-api-token-9999',
       llmModel: 'google/gemini-2.5-flash',
       llmCodeModel: 'deepseek/deepseek-chat-v3-0324',
-      elevenLabsKey: 'sk_eleven_test_5678',
+      elevenLabsKey: 'test-eleven-token-5678',
       deepgramKey: 'dg_test_key_4321',
     }),
   });
@@ -106,19 +106,19 @@ try {
   assert.equal(saveJson.ok, true);
   assert.equal(saveJson.settings.configured, true);
   assert.equal(saveJson.settings.hasLlmApiKey, true);
-  assert.equal(saveJson.settings.llmApiKeyMasked, 'sk-l••••9999');
-  assert.ok(!JSON.stringify(saveJson).includes('sk-live-secret-9999'), 'Raw LLM API key must never be returned in API response');
-  assert.ok(!JSON.stringify(saveJson).includes('sk_eleven_test_5678'), 'Raw ElevenLabs key must never be returned');
-  assert.equal(cfg.router.key, 'sk-live-secret-9999', 'Live cfg.router.key must hot-reload immediately');
+  assert.equal(saveJson.settings.llmApiKeyMasked, 'test••••9999');
+  assert.ok(!JSON.stringify(saveJson).includes('test-api-token-9999'), 'Raw LLM API key must never be returned in API response');
+  assert.ok(!JSON.stringify(saveJson).includes('test-eleven-token-5678'), 'Raw ElevenLabs key must never be returned');
+  assert.equal(cfg.router.key, 'test-api-token-9999', 'Live cfg.router.key must hot-reload immediately');
   assert.equal(cfg.router.model, 'google/gemini-2.5-flash');
   assert.equal(cfg.router.codeModel, 'deepseek/deepseek-chat-v3-0324');
-  assert.equal(cfg.ttsProviders.elevenlabs?.key, 'sk_eleven_test_5678');
+  assert.equal(cfg.ttsProviders.elevenlabs?.key, 'test-eleven-token-5678');
   assert.equal(cfg.deepgram.key, 'dg_test_key_4321');
 
   const envDisk = fs.readFileSync(envPath, 'utf8');
   assert.ok(envDisk.includes('# Keep user comment'), '.env comments preserved');
   assert.ok(envDisk.includes('CUSTOM_UNTOUCHED=hello-world'), 'Unrelated .env keys preserved');
-  assert.ok(envDisk.includes('LLM_API_KEY=sk-live-secret-9999'));
+  assert.ok(envDisk.includes('LLM_API_KEY=test-api-token-9999'));
 
   // 5. Updating model with blank llmApiKey preserves existing saved key
   const saveModelOnly = await fetch(`${base}/api/settings`, {
@@ -127,7 +127,7 @@ try {
     body: JSON.stringify({ llmModel: 'deepseek/deepseek-chat-v3-0324', llmApiKey: '' }),
   }).then((r) => r.json());
   assert.equal(saveModelOnly.settings.hasLlmApiKey, true);
-  assert.equal(cfg.router.key, 'sk-live-secret-9999');
+  assert.equal(cfg.router.key, 'test-api-token-9999');
   assert.equal(cfg.router.model, 'deepseek/deepseek-chat-v3-0324');
 
   // 6. Explicit clear removes key from live cfg and .env

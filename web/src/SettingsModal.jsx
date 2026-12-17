@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.mjs';
 import { useS, setS, closeSettingsModal, notify } from './state.mjs';
+import { useI18n } from './i18n.mjs';
 import { IconCheck, IconSliders } from './Icons.jsx';
 
 const FALLBACK_PRESETS = [
@@ -74,6 +75,7 @@ function detectPresetId(baseUrl, presets) {
 
 export default function SettingsModal() {
   const s = useS();
+  const { tx } = useI18n();
   const open = !!s.settingsModalOpen;
 
   const [loading, setLoading] = useState(false);
@@ -247,8 +249,8 @@ export default function SettingsModal() {
       notify({
         tone: 'success',
         category: 'system',
-        title: 'Đã lưu cấu hình API Key & áp dụng ngay',
-        detail: st?.llmModel ? `Model đang dùng: ${st.llmModel}` : `Đã cập nhật vào ${envFile}`,
+        title: tx('Đã lưu cấu hình API Key & áp dụng ngay', 'API Key saved & applied immediately'),
+        detail: st?.llmModel ? `${tx('Model đang dùng', 'Active model')}: ${st.llmModel}` : `${tx('Đã cập nhật vào', 'Updated')} ${envFile}`,
         durationMs: 4200,
       });
       closeSettingsModal();
@@ -274,16 +276,16 @@ export default function SettingsModal() {
           <div className="byok-hdr-title">
             <span className="byok-hdr-icon" aria-hidden="true"><IconSliders size={16} /></span>
             <div>
-              <h2 id="byok-modal-title">Cài đặt API Key (BYOK)</h2>
-              <p>Tự chọn nhà cung cấp AI và lưu trực tiếp vào {envFile} cục bộ, áp dụng ngay không cần khởi động lại.</p>
+              <h2 id="byok-modal-title">{tx('Cài đặt API Key (BYOK)', 'API Key Settings (BYOK)')}</h2>
+              <p>{tx(`Tự chọn nhà cung cấp AI và lưu trực tiếp vào ${envFile} cục bộ, áp dụng ngay không cần khởi động lại.`, `Bring your own AI provider key. Saved locally to ${envFile} and applied live with zero restart.`)}</p>
             </div>
           </div>
-          <button type="button" className="byok-close" onClick={closeSettingsModal} aria-label="Đóng cài đặt">
+          <button type="button" className="byok-close" onClick={closeSettingsModal} aria-label={tx('Đóng cài đặt', 'Close settings')}>
             ×
           </button>
         </div>
 
-        <div className="byok-tabs" role="tablist" aria-label="Nhóm cấu hình API">
+        <div className="byok-tabs" role="tablist" aria-label={tx('Nhóm cấu hình API', 'API settings tabs')}>
           <button
             type="button"
             role="tab"
@@ -291,7 +293,7 @@ export default function SettingsModal() {
             className={`byok-tab${tab === 'llm' ? ' is-active' : ''}`}
             onClick={() => setTab('llm')}
           >
-            LLM Model (Bắt buộc)
+            {tx('LLM Model (Bắt buộc)', 'LLM Model (Required)')}
           </button>
           <button
             type="button"
@@ -300,17 +302,17 @@ export default function SettingsModal() {
             className={`byok-tab${tab === 'optional' ? ' is-active' : ''}`}
             onClick={() => setTab('optional')}
           >
-            Giọng đọc & Tiện ích (Tùy chọn)
+            {tx('Giọng đọc & Tiện ích (Tùy chọn)', 'Voice & Utilities (Optional)')}
           </button>
         </div>
 
         <div className="byok-body">
           {loading ? (
-            <div className="byok-loading">Đang tải cấu hình hiện tại...</div>
+            <div className="byok-loading">{tx('Đang tải cấu hình hiện tại...', 'Loading current settings...')}</div>
           ) : tab === 'llm' ? (
             <>
               <div className="byok-section">
-                <span className="byok-label">Chọn nhanh nhà cung cấp (OpenAI-compatible)</span>
+                <span className="byok-label">{tx('Chọn nhanh nhà cung cấp (OpenAI-compatible)', 'Quick Provider Presets (OpenAI-compatible)')}</span>
                 <div className="byok-presets" role="group" aria-label="Nhà cung cấp LLM">
                   {presets.map((preset) => (
                     <button
@@ -340,9 +342,9 @@ export default function SettingsModal() {
                 <div className="byok-label-row">
                   <span className="byok-label">API Key</span>
                   {savedMeta.hasLlmApiKey && !form.clearLlmApiKey ? (
-                    <span className="byok-saved-badge">Đã lưu: {savedMeta.llmApiKeyMasked}</span>
+                    <span className="byok-saved-badge">{tx('Đã lưu', 'Saved')}: {savedMeta.llmApiKeyMasked}</span>
                   ) : form.clearLlmApiKey ? (
-                    <span className="byok-cleared-badge">Sẽ xóa key khi lưu</span>
+                    <span className="byok-cleared-badge">{tx('Sẽ xóa key khi lưu', 'Will clear key on save')}</span>
                   ) : null}
                 </div>
                 <div className="byok-secret-row">
@@ -356,7 +358,7 @@ export default function SettingsModal() {
                       setTestResult(null);
                     }}
                     placeholder={savedMeta.hasLlmApiKey && !form.clearLlmApiKey
-                      ? 'Để trống để giữ nguyên key đã lưu, hoặc dán key mới'
+                      ? tx('Để trống để giữ nguyên key đã lưu, hoặc dán key mới', 'Leave blank to keep saved key, or paste a new one')
                       : (activePreset?.keyPlaceholder || 'sk-...')}
                   />
                   <button
@@ -364,7 +366,7 @@ export default function SettingsModal() {
                     className="byok-inline-btn"
                     onClick={() => setShowLlmKey((v) => !v)}
                   >
-                    {showLlmKey ? 'Ẩn' : 'Hiện'}
+                    {showLlmKey ? tx('Ẩn', 'Hide') : tx('Hiện', 'Show')}
                   </button>
                   {savedMeta.hasLlmApiKey && !form.clearLlmApiKey ? (
                     <button
@@ -372,13 +374,13 @@ export default function SettingsModal() {
                       className="byok-inline-btn is-danger"
                       onClick={() => setForm((p) => ({ ...p, llmApiKey: '', clearLlmApiKey: true }))}
                     >
-                      Xóa key
+                      {tx('Xóa key', 'Clear')}
                     </button>
                   ) : null}
                 </div>
                 {activePreset?.docsUrl ? (
                   <span className="byok-hint">
-                    Lấy key tại{' '}
+                    {tx('Lấy key tại', 'Get your key at')}{' '}
                     <a href={activePreset.docsUrl} target="_blank" rel="noreferrer">
                       {activePreset.docsUrl.replace(/^https?:\/\//, '')}
                     </a>
@@ -387,7 +389,7 @@ export default function SettingsModal() {
               </div>
 
               <div className="byok-field">
-                <span className="byok-label">Model chính (LLM_MODEL)</span>
+                <span className="byok-label">{tx('Model chính (LLM_MODEL)', 'Primary Model (LLM_MODEL)')}</span>
                 <input
                   type="text"
                   value={form.llmModel}
@@ -417,35 +419,37 @@ export default function SettingsModal() {
                   onClick={() => setShowAdvanced((v) => !v)}
                   aria-expanded={showAdvanced}
                 >
-                  {showAdvanced ? 'Ẩn cấu hình model riêng từng pha' : 'Tùy chỉnh model riêng từng pha (Chat / Code / Vision)'}
+                  {showAdvanced
+                    ? tx('Ẩn cấu hình model riêng từng pha', 'Hide per-stage model overrides')
+                    : tx('Tùy chỉnh model riêng từng pha (Chat / Code / Vision)', 'Customize per-stage models (Chat / Code / Vision)')}
                 </button>
                 {showAdvanced ? (
                   <div className="byok-adv-grid">
                     <label className="byok-field">
-                      <span className="byok-label">Chat / Điều phối (LLM_CHAT_MODEL)</span>
+                      <span className="byok-label">{tx('Chat / Điều phối (LLM_CHAT_MODEL)', 'Chat / Orchestrator (LLM_CHAT_MODEL)')}</span>
                       <input
                         type="text"
                         value={form.llmChatModel}
                         onChange={(e) => setForm((p) => ({ ...p, llmChatModel: e.target.value }))}
-                        placeholder="Để trống = dùng Model chính"
+                        placeholder={tx('Để trống = dùng Model chính', 'Leave blank to use primary model')}
                       />
                     </label>
                     <label className="byok-field">
-                      <span className="byok-label">Sinh code cảnh (LLM_CODE_MODEL)</span>
+                      <span className="byok-label">{tx('Sinh code cảnh (LLM_CODE_MODEL)', 'Scene Codegen (LLM_CODE_MODEL)')}</span>
                       <input
                         type="text"
                         value={form.llmCodeModel}
                         onChange={(e) => setForm((p) => ({ ...p, llmCodeModel: e.target.value }))}
-                        placeholder="Để trống = dùng Model chính"
+                        placeholder={tx('Để trống = dùng Model chính', 'Leave blank to use primary model')}
                       />
                     </label>
                     <label className="byok-field">
-                      <span className="byok-label">Chấm hình Vision (LLM_CRITIC_MODEL)</span>
+                      <span className="byok-label">{tx('Chấm hình Vision (LLM_CRITIC_MODEL)', 'Visual Critic (LLM_CRITIC_MODEL)')}</span>
                       <input
                         type="text"
                         value={form.llmCriticModel}
                         onChange={(e) => setForm((p) => ({ ...p, llmCriticModel: e.target.value }))}
-                        placeholder="Để trống = dùng Model chính"
+                        placeholder={tx('Để trống = dùng Model chính', 'Leave blank to use primary model')}
                       />
                     </label>
                   </div>
@@ -456,9 +460,9 @@ export default function SettingsModal() {
             <>
               <div className="byok-field">
                 <div className="byok-label-row">
-                  <span className="byok-label">ElevenLabs API Key (TTS Tiếng Việt & Tiếng Anh)</span>
+                  <span className="byok-label">{tx('ElevenLabs API Key (TTS Tiếng Việt & Tiếng Anh)', 'ElevenLabs API Key (English & Vietnamese TTS)')}</span>
                   {savedMeta.hasElevenLabsKey && !form.clearElevenLabsKey ? (
-                    <span className="byok-saved-badge">Đã lưu: {savedMeta.elevenLabsKeyMasked}</span>
+                    <span className="byok-saved-badge">{tx('Đã lưu', 'Saved')}: {savedMeta.elevenLabsKeyMasked}</span>
                   ) : null}
                 </div>
                 <div className="byok-secret-row">
@@ -468,10 +472,10 @@ export default function SettingsModal() {
                     autoComplete="off"
                     spellCheck={false}
                     onChange={(e) => setForm((p) => ({ ...p, elevenLabsKey: e.target.value, clearElevenLabsKey: false }))}
-                    placeholder={savedMeta.hasElevenLabsKey ? 'Để trống để giữ key hiện tại' : 'sk_...'}
+                    placeholder={savedMeta.hasElevenLabsKey ? tx('Để trống để giữ key hiện tại', 'Leave blank to keep saved key') : 'sk_...'}
                   />
                   <button type="button" className="byok-inline-btn" onClick={() => setShowElevenKey((v) => !v)}>
-                    {showElevenKey ? 'Ẩn' : 'Hiện'}
+                    {showElevenKey ? tx('Ẩn', 'Hide') : tx('Hiện', 'Show')}
                   </button>
                   {savedMeta.hasElevenLabsKey && !form.clearElevenLabsKey ? (
                     <button
@@ -479,14 +483,14 @@ export default function SettingsModal() {
                       className="byok-inline-btn is-danger"
                       onClick={() => setForm((p) => ({ ...p, elevenLabsKey: '', clearElevenLabsKey: true }))}
                     >
-                      Xóa
+                      {tx('Xóa', 'Clear')}
                     </button>
                   ) : null}
                 </div>
               </div>
 
               <label className="byok-field">
-                <span className="byok-label">VieNeu-TTS URL (Tùy chọn, giọng Việt tự host)</span>
+                <span className="byok-label">{tx('VieNeu-TTS URL (Tùy chọn, giọng Việt tự host)', 'VieNeu-TTS URL (Optional, self-hosted Vietnamese TTS)')}</span>
                 <input
                   type="url"
                   value={form.vieneuUrl}
@@ -497,9 +501,9 @@ export default function SettingsModal() {
 
               <div className="byok-field">
                 <div className="byok-label-row">
-                  <span className="byok-label">Deepgram API Key (Đồng bộ phụ đề từng chữ)</span>
+                  <span className="byok-label">{tx('Deepgram API Key (Đồng bộ phụ đề từng chữ)', 'Deepgram API Key (Word-level caption alignment)')}</span>
                   {savedMeta.hasDeepgramKey && !form.clearDeepgramKey ? (
-                    <span className="byok-saved-badge">Đã lưu: {savedMeta.deepgramKeyMasked}</span>
+                    <span className="byok-saved-badge">{tx('Đã lưu', 'Saved')}: {savedMeta.deepgramKeyMasked}</span>
                   ) : null}
                 </div>
                 <div className="byok-secret-row">
@@ -509,10 +513,10 @@ export default function SettingsModal() {
                     autoComplete="off"
                     spellCheck={false}
                     onChange={(e) => setForm((p) => ({ ...p, deepgramKey: e.target.value, clearDeepgramKey: false }))}
-                    placeholder={savedMeta.hasDeepgramKey ? 'Để trống để giữ key hiện tại' : 'Tùy chọn, bỏ trống sẽ nội suy tự động'}
+                    placeholder={savedMeta.hasDeepgramKey ? tx('Để trống để giữ key hiện tại', 'Leave blank to keep saved key') : tx('Tùy chọn, bỏ trống sẽ nội suy tự động', 'Optional; falls back to auto timing if empty')}
                   />
                   <button type="button" className="byok-inline-btn" onClick={() => setShowDeepgramKey((v) => !v)}>
-                    {showDeepgramKey ? 'Ẩn' : 'Hiện'}
+                    {showDeepgramKey ? tx('Ẩn', 'Hide') : tx('Hiện', 'Show')}
                   </button>
                   {savedMeta.hasDeepgramKey && !form.clearDeepgramKey ? (
                     <button
@@ -520,7 +524,7 @@ export default function SettingsModal() {
                       className="byok-inline-btn is-danger"
                       onClick={() => setForm((p) => ({ ...p, deepgramKey: '', clearDeepgramKey: true }))}
                     >
-                      Xóa
+                      {tx('Xóa', 'Clear')}
                     </button>
                   ) : null}
                 </div>
@@ -528,9 +532,9 @@ export default function SettingsModal() {
 
               <div className="byok-field">
                 <div className="byok-label-row">
-                  <span className="byok-label">Exa Search API Key (Tìm tư liệu web)</span>
+                  <span className="byok-label">{tx('Exa Search API Key (Tìm tư liệu web)', 'Exa Search API Key (Web research)')}</span>
                   {savedMeta.hasExaKey && !form.clearExaKey ? (
-                    <span className="byok-saved-badge">Đã lưu: {savedMeta.exaKeyMasked}</span>
+                    <span className="byok-saved-badge">{tx('Đã lưu', 'Saved')}: {savedMeta.exaKeyMasked}</span>
                   ) : null}
                 </div>
                 <div className="byok-secret-row">
@@ -540,10 +544,10 @@ export default function SettingsModal() {
                     autoComplete="off"
                     spellCheck={false}
                     onChange={(e) => setForm((p) => ({ ...p, exaKey: e.target.value, clearExaKey: false }))}
-                    placeholder={savedMeta.hasExaKey ? 'Để trống để giữ key hiện tại' : 'Tùy chọn'}
+                    placeholder={savedMeta.hasExaKey ? tx('Để trống để giữ key hiện tại', 'Leave blank to keep saved key') : tx('Tùy chọn', 'Optional')}
                   />
                   <button type="button" className="byok-inline-btn" onClick={() => setShowExaKey((v) => !v)}>
-                    {showExaKey ? 'Ẩn' : 'Hiện'}
+                    {showExaKey ? tx('Ẩn', 'Hide') : tx('Hiện', 'Show')}
                   </button>
                   {savedMeta.hasExaKey && !form.clearExaKey ? (
                     <button
@@ -551,7 +555,7 @@ export default function SettingsModal() {
                       className="byok-inline-btn is-danger"
                       onClick={() => setForm((p) => ({ ...p, exaKey: '', clearExaKey: true, exaEnabled: false }))}
                     >
-                      Xóa
+                      {tx('Xóa', 'Clear')}
                     </button>
                   ) : null}
                 </div>
@@ -561,7 +565,7 @@ export default function SettingsModal() {
                     checked={form.exaEnabled}
                     onChange={(e) => setForm((p) => ({ ...p, exaEnabled: e.target.checked }))}
                   />
-                  <span>Cho phép AI tự động tìm kiếm web qua Exa khi nghiên cứu chủ đề</span>
+                  <span>{tx('Cho phép AI tự động tìm kiếm web qua Exa khi nghiên cứu chủ đề', 'Allow AI to run Exa web search during topic research')}</span>
                 </label>
               </div>
             </>
@@ -588,18 +592,18 @@ export default function SettingsModal() {
             disabled={loading || saving || testing}
             onClick={handleTest}
           >
-            {testing ? 'Đang kiểm tra...' : 'Kiểm tra kết nối'}
+            {testing ? tx('Đang kiểm tra...', 'Testing...') : tx('Kiểm tra kết nối', 'Test Connection')}
           </button>
           <div className="byok-ftr-right">
             <button type="button" className="byok-btn" onClick={closeSettingsModal}>
-              Hủy
+              {tx('Hủy', 'Cancel')}
             </button>
             <button
               type="submit"
               className="byok-btn is-primary"
               disabled={loading || saving}
             >
-              {saving ? 'Đang lưu...' : 'Lưu & Áp dụng ngay'}
+              {saving ? tx('Đang lưu...', 'Saving...') : tx('Lưu & Áp dụng ngay', 'Save & Apply')}
             </button>
           </div>
         </div>

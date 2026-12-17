@@ -216,10 +216,12 @@ export default function Panel() {
     <div className="studio-viewport-head">
       <div className="studio-preview-head-left">
         <span className="studio-preview-head-title">
-          {isApprovalStateRoot ? 'Kịch bản phân cảnh' : 'Xem trước'}
+          {isApprovalStateRoot
+            ? (s.uiLang === 'en' ? 'Storyboard' : 'Kịch bản phân cảnh')
+            : (s.uiLang === 'en' ? 'Preview' : 'Xem trước')}
         </span>
         <span className="pd-res-tag mono num">{resLabel}</span>
-        {isApprovalStateRoot ? <span className="story-dash-chip" style={{ marginLeft: 4 }}>Chờ duyệt</span> : null}
+        {isApprovalStateRoot ? <span className="story-dash-chip" style={{ marginLeft: 4 }}>{s.uiLang === 'en' ? 'Awaiting Approval' : 'Chờ duyệt'}</span> : null}
       </div>
       <div className="studio-viewport-tools">
         <button
@@ -227,10 +229,10 @@ export default function Panel() {
           className={'studio-vp-btn pd-cursors-btn' + (cursorsOn ? ' active' : '') + (cursorsOn && agentActivity.isLive ? ' is-live' : '')}
           aria-pressed={cursorsOn}
           onClick={toggleCursors}
-          title="Con trỏ AI chạy theo tiến trình thực tế (tự hiện khi AI đang dựng; bấm chip bên trái để kiểm tra từng vai trò)"
+          title={s.uiLang === 'en' ? 'Live AI agent cursors on the stage' : 'Con trỏ AI chạy theo tiến trình thực tế (tự hiện khi AI đang dựng; bấm chip bên trái để kiểm tra từng vai trò)'}
         >
           <IconPointer size={13} />
-          <span>Trỏ AI</span>
+          <span>{s.uiLang === 'en' ? 'AI Cursors' : 'Trỏ AI'}</span>
           {cursorsOn && agentActivity.isLive ? <i className="pd-cursors-live-dot" aria-hidden="true" /> : null}
         </button>
         {(() => {
@@ -299,9 +301,9 @@ export default function Panel() {
             type="button"
             className="editorial-render-cta preview-export-btn"
             onClick={() => window.dispatchEvent(new CustomEvent('motion:trigger-render', { detail: { mode: 'gpu' } }))}
-            title="Xuất video MP4 ngay"
+            title={s.uiLang === 'en' ? 'Export MP4 video now' : 'Xuất video MP4 ngay'}
           >
-            <span>Xuất MP4</span>
+            <span>{s.uiLang === 'en' ? 'Export MP4' : 'Xuất MP4'}</span>
           </button>
         ) : null}
         {typeof window !== 'undefined' && window.motionDesktop?.isDesktopApp ? (
@@ -1244,7 +1246,7 @@ function Stage({ d, editorSnapshot, setEditorSnapshot, openScene, safe = false, 
               </div>
               <h2>AI Video &amp;<br />Motion Design</h2>
               <div className="studio-idle-accent-line" />
-              <p>Tạo video chuyên nghiệp bằng AI, Code và Motion</p>
+              <p>{s.uiLang === 'en' ? 'Create pro motion videos with AI, Code & Animation' : 'Tạo video chuyên nghiệp bằng AI, Code và Motion'}</p>
             </div>
           </div>
         ) : null}
@@ -1361,6 +1363,7 @@ const SceneStrip = memo(function SceneStrip({
     liveCodePreview: st.liveCodePreview,
     timelineBpm: st.timeline?.bpm || 0,
     targetScene: st.targetScene,
+    uiLang: st.uiLang,
   }));
   const [histBusy, setHistBusy] = useState(false);
 
@@ -1468,9 +1471,9 @@ const SceneStrip = memo(function SceneStrip({
   });
 
   const placeholderScenes = [
-    { idx: 0, numStr: '01', label: 'Mở đầu', cur: true },
-    { idx: 1, numStr: '02', label: 'Nội dung chính', cur: false },
-    { idx: 2, numStr: '03', label: 'Kết thúc', cur: false },
+    { idx: 0, numStr: '01', label: s.uiLang === 'en' ? 'Opening' : 'Mở đầu', cur: true },
+    { idx: 1, numStr: '02', label: s.uiLang === 'en' ? 'Main Story' : 'Nội dung chính', cur: false },
+    { idx: 2, numStr: '03', label: s.uiLang === 'en' ? 'Outro' : 'Kết thúc', cur: false },
   ];
 
   const renderedSceneClips = (sceneClips.length > 0 && id) ? sceneClips : placeholderScenes.map(item => (
@@ -1492,23 +1495,23 @@ const SceneStrip = memo(function SceneStrip({
 
   const bpmValue = Math.round(Number(audioPlan?.bpm || s.timelineBpm || 0) || 0);
   const statsParts = [
-    `${a.length} cảnh`,
+    `${a.length} ${s.uiLang === 'en' ? (a.length === 1 ? 'scene' : 'scenes') : 'cảnh'}`,
     total > 0 ? fmtTick(total) : '',
-    voice.length ? `${voice.length} thoại` : '',
+    voice.length ? `${voice.length} ${s.uiLang === 'en' ? 'lines' : 'thoại'}` : '',
     bpmValue ? `${bpmValue} BPM` : '',
   ].filter(Boolean);
 
-  return (<div className="studio-timeline editorial-timeline pd-scene-timeline" role="group" aria-label="Timeline phân cảnh">
+  return (<div className="studio-timeline editorial-timeline pd-scene-timeline" role="group" aria-label={s.uiLang === 'en' ? 'Scene timeline' : 'Timeline phân cảnh'}>
     <div className="pd-tl-hdr">
       <div className="pd-tl-hdr-left">
         <strong className="editorial-timeline-heading">Timeline</strong>
         <span className="pd-tl-stats num">{statsParts.join(' · ')}</span>
       </div>
       <div className="pd-tl-hdr-right">
-        <button type="button" className="pd-tl-hist-btn" disabled={!editorSnapshot?.history?.canUndo || histBusy} onClick={() => doHistory('undo')} title="Hoàn tác" aria-label="Hoàn tác"><IconUndo size={12} /></button>
-        <button type="button" className="pd-tl-hist-btn" disabled={!editorSnapshot?.history?.canRedo || histBusy} onClick={() => doHistory('redo')} title="Làm lại" aria-label="Làm lại"><IconRedo size={12} /></button>
-        <button type="button" className="pd-tl-fit-btn" onClick={() => onFitTimeline?.()} title="Thu gọn Timeline và khung xem trước về 100%">
-          Vừa khung
+        <button type="button" className="pd-tl-hist-btn" disabled={!editorSnapshot?.history?.canUndo || histBusy} onClick={() => doHistory('undo')} title={s.uiLang === 'en' ? 'Undo' : 'Hoàn tác'} aria-label={s.uiLang === 'en' ? 'Undo' : 'Hoàn tác'}><IconUndo size={12} /></button>
+        <button type="button" className="pd-tl-hist-btn" disabled={!editorSnapshot?.history?.canRedo || histBusy} onClick={() => doHistory('redo')} title={s.uiLang === 'en' ? 'Redo' : 'Làm lại'} aria-label={s.uiLang === 'en' ? 'Redo' : 'Làm lại'}><IconRedo size={12} /></button>
+        <button type="button" className="pd-tl-fit-btn" onClick={() => onFitTimeline?.()} title={s.uiLang === 'en' ? 'Fit timeline & preview to 100%' : 'Thu gọn Timeline và khung xem trước về 100%'}>
+          {s.uiLang === 'en' ? 'Fit' : 'Vừa khung'}
         </button>
       </div>
     </div>
@@ -1533,7 +1536,7 @@ const SceneStrip = memo(function SceneStrip({
         <div className={'studio-timeline-row studio-scene-row' + (isTrackAiTargeted ? ' is-ai-target' : '')}>
           <div className="studio-timeline-label">
             <IconFilm size={12} />
-            <span className="studio-track-name">Cảnh</span>
+            <span className="studio-track-name">{s.uiLang === 'en' ? 'Scenes' : 'Cảnh'}</span>
           </div>
           <div className="studio-timeline-lane" data-cursor-target="track-shots" onClick={handleRulerClick}>
             {renderedSceneClips}
@@ -1549,13 +1552,15 @@ const SceneStrip = memo(function SceneStrip({
         </span>
         {selectedSceneIndex >= 0 ? (
           <span className="pd-tl-guide-text">
-            <span className="pd-tl-guide-fixed">Đang chọn <strong>Cảnh {String(selectedSceneIndex + 1).padStart(2, '0')}</strong></span>
+            <span className="pd-tl-guide-fixed">{s.uiLang === 'en' ? 'Selected ' : 'Đang chọn '}<strong>{s.uiLang === 'en' ? 'Scene' : 'Cảnh'} {String(selectedSceneIndex + 1).padStart(2, '0')}</strong></span>
             {selectedSceneTitle ? <span className="pd-tl-guide-scene" title={selectedSceneTitle}>· {selectedSceneTitle}</span> : null}
-            <span className="pd-tl-guide-fixed">— nhắn khung chat để AI sửa</span>
+            <span className="pd-tl-guide-fixed">{s.uiLang === 'en' ? ' — message in chat to edit' : '— nhắn khung chat để AI sửa'}</span>
           </span>
         ) : (
           <span className="pd-tl-guide-text">
-            Chọn một cảnh ở trên rồi nhắn trong khung chat để AI chỉnh sửa riêng cảnh đó.
+            {s.uiLang === 'en'
+              ? 'Select a scene above, then message in chat to have AI edit that specific scene.'
+              : 'Chọn một cảnh ở trên rồi nhắn trong khung chat để AI chỉnh sửa riêng cảnh đó.'}
           </span>
         )}
       </div>
