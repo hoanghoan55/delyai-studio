@@ -38,9 +38,10 @@ npx playwright-core install chromium
 npm run build
 ```
 
-### 2. Configure `.env`
+### 2. Configure your API Key (Web UI or `.env`)
 
-Copy `.env.example` to `.env` and add your LLM provider credentials:
+- **Option A — In the Web UI (easiest):** Start the Studio (`npm start`), click the **API Key** button in the top bar, choose a provider preset (OpenRouter, OpenAI, Google Gemini, DeepSeek, Ollama, or Custom), paste your key, click **Test Connection**, and save. Keys are stored locally in `.env` and take effect immediately without restarting.
+- **Option B — Manual `.env`:** Copy `.env.example` to `.env` and add your LLM provider credentials:
 
 ```bash
 cp .env.example .env

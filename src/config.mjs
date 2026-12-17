@@ -215,6 +215,13 @@ export function loadConfig(overrides = {}) {
   };
 }
 
+export function resolveOpenAIBaseUrl(rawUrl) {
+  const clean = String(rawUrl || '').trim().replace(/\/+$/, '');
+  if (!clean) return '';
+  if (/\/v\d+(?:alpha|beta)?(?:\/openai)?$/i.test(clean)) return clean;
+  return `${clean}/v1`;
+}
+
 export function requireKeys(cfg, what = ['router', 'tts']) {
   const miss = [];
   if (what.includes('router') && !cfg.router.url) miss.push('LLM_BASE_URL (or NINEROUTER_URL)');

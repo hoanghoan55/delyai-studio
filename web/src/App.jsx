@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, getLastProjectsSync } from './api.mjs';
-import { useS, setS, reload, setDraftFor, selectProject, collectionFromUrl, projectFromUrl, openCollection, newVideoDraft, setView, refreshProjects, refreshBrandKits, openBrandKitModal, cancelAllActiveJobs, toggleTheme, setAccent, notify } from './state.mjs';
+import { useS, setS, reload, setDraftFor, selectProject, collectionFromUrl, projectFromUrl, openCollection, newVideoDraft, setView, refreshProjects, refreshBrandKits, openBrandKitModal, openSettingsModal, cancelAllActiveJobs, toggleTheme, setAccent, notify } from './state.mjs';
 import { ACCEPT_MEDIA, MAX_PROJECT_MEDIA_BYTES, formatFileSize, readMediaFiles, revokeMediaItem } from './media-upload.mjs';
 import { SectionErrorBoundary } from './ErrorBoundary.jsx';
 import Sidebar from './Sidebar.jsx';
@@ -13,6 +13,7 @@ import StudioInspector from './editor/Inspector.jsx';
 import MediaStudioModal from './MediaStudioModal.jsx';
 import UserTemplateModal from './UserTemplateModal.jsx';
 import BrandKitModal from './BrandKitModal.jsx';
+import SettingsModal from './SettingsModal.jsx';
 import { NotificationViewport, NotificationBell } from './NotificationSystem.jsx';
 import { UploadStatusBar } from './UploadStatusBar.jsx';
 import { DelyaiMark, IconStudio, IconFolder, IconPlus, IconTemplate, IconDesign, IconSearch, IconSpark, IconSliders, IconShield, IconBell, IconLibrary, IconFilm, IconFileText, IconBolt, IconUser, IconMonitor, IconMusic, IconCheck } from './Icons.jsx';
@@ -646,7 +647,7 @@ export default function App() {
     api.userTemplates().then(r => { if (!disposed && Array.isArray(r?.templates)) setS({ userTemplates: r.templates }); })
       .catch(() => {});
     refreshBrandKits().catch(() => {});
-    api.config().then(c => { if (!disposed) setS({ formats: c.formats, fonts: c.fonts || [], language: c.language === 'en' ? 'en' : 'vi', sceneEditScopedEnabled: !!c.sceneEditScopedEnabled, studioEditorUI: c.studioEditorUI !== false, studioManualEdit: !!c.studioManualEdit, ttsProviders: c.ttsProviders || [], ttsProvider: c.ttsProvider || null, ttsVoices: c.ttsVoices || [], defaultTtsVoice: c.defaultTtsVoice || 'Hải Đăng', ...(c.bgmLibrary ? { bgmLibrary: c.bgmLibrary } : {}), appVersion: c.version || '', buildId: c.buildId || '', cloudUpdateAvailable: false, cloudUpdateBuildId: '', ...(c.cloudSync ? { projectsSyncing: !!(c.cloudSync.enabled && c.cloudSync.status === 'syncing'), projectsSyncProgress: c.cloudSync } : {}) }); })
+    api.config().then(c => { if (!disposed) setS({ formats: c.formats, fonts: c.fonts || [], language: c.language === 'en' ? 'en' : 'vi', sceneEditScopedEnabled: !!c.sceneEditScopedEnabled, studioEditorUI: c.studioEditorUI !== false, studioManualEdit: !!c.studioManualEdit, ttsProviders: c.ttsProviders || [], ttsProvider: c.ttsProvider || null, ttsVoices: c.ttsVoices || [], defaultTtsVoice: c.defaultTtsVoice || 'Hải Đăng', ...(c.bgmLibrary ? { bgmLibrary: c.bgmLibrary } : {}), byokConfigured: c.byokConfigured !== false, llmModel: c.model || '', appVersion: c.version || '', buildId: c.buildId || '', cloudUpdateAvailable: false, cloudUpdateBuildId: '', ...(c.cloudSync ? { projectsSyncing: !!(c.cloudSync.enabled && c.cloudSync.status === 'syncing'), projectsSyncProgress: c.cloudSync } : {}) }); })
       .catch(error => { if (!disposed) setS({ configError: error.message || 'Không tải được cấu hình.' }); });
     api.projects().then(projects => {
       if (disposed) return;
@@ -1081,6 +1082,7 @@ export default function App() {
     </>}
     <UserTemplateModal />
     <BrandKitModal />
+    <SettingsModal />
     <NotificationViewport />
   </div>);
 }
@@ -1299,6 +1301,16 @@ export function StudioTopbar({ s, libraryTab, onLibraryTab }) {
       <button type="button" className={active === 'guide' ? 'active' : ''} aria-current={active === 'guide' ? 'page' : undefined} onClick={openGuide} title="Hướng dẫn viết Prompt chuẩn để tạo video đẹp nhất"><IconFileText size={14} /><span>Hướng dẫn</span></button>
     </nav>
     <div className="studio-global-right">
+      <button
+        type="button"
+        className={`byok-top-btn${s.byokConfigured === false ? ' is-missing' : ''}`}
+        onClick={openSettingsModal}
+        title={s.llmModel ? `API Key & Model (${s.llmModel})` : 'Cài đặt API Key (BYOK)'}
+      >
+        <span className={`byok-top-dot${s.byokConfigured === false ? ' is-warn' : ''}`} aria-hidden="true" />
+        <span>{s.byokConfigured === false ? 'Cài API Key' : 'API Key'}</span>
+      </button>
+
       <div className="pd-mode-switch pd-seg-mode" role="group" aria-label="Chế độ giao diện">
         <button
           type="button"

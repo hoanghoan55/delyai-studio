@@ -172,7 +172,7 @@ function persistNotifications(list) {
 let notifSeq = 0;
 let lastDedupedToast = { key: '', at: 0 };
 
-let S = { id: null, ...EMPTY_PROJECT_STATE, theme: initialTheme, accent: initialAccent, liveCodeEnabled: initialLiveCode, collections: [], collectionsLoading: true, collectionsError: '', collectionsErrorStatus: 0, projectsLoading: true, projectsError: '', projectsErrorStatus: 0, projectsSyncing: false, projectsSyncProgress: null, templatesLoading: true, userTemplates: [], userTemplatesLoading: false, userTemplateModalOpen: false, userTemplateSaveTarget: null, selectedUserTemplate: null, userTemplateMode: 'strict', brandKits: [], brandKitsLoading: false, brandKitModalOpen: false, selectedBrandKit: null, brandKitClearedByUser: false, brandKitOverrides: { ...DEFAULT_BRAND_KIT_OVERRIDES }, configError: '', bootstrapRetry: 0, appVersion: '', buildId: '', cloudUpdateAvailable: false, cloudUpdateBuildId: '', nativeUpdateStatus: null, stylePreset: 'modern', exportSize: 'auto', exportQuality: 'smooth', format: 'youtube', mute: { music: false, vo: false }, toast: '', toasts: [], notifications: loadStoredNotifications(), notificationCenterOpen: false, drafts: {}, draftVersion: 0, view: 'explore', templates: [], projectIntakeOpen: false, showProjectsOverview: false, aud: 'operator', autoPilot: true, ttsProviders: [], ttsProvider: null, ttsProviderSel: '', ttsVoiceSel: '', ttsSpeedSel: 0, ttsVoices: [], defaultTtsVoice: 'Hải Đăng', voicesRefreshing: false, bgmLibrary: { builtin: [], user: [] }, bgmUploading: false, bgmUploadPct: 0, customVoUploading: false, customVoUploadPct: 0 };
+let S = { id: null, ...EMPTY_PROJECT_STATE, theme: initialTheme, accent: initialAccent, liveCodeEnabled: initialLiveCode, settingsModalOpen: false, byokConfigured: true, llmModel: '', collections: [], collectionsLoading: true, collectionsError: '', collectionsErrorStatus: 0, projectsLoading: true, projectsError: '', projectsErrorStatus: 0, projectsSyncing: false, projectsSyncProgress: null, templatesLoading: true, userTemplates: [], userTemplatesLoading: false, userTemplateModalOpen: false, userTemplateSaveTarget: null, selectedUserTemplate: null, userTemplateMode: 'strict', brandKits: [], brandKitsLoading: false, brandKitModalOpen: false, selectedBrandKit: null, brandKitClearedByUser: false, brandKitOverrides: { ...DEFAULT_BRAND_KIT_OVERRIDES }, configError: '', bootstrapRetry: 0, appVersion: '', buildId: '', cloudUpdateAvailable: false, cloudUpdateBuildId: '', nativeUpdateStatus: null, stylePreset: 'modern', exportSize: 'auto', exportQuality: 'smooth', format: 'youtube', mute: { music: false, vo: false }, toast: '', toasts: [], notifications: loadStoredNotifications(), notificationCenterOpen: false, drafts: {}, draftVersion: 0, view: 'explore', templates: [], projectIntakeOpen: false, showProjectsOverview: false, aud: 'operator', autoPilot: true, ttsProviders: [], ttsProvider: null, ttsProviderSel: '', ttsVoiceSel: '', ttsSpeedSel: 0, ttsVoices: [], defaultTtsVoice: 'Hải Đăng', voicesRefreshing: false, bgmLibrary: { builtin: [], user: [] }, bgmUploading: false, bgmUploadPct: 0, customVoUploading: false, customVoUploadPct: 0 };
 const subs = new Set();
 
 function buildNotificationRecord(input) {
@@ -2967,6 +2967,14 @@ export function clearSelectedBrandKit() {
     durationMs: 3200,
     recordHistory: false,
   });
+}
+
+export function openSettingsModal() {
+  setS({ settingsModalOpen: true });
+}
+
+export function closeSettingsModal() {
+  setS({ settingsModalOpen: false });
 }
 
 export async function removeProject(id) {

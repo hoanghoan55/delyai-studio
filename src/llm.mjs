@@ -1,5 +1,6 @@
 /* Client 9router — OpenAI-compatible: POST {url}/v1/chat/completions (SSE stream), GET {url}/v1/models.
    Tham khảo: https://raw.githubusercontent.com/decolua/9router/refs/heads/master/skills/9router-chat/SKILL.md */
+import { resolveOpenAIBaseUrl } from './config.mjs';
 import {
   adaptRequestBodyOnError,
   buildQuirkKey,
@@ -31,7 +32,8 @@ const isQuotaError = (status, body) => [402, 403, 429, 503].includes(status)
   && /insufficient[_ -]quota|quota.{0,40}(?:exceed|exhaust|limit)|(?:exhaust|deplet).{0,30}(?:credit|balance)|(?:credit|balance).{0,30}(?:exhaust|insufficient|zero)|out of credits|billing limit/i.test(String(body || ''));
 
 export async function listModels(cfg) {
-  const r = await fetch(`${cfg.router.url}/v1/models`, { headers: headers(cfg), signal: AbortSignal.timeout(30000) });
+  const base = resolveOpenAIBaseUrl(cfg.router.url);
+  const r = await fetch(`${base}/models`, { headers: headers(cfg), signal: AbortSignal.timeout(30000) });
   const txt = await r.text();
   if (!r.ok) throw new LLMError(explain(r.status, txt), r.status, txt);
   let j; try { j = JSON.parse(txt); } catch { throw new LLMError('Dịch vụ AI trả về dữ liệu không hợp lệ.'); }
@@ -150,7 +152,8 @@ export async function chat(cfg, { messages, model, maxTokens, maxStreamBytes, ca
     const t2 = remainingCap ? setTimeout(() => { capped = true; ctl.abort(new Error('LLM_CALL_TIMEOUT')); }, remainingCap) : null;
     try {
       arm();
-      const res = await fetch(`${cfg.router.url}/v1/chat/completions`, { method: 'POST', headers: headers(cfg, activeKey), body: JSON.stringify(body), signal: ctl.signal });
+      const base = resolveOpenAIBaseUrl(cfg.router.url);
+      const res = await fetch(`${base}/chat/completions`, { method: 'POST', headers: headers(cfg, activeKey), body: JSON.stringify(body), signal: ctl.signal });
       if (!res.ok) {
         const txt = await res.text(); const err = new LLMError(explain(res.status, txt), res.status, txt);
         if (!fallbackUsed && cfg.router.fallbackKey && isQuotaError(res.status, txt)) {

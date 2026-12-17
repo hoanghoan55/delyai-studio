@@ -113,6 +113,9 @@ export const api = {
   openProjectMp4: id => fetch(`/api/projects/${encodeURIComponent(id)}/open-mp4`, { method: 'POST', headers: authHeaders({ 'content-type': 'application/json' }), body: '{}' }).then(j),
   submitResearchCapture: (id, payload) => fetch(`/api/projects/${encodeURIComponent(id)}/research-capture`, { method: 'POST', headers: authHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(payload || {}) }).then(j),
   config: () => fetch('/api/config', { headers: authHeaders(), cache: 'no-store' }).then(j),
+  getSettings: () => fetch('/api/settings', { headers: authHeaders(), cache: 'no-store' }).then(j),
+  saveSettings: body => fetch('/api/settings', { method: 'POST', headers: authHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body || {}) }).then(j),
+  testSettings: body => fetch('/api/settings/test', { method: 'POST', headers: authHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body || {}) }).then(j),
   voices: (refresh = false) => fetch('/api/voices' + (refresh ? '?refresh=1' : ''), { headers: authHeaders(), cache: 'no-store' }).then(j),
   previewVoice: async (voiceId, text = '', signal, provider = '') => {
     const res = await fetch('/api/voices/preview', {

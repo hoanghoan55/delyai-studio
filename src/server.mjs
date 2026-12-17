@@ -43,6 +43,7 @@ async function ingestProjectAttachments(projectDir, rawList = [], { ffmpeg } = {
   };
 }
 import { RenderQueue } from './render-queue.mjs';
+import { applyByokSettings, getPublicSettings, isByokConfigured, testLlmConnection } from './byok-settings.mjs';
 import { exportsDirFor, resolveOrSyncExportedMp4 } from './export-dir.mjs';
 import { ELEVENLABS_DEFAULT_EN_VOICE_ID, findElevenLabsVoice, findStaticVoicePreview, getVoiceCatalog, isElevenLabsVoiceId, isRemovedTtsProvider, listVisibleTtsProviders, synthesizeVoicePreview } from './vieneu-voices.mjs';
 import { detectExplicitLanguageDirective, isEnglishLanguage, normalizeLanguage } from './language.mjs';
@@ -759,6 +760,33 @@ export async function startServer(cfg) {
           return res.end(bodyBuf);
         }
 
+        if (seg[0] === 'settings') {
+          if (!localDirect) {
+            return json(res, 403, { error: 'Chỉ cho phép cấu hình API Key trực tiếp khi chạy trên máy cục bộ (localhost).' });
+          }
+          if (seg.length === 1 && req.method === 'GET') {
+            return json(res, 200, { ok: true, settings: getPublicSettings(cfg) });
+          }
+          if (seg.length === 1 && req.method === 'POST') {
+            const b = await readBody(req);
+            const settings = applyByokSettings(cfg, b || {});
+            const catalog = await getVoiceCatalog(cfg, { refresh: false });
+            return json(res, 200, {
+              ok: true,
+              settings,
+              ttsProviders: listVisibleTtsProviders(cfg),
+              ttsVoices: catalog.voices,
+              defaultTtsVoice: catalog.defaultVoice,
+            });
+          }
+          if (seg[1] === 'test' && req.method === 'POST') {
+            const b = await readBody(req);
+            const result = await testLlmConnection(cfg, b || {});
+            return json(res, 200, result);
+          }
+          return json(res, 405, { error: 'Phương thức không hỗ trợ.' });
+        }
+
         if (seg[0] === 'config' && req.method === 'GET') {
           const pkgVersion = readPackageVersion(cfg.root);
           const buildId = computeBuildId(cfg.root, pkgVersion);
@@ -783,6 +811,7 @@ export async function startServer(cfg) {
             model: cfg.router.model || null,
             hasRouterKey: !!cfg.router.key,
             hasTtsKey: !!cfg.tts.key,
+            byokConfigured: isByokConfigured(cfg),
             sceneEditScopedEnabled: !!cfg.sceneEditScopedEnabled,
             studioManualEdit: !!cfg.studioManualEdit,
           });
