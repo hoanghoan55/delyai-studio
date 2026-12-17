@@ -1,0 +1,345 @@
+{
+ "fps": 30,
+ "total_s": 28.0,
+ "total_frames": 840,
+ "snap": "bar",
+ "bpm": 120.0,
+ "scenes": [
+  {
+   "id": "s1",
+   "layout": "hook_question",
+   "start_s": 0.0,
+   "end_s": 4.0,
+   "start_frame": 0,
+   "duration_frames": 120,
+   "narration": {
+    "file": "vo/s1.wav",
+    "start_s": 0.55,
+    "end_s": 2.872,
+    "abs_start_s": 0.55
+   },
+   "reveal_s": []
+  },
+  {
+   "id": "s2",
+   "layout": "big_stat",
+   "start_s": 4.0,
+   "end_s": 8.0,
+   "start_frame": 120,
+   "duration_frames": 120,
+   "narration": {
+    "file": "vo/s2.wav",
+    "start_s": 0.55,
+    "end_s": 2.129,
+    "abs_start_s": 4.55
+   },
+   "reveal_s": [
+    5.103
+   ]
+  },
+  {
+   "id": "s3",
+   "layout": "steps_checklist",
+   "start_s": 8.0,
+   "end_s": 14.0,
+   "start_frame": 240,
+   "duration_frames": 180,
+   "narration": {
+    "file": "vo/s3.wav",
+    "start_s": 0.55,
+    "end_s": 4.838,
+    "abs_start_s": 8.55
+   },
+   "reveal_s": [
+    9.05,
+    10.48,
+    11.909
+   ]
+  },
+  {
+   "id": "s4",
+   "layout": "before_after",
+   "start_s": 14.0,
+   "end_s": 20.0,
+   "start_frame": 420,
+   "duration_frames": 180,
+   "narration": {
+    "file": "vo/s4.wav",
+    "start_s": 0.55,
+    "end_s": 3.754,
+    "abs_start_s": 14.55
+   },
+   "reveal_s": [
+    15.111,
+    16.713
+   ]
+  },
+  {
+   "id": "s5",
+   "layout": "feature_cards",
+   "start_s": 20.0,
+   "end_s": 24.0,
+   "start_frame": 600,
+   "duration_frames": 120,
+   "narration": {
+    "file": "vo/s5.wav",
+    "start_s": 0.55,
+    "end_s": 3.545,
+    "abs_start_s": 20.55
+   },
+   "reveal_s": [
+    20.899,
+    21.898,
+    22.896
+   ]
+  },
+  {
+   "id": "s6",
+   "layout": "cta_end",
+   "start_s": 24.0,
+   "end_s": 28.0,
+   "start_frame": 720,
+   "duration_frames": 120,
+   "narration": {
+    "file": "vo/s6.wav",
+    "start_s": 0.55,
+    "end_s": 3.22,
+    "abs_start_s": 24.55
+   },
+   "reveal_s": []
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.0,
+   "sfx": "impact",
+   "gain_db": -8,
+   "scene": "s1",
+   "why": "mở đầu"
+  },
+  {
+   "t": 0.45,
+   "sfx": "whoosh",
+   "gain_db": -12,
+   "scene": "s1",
+   "why": "chữ vào"
+  },
+  {
+   "t": 3.65,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s1",
+   "why": "ra cảnh"
+  },
+  {
+   "t": 3.88,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s2",
+   "why": "vào cảnh"
+  },
+  {
+   "t": 5.103,
+   "sfx": "pop",
+   "gain_db": -9,
+   "scene": "s2",
+   "why": "số xuất hiện"
+  },
+  {
+   "t": 5.203,
+   "sfx": "riser",
+   "gain_db": -16,
+   "scene": "s2",
+   "why": "đếm lên"
+  },
+  {
+   "t": 6.403,
+   "sfx": "chime",
+   "gain_db": -12,
+   "scene": "s2",
+   "why": "đếm xong"
+  },
+  {
+   "t": 7.65,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s2",
+   "why": "ra cảnh"
+  },
+  {
+   "t": 7.88,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s3",
+   "why": "vào cảnh"
+  },
+  {
+   "t": 9.05,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s3",
+   "why": "bước"
+  },
+  {
+   "t": 9.17,
+   "sfx": "tick",
+   "gain_db": -14,
+   "scene": "s3",
+   "why": "đánh dấu"
+  },
+  {
+   "t": 10.48,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s3",
+   "why": "bước"
+  },
+  {
+   "t": 10.6,
+   "sfx": "tick",
+   "gain_db": -14,
+   "scene": "s3",
+   "why": "đánh dấu"
+  },
+  {
+   "t": 11.909,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s3",
+   "why": "bước"
+  },
+  {
+   "t": 12.029,
+   "sfx": "tick",
+   "gain_db": -14,
+   "scene": "s3",
+   "why": "đánh dấu"
+  },
+  {
+   "t": 12.409,
+   "sfx": "chime",
+   "gain_db": -12,
+   "scene": "s3",
+   "why": "hoàn tất"
+  },
+  {
+   "t": 13.65,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s3",
+   "why": "ra cảnh"
+  },
+  {
+   "t": 13.88,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s4",
+   "why": "vào cảnh"
+  },
+  {
+   "t": 15.111,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s4",
+   "why": "trước"
+  },
+  {
+   "t": 16.713,
+   "sfx": "chime",
+   "gain_db": -11,
+   "scene": "s4",
+   "why": "sau"
+  },
+  {
+   "t": 19.65,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s4",
+   "why": "ra cảnh"
+  },
+  {
+   "t": 19.88,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s5",
+   "why": "vào cảnh"
+  },
+  {
+   "t": 20.819,
+   "sfx": "whoosh",
+   "gain_db": -16,
+   "scene": "s5",
+   "why": "thẻ trượt"
+  },
+  {
+   "t": 20.899,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s5",
+   "why": "thẻ vào"
+  },
+  {
+   "t": 21.818,
+   "sfx": "whoosh",
+   "gain_db": -16,
+   "scene": "s5",
+   "why": "thẻ trượt"
+  },
+  {
+   "t": 21.898,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s5",
+   "why": "thẻ vào"
+  },
+  {
+   "t": 22.816,
+   "sfx": "whoosh",
+   "gain_db": -16,
+   "scene": "s5",
+   "why": "thẻ trượt"
+  },
+  {
+   "t": 22.896,
+   "sfx": "pop",
+   "gain_db": -10,
+   "scene": "s5",
+   "why": "thẻ vào"
+  },
+  {
+   "t": 23.65,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s5",
+   "why": "ra cảnh"
+  },
+  {
+   "t": 23.88,
+   "sfx": "whoosh",
+   "gain_db": -10,
+   "scene": "s6",
+   "why": "vào cảnh"
+  },
+  {
+   "t": 24.15,
+   "sfx": "riser",
+   "gain_db": -12,
+   "scene": "s6",
+   "why": "dồn lên"
+  },
+  {
+   "t": 24.55,
+   "sfx": "impact",
+   "gain_db": -8,
+   "scene": "s6",
+   "why": "chốt"
+  },
+  {
+   "t": 26.152,
+   "sfx": "chime",
+   "gain_db": -11,
+   "scene": "s6",
+   "why": "nút CTA"
+  }
+ ]
+}

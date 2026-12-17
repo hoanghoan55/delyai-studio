@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root = path.resolve('bench/edit-real-ab-2026-10-30');
+const report = JSON.parse(fs.readFileSync(path.join(root, 'results.json'), 'utf8'));
+const summary = JSON.parse(fs.readFileSync(path.join(root, 'summary.json'), 'utf8'));
+const f = n => n == null ? 'không có' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
+const describe = row => {
+  if (!row) return 'không chạy';
+  const token = row.usage ? f(row.usage.total_tokens) : 'không rõ token';
+  const status = row.localGateWouldReject ? 'kiểm tra bố cục sẽ từ chối' : row.accepted ? 'qua bước thử' : row.rolledBack ? 'hoàn tác' : 'không có patch được nhận';
+  return `${token}; ${f(row.generationSeconds)}s; ${status}`;
+};
+const p = summary.variants.project, s = summary.variants.scene;
+let md = `# Benchmark 10 trường hợp sửa cảnh\n\nModel tạo patch: ${summary.model}; model đánh giá hình ảnh: ${summary.critic}. Hai prompt nhận cùng yêu cầu sửa và giới hạn đầu ra yêu cầu 4.000 token. Các video được sao chép, không sửa bản gốc. Chạy bốn lượt song song, vì vậy thời gian có thể chịu ảnh hưởng tải.\n\n`;
+md += `| Chỉ số | Prompt toàn video | Prompt theo cảnh |\n|---|---:|---:|\n`;
+for (const [label, key] of [['Số lượt', 'attempts'], ['Patch khớp và có thay đổi', 'patchValid'], ['Qua kiểm tra kỹ thuật', 'technicalPass'], ['Hoàn tác sau áp patch', 'rolledBack'], ['Qua bước thử ban đầu', 'accepted'], ['Qua sau đối chiếu cảnh báo bố cục', 'acceptedAfterLocalAudit'], ['Có usage', 'usageKnown'], ['Usage không rõ', 'usageUnknown'], ['Vượt 4.000 token đầu ra', 'outputExceeded'], ['Trung vị input (các lượt có usage)', 'inputMedian'], ['Trung vị output (các lượt có usage)', 'outputMedian'], ['Trung vị tổng token (các lượt có usage)', 'totalMedian'], ['Trung vị thời gian sinh patch, giây', 'secondsMedian'], ['Được chấm hình ảnh', 'visualReviewed'], ['Chấm có lỗi hình mới', 'visualRegressions'], ['Token sinh patch đã biết', 'paidTokensKnown'], ['Token chấm hình đã biết', 'criticTokensKnown']]) md += `| ${label} | ${f(p[key])} | ${f(s[key])} |\n`;
+md += `\nTrung vị giảm input theo từng cặp có đủ usage: ${f(summary.medianPairedInputReductionPercent)}%, tính từ ${summary.pairedInputReductions.length}/10 cặp. Usage bị thiếu không được coi là 0; tổng chi phí thực có thể lớn hơn số đã biết. Năm trường hợp có bản gốc không qua validator; các lượt này không chứng minh an toàn. Số hoàn tác gồm cả các bản gốc đã lỗi và không đồng nghĩa mọi lỗi do patch mới tạo ra.\n\n`;
+md += `| Trường hợp | Prompt toàn video: token; giây; kết quả | Prompt theo cảnh: token; giây; kết quả |\n|---|---|---|\n`;
+report.cases.forEach((item, i) => { const a = report.rows.find(r => r.caseIndex === i && r.variant === 'project'), b = report.rows.find(r => r.caseIndex === i && r.variant === 'scene'); md += `| ${i + 1}. ${item.id}, cảnh ${item.sceneIndex + 1} | ${describe(a)} | ${describe(b)} |\n`; });
+md += '\n## Đánh giá thẩm mỹ và quyết định\n\nModel so sánh hai thời điểm của cảnh, xét chữ, bố cục và sự phù hợp nội dung. Đây là đánh giá tự động, không đại diện toàn bộ video hoặc thay cho người xem. Các cảnh có điểm/nhận xét được lưu trong results.json cùng ảnh trước/sau. Một phương án toàn video bị model báo chữ đè nhau; một số phương án theo cảnh được nhận xét không cải thiện rõ độ dễ đọc. Những lỗi chữ nhỏ, chồng chữ, che bởi UI/phụ đề và nội dung ngoài khung cũng được validator ghi lại.\n\nKiểm tra thủ công trường hợp 9, phương án theo cảnh: hai khung benchmark trước có phụ đề nhưng hai khung sau không thấy phụ đề; model không báo lỗi và tăng điểm từ 5,4 lên 6,2. Chụp lại cùng bản sửa ở độ phân giải thấp hơn thì phụ đề xuất hiện (case-9-scene-recheck.jpg). Nguyên nhân khác biệt chưa rõ, không kết luận video mất phụ đề; cần điều tra khả năng ảnh chụp/render không ổn định trước khi tin cậy cổng vision.\n\nKhông bật mặc định: tất cả lượt có usage đều vượt 4.000 token đầu ra, sáu lượt không có usage, và năm bản gốc không qua validator. Chỉ bốn cặp đủ usage để tính tỷ lệ giảm input. Điểm/ảnh hai khung còn hạn chế với chữ nhỏ hoặc chuyển động.\n';
+fs.writeFileSync(path.join(root, 'report.md'), md); console.log(path.join(root, 'report.md'));

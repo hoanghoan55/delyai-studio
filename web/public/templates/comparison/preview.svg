@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#101927"/><rect x="72" y="70" width="1136" height="580" rx="28" fill="#f5f7fa"/>
+  <text x="130" y="155" fill="#101927" font-family="Arial,sans-serif" font-size="28" font-weight="700">SO SÁNH THEO TIÊU CHÍ</text>
+  <text x="130" y="220" fill="#24344c" font-family="Arial,sans-serif" font-size="46" font-weight="700">Đâu là lựa chọn hợp với bạn?</text>
+  <rect x="130" y="275" width="485" height="285" rx="20" fill="#101927"/><rect x="665" y="275" width="485" height="285" rx="20" fill="#101927"/>
+  <text x="175" y="335" fill="#36d1c4" font-family="Arial,sans-serif" font-size="31" font-weight="700">PHƯƠNG ÁN A</text><text x="710" y="335" fill="#ff765d" font-family="Arial,sans-serif" font-size="31" font-weight="700">PHƯƠNG ÁN B</text>
+  <g fill="#f5f7fa" font-family="Arial,sans-serif" font-size="22"><text x="175" y="400">Chi phí</text><text x="175" y="455">Tốc độ</text><text x="175" y="510">Chất lượng</text><text x="710" y="400">Chi phí</text><text x="710" y="455">Tốc độ</text><text x="710" y="510">Chất lượng</text></g>
+  <g fill="#36d1c4"><circle cx="550" cy="393" r="13"/><circle cx="550" cy="448" r="13"/></g><g fill="#ff765d"><circle cx="1085" cy="448" r="13"/><circle cx="1085" cy="503" r="13"/></g>
+  <text x="640" y="610" fill="#3159eb" font-family="Arial,sans-serif" font-size="24" text-anchor="middle" font-weight="700">KẾT LUẬN PHỤ THUỘC VÀO WORKLOAD CỦA BẠN</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+ <defs><radialGradient id="g"><stop stop-color="#1a3944"/><stop offset="1" stop-color="#101927"/></radialGradient></defs>
+ <rect width="960" height="540" fill="url(#g)"/><circle cx="760" cy="160" r="180" fill="#36d1c4" opacity=".08"/>
+ <rect x="92" y="90" width="390" height="34" rx="17" fill="#36d1c4" opacity=".18"/><text x="116" y="113" fill="#73f0df" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">OPEN SOURCE · PRODUCT STORY</text>
+ <text x="92" y="235" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="62" font-weight="700">A repo worth</text><text x="92" y="310" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="62" font-weight="700">understanding.</text>
+ <text x="96" y="363" fill="#a7b6ff" font-family="Arial,sans-serif" font-size="23">Show the problem. Prove the value. Make it usable.</text>
+ <rect x="96" y="414" width="214" height="8" rx="4" fill="#ff765d"/><rect x="96" y="414" width="142" height="8" rx="4" fill="#36d1c4"/>
+ <rect x="634" y="142" width="236" height="215" rx="16" fill="#121d2d" stroke="#36d1c4" stroke-opacity=".55"/><circle cx="659" cy="167" r="6" fill="#ff765d"/><circle cx="679" cy="167" r="6" fill="#f3c969"/><circle cx="699" cy="167" r="6" fill="#36d1c4"/>
+ <path d="M674 215h150M674 250h98M674 285h128M674 320h75" stroke="#a7b6c7" stroke-width="9" stroke-linecap="round" opacity=".74"/>
+ <path d="M664 214h22M664 249h22M664 284h22M664 319h22" stroke="#36d1c4" stroke-width="9" stroke-linecap="round"/>
+</svg>

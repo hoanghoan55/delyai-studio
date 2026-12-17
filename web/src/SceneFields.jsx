@@ -1,0 +1,12 @@
+const labels={headline:'Tiêu đề',subhead:'Dòng phụ',badge:'Nhãn ngắn',benefits:'Lợi ích · mỗi dòng một mục',problem:'Vấn đề',solution:'Giải pháp',problemLabel:'Nhãn vấn đề',solutionLabel:'Nhãn giải pháp',leftLabel:'Tên lựa chọn bên trái',rightLabel:'Tên lựa chọn bên phải',value:'Giá trị',unit:'Đơn vị',label:'Diễn giải số liệu',sourceId:'Nguồn của số liệu',items:'Các bước · mỗi dòng một mục',caption:'Chú thích',cta:'Lời kêu gọi',assetId:'Ảnh của video'};
+export default function SceneFields({scene,component,spec,onChange}) {
+  return Object.entries(component.props).map(([key,type])=> {
+    const value=scene.props[key],locked=scene.locks.includes('props')||scene.locks.includes('props.'+key)||(type.startsWith('asset')&&scene.locks.includes('asset'));
+    const change=value=>{const props={...scene.props};if(!value&&type.endsWith('?'))delete props[key];else props[key]=value;onChange(props);};
+    let input;
+    if(type.startsWith('asset')||type==='source')input=<select aria-label={labels[key]||key} disabled={locked} value={value||''} onChange={e=>change(e.target.value)}><option value="">{type==='source'?'Chọn nguồn đã thêm':'Chọn ảnh đã thêm'}</option>{(type==='source'?spec.sources:spec.assets).map(a=><option key={a.id} value={a.id}>{a.title||a.id}</option>)}</select>;
+    else if(type==='comparisonRows')input=<div className="scene-comparison-rows">{(value||[]).map((row,i)=><fieldset disabled={locked} key={i}><label>Tiêu chí {i+1}<input maxLength={40} value={row.label} onChange={e=>change(value.map((v,j)=>j===i?{...v,label:e.target.value}:v))}/></label>{['left','right'].map(k=><label key={k}>{k==='left'?'Bên trái':'Bên phải'}<textarea maxLength={80} rows={2} value={row[k]} onChange={e=>change(value.map((v,j)=>j===i?{...v,[k]:e.target.value}:v))}/></label>)}<button type="button" disabled={value.length<2} onClick={()=>change(value.filter((_,j)=>j!==i))}>Bỏ tiêu chí</button></fieldset>)}<button type="button" disabled={locked||value?.length>=4} onClick={()=>change([...(value||[]),{label:'Tiêu chí mới',left:'',right:''}])}>Thêm tiêu chí</button></div>;
+    else {const array=type==='steps'||type==='benefits';input=<textarea aria-label={labels[key]||key} disabled={locked} rows={key==='headline'?2:3} maxLength={array?400:Number(type.match(/:(\d+)/)?.[1])||500} value={Array.isArray(value)?value.join('\n'):value||''} onChange={e=>change(array?e.target.value.split('\n'):e.target.value)}/>;}
+    return <div className="scene-field" key={key}><label>{labels[key]||key}{input}</label></div>;
+  });
+}

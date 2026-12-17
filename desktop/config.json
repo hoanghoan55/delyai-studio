@@ -1,0 +1,6 @@
+{
+  "_comment": "Desktop app configuration. Defaults to local self-hosted mode on port 3134; set DESKTOP_MODE=cloud and DESKTOP_SERVER_URL to point at a remote server.",
+  "mode": "local",
+  "cloudServerUrl": "",
+  "localPort": 3134
+}

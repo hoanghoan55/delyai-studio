@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delyai Studio - AI Video & Motion Design</title>
+<link rel="icon" type="image/png" sizes="256x256" href="/app/logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png">
+<style>
+/* Chỉ Be Vietnam Pro: font GIAO DIỆN */
+@font-face{font-family:'Be Vietnam Pro';src:url('/assets/fonts/BeVietnamPro-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Be Vietnam Pro';src:url('/assets/fonts/BeVietnamPro-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Be Vietnam Pro';src:url('/assets/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Be Vietnam Pro';src:url('/assets/fonts/BeVietnamPro-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('/assets/fonts/BarlowCondensed-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('/assets/fonts/BarlowCondensed-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('/assets/fonts/BarlowCondensed-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('/assets/fonts/BarlowCondensed-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+
+/* Native Splash / App Launcher Loading Screen */
+body { margin: 0; background: #000000; color: #f5f5f7; font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; }
+#app-splash-loader {
+  position: fixed; inset: 0; z-index: 999999;
+  background: #000000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+  user-select: none; -webkit-app-region: drag;
+}
+#app-splash-loader.is-loaded {
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.splash-content {
+  display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 420px; padding: 20px;
+}
+.splash-brand-mark {
+  width: 58px; height: 58px; margin-bottom: 18px;
+  filter: drop-shadow(0 8px 24px rgba(212,255,0,0.22));
+  animation: splashPulse 2s ease-in-out infinite alternate;
+}
+.splash-title {
+  margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff;
+}
+.splash-sub {
+  margin: 0 0 24px; font-size: 13px; color: #8a8a98; font-weight: 500;
+}
+.splash-bar-track {
+  width: 260px; height: 4px; background: rgba(255,255,255,0.08);
+  border-radius: 999px; overflow: hidden; position: relative;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+.splash-bar-progress {
+  height: 100%; width: 35%; background: #9b8cf2;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(155, 140, 242, 0.55);
+  animation: splashIndeterminate 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.splash-status-text {
+  margin-top: 14px; font-size: 11.5px; color: #525663; font-weight: 600; letter-spacing: 0.02em;
+}
+@keyframes splashPulse {
+  0% { transform: scale(0.97); opacity: 0.92; }
+  100% { transform: scale(1.03); opacity: 1; }
+}
+@keyframes splashIndeterminate {
+  0% { transform: translateX(-100%); width: 25%; }
+  50% { width: 55%; }
+  100% { transform: translateX(380%); width: 25%; }
+}
+</style>
+</head><body>
+<div id="app-splash-loader">
+  <div class="splash-content">
+    <img class="splash-brand-mark" src="/app/logo.png" alt="Delyai Studio" width="64" height="64" style="width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 10px 26px rgba(139,92,246,0.38));">
+    <h1 class="splash-title">Delyai Motion Studio Pro</h1>
+    <p class="splash-sub">Khởi tạo môi trường đồ họa & GPU Render...</p>
+    <div class="splash-bar-track">
+      <div class="splash-bar-progress"></div>
+    </div>
+    <div class="splash-status-text" id="splash-status-note">Đang tải tài nguyên Studio...</div>
+  </div>
+</div>
+
+<div id="root"></div>
+<script src="/assets/vendor/studio-libs.js"></script>
+<script src="/web/studio.js"></script>
+<script src="/web/runtime.js"></script>
+<script type="module" src="/src/main.jsx"></script>
+</body></html>

@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "sr": 44100,
+  "samples": [
+    {
+      "id": "boom",
+      "file": "boom.wav",
+      "dur": 1.2,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "buzz-wrong",
+      "file": "buzz-wrong.wav",
+      "dur": 0.28,
+      "peakDb": -3,
+      "category": "feedback",
+      "sr": 44100
+    },
+    {
+      "id": "camera-shutter",
+      "file": "camera-shutter.wav",
+      "dur": 0.14,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "cash-drop",
+      "file": "cash-drop.wav",
+      "dur": 0.19,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "clap",
+      "file": "clap.wav",
+      "dur": 0.35,
+      "peakDb": -3,
+      "category": "drum",
+      "sr": 44100
+    },
+    {
+      "id": "crash",
+      "file": "crash.wav",
+      "dur": 1.6,
+      "peakDb": -3,
+      "category": "cymbal",
+      "sr": 44100
+    },
+    {
+      "id": "ding-correct",
+      "file": "ding-correct.wav",
+      "dur": 0.32,
+      "peakDb": -3,
+      "category": "feedback",
+      "sr": 44100
+    },
+    {
+      "id": "drop",
+      "file": "drop.wav",
+      "dur": 0.7,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "glitch",
+      "file": "glitch.wav",
+      "dur": 0.4,
+      "peakDb": -3,
+      "category": "glitch",
+      "sr": 44100
+    },
+    {
+      "id": "hat-closed",
+      "file": "hat-closed.wav",
+      "dur": 0.12,
+      "peakDb": -3,
+      "category": "drum",
+      "sr": 44100
+    },
+    {
+      "id": "hat-open",
+      "file": "hat-open.wav",
+      "dur": 0.4,
+      "peakDb": -3,
+      "category": "drum",
+      "sr": 44100
+    },
+    {
+      "id": "kick",
+      "file": "kick.wav",
+      "dur": 0.45,
+      "peakDb": -3,
+      "category": "drum",
+      "sr": 44100
+    },
+    {
+      "id": "marker-highlight",
+      "file": "marker-highlight.wav",
+      "dur": 0.28,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "mouse-click",
+      "file": "mouse-click.wav",
+      "dur": 0.08,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "paper-flip",
+      "file": "paper-flip.wav",
+      "dur": 0.16,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "paper-slide",
+      "file": "paper-slide.wav",
+      "dur": 0.24,
+      "peakDb": -3,
+      "category": "transition",
+      "sr": 44100
+    },
+    {
+      "id": "pop",
+      "file": "pop.wav",
+      "dur": 0.16,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "pop-soft",
+      "file": "pop-soft.wav",
+      "dur": 0.12,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "punch",
+      "file": "punch.wav",
+      "dur": 0.55,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "record-scratch",
+      "file": "record-scratch.wav",
+      "dur": 0.28,
+      "peakDb": -3,
+      "category": "comedy",
+      "sr": 44100
+    },
+    {
+      "id": "riser",
+      "file": "riser.wav",
+      "dur": 1,
+      "peakDb": -3,
+      "category": "transition",
+      "sr": 44100
+    },
+    {
+      "id": "shimmer",
+      "file": "shimmer.wav",
+      "dur": 0.6,
+      "peakDb": -3,
+      "category": "sparkle",
+      "sr": 44100
+    },
+    {
+      "id": "snare",
+      "file": "snare.wav",
+      "dur": 0.3,
+      "peakDb": -3,
+      "category": "drum",
+      "sr": 44100
+    },
+    {
+      "id": "stamp-slam",
+      "file": "stamp-slam.wav",
+      "dur": 0.22,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "sub-drop",
+      "file": "sub-drop.wav",
+      "dur": 0.42,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "teletype-tick",
+      "file": "teletype-tick.wav",
+      "dur": 0.055,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "ui-ding",
+      "file": "ui-ding.wav",
+      "dur": 0.24,
+      "peakDb": -3,
+      "category": "ui",
+      "sr": 44100
+    },
+    {
+      "id": "vine-boom",
+      "file": "vine-boom.wav",
+      "dur": 0.65,
+      "peakDb": -3,
+      "category": "impact",
+      "sr": 44100
+    },
+    {
+      "id": "whip-fast",
+      "file": "whip-fast.wav",
+      "dur": 0.22,
+      "peakDb": -3,
+      "category": "transition",
+      "sr": 44100
+    },
+    {
+      "id": "whoosh",
+      "file": "whoosh.wav",
+      "dur": 0.7,
+      "peakDb": -3,
+      "category": "transition",
+      "sr": 44100
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-10-23",
+  "inspector": "design-taste-frontend/inspect.mjs --app",
+  "widths": [
+    1440,
+    768,
+    390
+  ],
+  "screens": [
+    {
+      "id": "studio",
+      "label": "Studio / Kiem pha mau",
+      "url": "/",
+      "fail": 0,
+      "warn": 2,
+      "warns": [
+        "hero-void",
+        "tiny-text"
+      ],
+      "exit": 0
+    },
+    {
+      "id": "projects",
+      "label": "Project cua toi",
+      "url": "/?view=projects",
+      "fail": 0,
+      "warn": 2,
+      "warns": [
+        "hero-void",
+        "blank-gap"
+      ],
+      "exit": 0
+    },
+    {
+      "id": "collection",
+      "label": "Collection",
+      "url": "/?c=p-d911e7ec-fdfb-479d-9ba1-e21aa0cabfac",
+      "fail": 0,
+      "warn": 1,
+      "warns": [
+        "many-h1"
+      ],
+      "exit": 0
+    },
+    {
+      "id": "workspace",
+      "label": "Workspace video",
+      "url": "/?p=20261023-081927-video-da-dung-de-do-giao-dien",
+      "fail": 0,
+      "warn": 3,
+      "warns": [
+        "palette-cream",
+        "tiny-text",
+        "panel-void"
+      ],
+      "exit": 0
+    }
+  ],
+  "fail": 0,
+  "warn": 8
+}

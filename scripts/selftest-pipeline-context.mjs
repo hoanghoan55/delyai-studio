@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { assertContextCoverage, assertHeaderContractCoverage, buildHeaderContract, buildVideoContext } from '../src/prompt-context.mjs';
+const sb={title:'Context',scenes:[{name:'one',visual:'chart',lines:[{text:'Fact'}],sources:[{id:'src'}],render_plan:{engines:['svg']},intensity:2}]};
+const tl={scenes:[{start:0,dur:3}],events:[{id:'event-1',scene:0,t:1}],shots:[{id:'shot-1',scene:0,start:0,dur:3}],audioBindings:[{id:'bind-1',scene:0,eventId:'event-1'}]};
+const c=buildVideoContext({sb,tl,format:'youtube',sceneIndexes:[0]});assertContextCoverage({sb,tl,format:'youtube',sceneIndexes:[0],context:c});
+assert.deepEqual(c.sceneDurations,[3]);assert.equal(c.events[0].id,'event-1');assert.equal(c.shots[0].id,'shot-1');assert.equal(c.audioBindings[0].eventId,'event-1');
+assert.throws(()=>assertContextCoverage({sb,tl:{scenes:[{dur:1}]},sceneIndexes:[0],context:c}),/duration/);
+const contract=buildHeaderContract({header:'const PROJECT={dur:3};const SS=[0];const VO=[];'});assertHeaderContractCoverage({contract,context:c});
+assert.equal(buildHeaderContract({header:'if(true){}'}).available,false);
+console.log('Compact context coverage preserves durations, facts, scene plan, event/shot/audio and parsed header bindings');

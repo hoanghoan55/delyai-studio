@@ -1,0 +1,469 @@
+{
+ "mode": "mock",
+ "started": "2026-10-13T07:02:30.192Z",
+ "secs": 38,
+ "render": false,
+ "failOnWarn": false,
+ "rows": [
+  {
+   "i": 1,
+   "brief": "Video 20 giây giới thiệu đèn bàn chống cận Xiaomi cho học sinh, nêu độ rọi và giá",
+   "want": 20,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 5,
+   "metrics": {
+    "want": 20,
+    "got": 30,
+    "driftPct": 50,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 10,
+    "lawLeft": 9,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28105,
+     "out": 11172,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "960x540",
+    "at": "2026-10-13T07:01:56.217Z"
+   },
+   "error": null,
+   "dir": "20261013-070151-video-20-giay-gioi-thieu-den-ban-chong-c"
+  },
+  {
+   "i": 2,
+   "brief": "Video 30 giây giải thích vì sao skybox trong game không bao giờ tới được đích, phong cách terminal",
+   "want": 30,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 30,
+    "got": 30,
+    "driftPct": 0,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 10,
+    "lawLeft": 9,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28211,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "960x540",
+    "at": "2026-10-13T07:02:00.032Z"
+   },
+   "error": null,
+   "dir": "20261013-070156-video-30-giay-giai-thich-vi-sao-skybox-t"
+  },
+  {
+   "i": 3,
+   "brief": "Video 30 giây dọc TikTok: ba bước dùng CLI motion-agent để một prompt ra file MP4",
+   "want": 30,
+   "format": "tiktok",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 30,
+    "got": 30,
+    "driftPct": 0,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 8,
+    "lawLeft": 7,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28524,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "540x960",
+    "at": "2026-10-13T07:02:03.767Z"
+   },
+   "error": null,
+   "dir": "20261013-070200-video-30-giay-doc-tiktok-ba-buoc-dung-cl"
+  },
+  {
+   "i": 4,
+   "brief": "Video 45 giây giới thiệu máy lọc không khí Xiaomi Smartmi cho phòng 25 m2, nêu CADR, độ ồn và giá",
+   "want": 45,
+   "format": "tiktok",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 45,
+    "got": 30,
+    "driftPct": -33.300000000000004,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 8,
+    "lawLeft": 7,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28556,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "540x960",
+    "at": "2026-10-13T07:02:07.543Z"
+   },
+   "error": null,
+   "dir": "20261013-070203-video-45-giay-gioi-thieu-may-loc-khong-k"
+  },
+  {
+   "i": 5,
+   "brief": "Video 45 giây so sánh hai gói cước lưu trữ cloud theo dung lượng và tốc độ tải lên",
+   "want": 45,
+   "format": "square",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 45,
+    "got": 30,
+    "driftPct": -33.300000000000004,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 8,
+    "lawLeft": 7,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28240,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "540x540",
+    "at": "2026-10-13T07:02:11.214Z"
+   },
+   "error": null,
+   "dir": "20261013-070207-video-45-giay-so-sanh-hai-goi-cuoc-luu-t"
+  },
+  {
+   "i": 6,
+   "brief": "Video 60 giây cảnh báo an toàn: vì sao không được rút USB khi đang ghi, kèm số lần kiểm chứng",
+   "want": 60,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 60,
+    "got": 30,
+    "driftPct": -50,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 10,
+    "lawLeft": 9,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28258,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "960x540",
+    "at": "2026-10-13T07:02:14.987Z"
+   },
+   "error": null,
+   "dir": "20261013-070211-video-60-giay-canh-bao-an-toan-vi-sao-kh"
+  },
+  {
+   "i": 7,
+   "brief": "Video 60 giây hướng dẫn cấu hình VPN cho lập trình viên, đi theo đúng thứ tự người xem làm",
+   "want": 60,
+   "format": "tiktok",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 60,
+    "got": 30,
+    "driftPct": -50,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 8,
+    "lawLeft": 7,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28546,
+     "out": 11172,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "540x960",
+    "at": "2026-10-13T07:02:18.801Z"
+   },
+   "error": null,
+   "dir": "20261013-070215-video-60-giay-huong-dan-cau-hinh-vpn-cho"
+  },
+  {
+   "i": 8,
+   "brief": "Video 90 giây giới thiệu dự án mã nguồn mở motion-agent cho cộng đồng lập viên",
+   "want": 90,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 90,
+    "got": 30,
+    "driftPct": -66.7,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 10,
+    "lawLeft": 9,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28278,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "960x540",
+    "at": "2026-10-13T07:02:22.592Z"
+   },
+   "error": null,
+   "dir": "20261013-070218-video-90-giay-gioi-thieu-du-an-ma-nguon-"
+  },
+  {
+   "i": 9,
+   "brief": "Video 120 giây tổng kết doanh số quý theo thị trường, cần nhiều con số và biểu đồ",
+   "want": 120,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 4,
+   "metrics": {
+    "want": 120,
+    "got": 30,
+    "driftPct": -75,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 10,
+    "lawLeft": 9,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28277,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "960x540",
+    "at": "2026-10-13T07:02:26.375Z"
+   },
+   "error": null,
+   "dir": "20261013-070222-video-120-giay-tong-ket-doanh-so-quy-the"
+  },
+  {
+   "i": 10,
+   "brief": "English 30-second product teaser for a noise-cancelling earbud: battery hours and IP rating",
+   "want": 30,
+   "format": "tiktok",
+   "language": "en",
+   "secs": 4,
+   "metrics": {
+    "want": 30,
+    "got": 30,
+    "driftPct": 0,
+    "scenes": 6,
+    "lines": 15,
+    "errors": 0,
+    "warns": 8,
+    "lawLeft": 7,
+    "cam": 0,
+    "clock": 0,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 15,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 28516,
+     "out": 11173,
+     "selfRepair": 0
+    },
+    "critic": null,
+    "qa": null,
+    "mp4": null,
+    "model": "mock/claude-sonnet",
+    "canvas": "540x960",
+    "at": "2026-10-13T07:02:30.163Z"
+   },
+   "error": null,
+   "dir": "20261013-070226-english-30-second-product-teaser-for-a-n"
+  }
+ ]
+}

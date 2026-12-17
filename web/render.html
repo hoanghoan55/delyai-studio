@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>render</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="/assets/vendor/studio-libs.js"></script>
+<script src="/web/studio.js"></script>
+<script src="/web/runtime.js"></script>
+<script>
+/* Trang đích cho headless Chromium: validate / render khung hình / render âm thanh.
+   Tham số: base=/projects/<id>  w,h  notl=1 (bỏ timeline)  nomusic=1  novo=1  code=<tên file trong thư mục project> */
+(async () => {
+  const q = new URLSearchParams(location.search), base = q.get('base');
+  try {
+    const p = new MotionRuntime.Player({
+      canvas: document.getElementById('c'), codeUrl: base + '/' + (q.get('code') || 'project.js'),
+      energyUrl: q.get('notl') === '1' ? null : undefined,
+      rhythmUrl: q.get('notl') === '1' ? null : undefined,
+      timelineUrl: q.get('notl') === '1' ? null : base + '/timeline.json', assetBase: base, fontsBase: '/assets/fonts',
+      musicGain: q.has('mg') ? +q.get('mg') : undefined, voGain: q.has('vg') ? +q.get('vg') : undefined, duck: q.has('duck') ? +q.get('duck') : undefined,
+      width: +q.get('w') || 1920, height: +q.get('h') || 1080, mute: { music: q.get('nomusic') === '1', sfx: q.get('nosfx') === '1', vo: q.get('novo') === '1' },
+    });
+    await p.init();
+    if (q.has('fps')) {
+      const fps = +q.get('fps');
+      if (!Number.isInteger(fps) || fps < 1 || fps > 120) throw new Error('FPS phải là số nguyên 1–120');
+      p.fps = fps; MotionRuntime.R.fps = fps;
+    }
+    if (q.get('wm') === '1') p.watermark = true;
+    window.__p = p;
+    /* starts/durs = BIÊN giới cảnh mà HÌNH THẬT đang dựng (SCENES trong project.js). Validator và critic
+       phải đánh số khung theo cái này, không theo timeline.json: hai nguồn lệch nhau là chuyện có thật
+       (build 20261011-013617: timeline 9.38s/cảnh, SCENES 7.5s/cảnh). */
+    window.__info = () => ({ fps: p.fps, dur: p.dur, scenes: p.proj.SCENES.length, fontOk: p.fontOk, vo: p.timeline ? p.timeline.vo.length : 0,
+      studio: p.studio?.info(), starts: (p.starts || []).slice(0, p.proj.SCENES.length), durs: p.proj.SCENES.map(s => +s.dur) });
+    window.__frame = (i, png, samples = 1, shutter = .5, adaptive = false) => p.sampleFrame(i, png, samples, shutter, adaptive);
+    window.__framesBatch = async (startIdx, count, png, samples = 1, shutter = .5, adaptive = false) => {
+      const out = [];
+      for (let k = 0; k < count; k++) {
+        out.push(await p.sampleFrame(startIdx + k, png, samples, shutter, adaptive));
+      }
+      return out;
+    };
+    window.__audio = (stem, opts) => p.renderAudio(stem, { includeClipAudio: false, ...(opts || {}) });
+    window.__validate = () => p.validate();
+    window.__sheet = () => p.contactSheet();
+    window.__ready = true;
+  } catch (e) {
+    window.__error = e.message + '\n' + MotionRuntime.mapStack(e.stack);
+  }
+})();
+</script></body></html>

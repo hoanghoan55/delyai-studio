@@ -1,0 +1,115 @@
+{
+ "meta": {
+  "title": "Lên kế hoạch tuần trong 10 phút",
+  "language": "vi",
+  "aspect": "9:16",
+  "fps": 30,
+  "target_duration_s": 32,
+  "design_language": "glass-dark"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "role": "hook",
+   "layout": "hook_question",
+   "bg_variant": "base",
+   "narration": "Cuối tuần nào bạn cũng thấy mình chưa làm được gì?",
+   "duration_s": 4.2,
+   "on_screen": {
+    "headline": "Tuần nào cũng trôi mất?"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s2",
+   "role": "point",
+   "layout": "big_stat",
+   "bg_variant": "alt",
+   "narration": "Chỉ cần mười phút vào mỗi Chủ nhật.",
+   "duration_s": 3.8,
+   "on_screen": {},
+   "items": [
+    {
+     "value": 10,
+     "suffix": " phút",
+     "label": "mỗi Chủ nhật"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "role": "how",
+   "layout": "steps_checklist",
+   "bg_variant": "base",
+   "narration": "Một, viết ra mọi việc cần làm. Hai, chọn ba việc quan trọng nhất. Ba, xếp chúng vào lịch.",
+   "duration_s": 8.0,
+   "on_screen": {
+    "title": "3 bước"
+   },
+   "items": [
+    {
+     "title": "Viết ra"
+    },
+    {
+     "title": "Chọn ba việc"
+    },
+    {
+     "title": "Xếp vào lịch"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "role": "point",
+   "layout": "before_after",
+   "bg_variant": "alt",
+   "narration": "Trước đó mọi thứ lộn xộn. Sau đó, mỗi ngày có một trọng tâm.",
+   "duration_s": 6.0,
+   "on_screen": {},
+   "items": [
+    {
+     "label": "Trước",
+     "text": "Lộn xộn"
+    },
+    {
+     "label": "Sau",
+     "text": "Mỗi ngày một trọng tâm"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "role": "feature",
+   "layout": "feature_cards",
+   "bg_variant": "base",
+   "narration": "Bạn có thể dùng giấy, ứng dụng ghi chú, hoặc lịch số.",
+   "duration_s": 5.5,
+   "on_screen": {},
+   "items": [
+    {
+     "title": "Giấy"
+    },
+    {
+     "title": "Ứng dụng ghi chú"
+    },
+    {
+     "title": "Lịch số"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "role": "cta",
+   "layout": "cta_end",
+   "bg_variant": "alt",
+   "narration": "Thử ngay Chủ nhật này, rồi kể mình nghe kết quả nhé!",
+   "duration_s": 4.5,
+   "on_screen": {
+    "headline": "Thử ngay Chủ nhật này",
+    "button": "Bắt đầu"
+   }
+  }
+ ]
+}

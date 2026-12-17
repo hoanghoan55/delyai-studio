@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-14",
+  "node": "24.19.0",
+  "playwright_core": "1.56.1",
+  "tests": {
+    "ui": 14,
+    "motion_and_export": 9,
+    "pipeline_mock_regressions": 95,
+    "total": 118,
+    "exit_code": 0
+  },
+  "build": "PASS",
+  "ui_browser_smoke": "PASS",
+  "demo": {
+    "duration": 16,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "frames": 960,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio": "aac",
+    "lufs": -14.3,
+    "technical_qa": "PASS",
+    "seek_repeatability": "PASS (5 sampled frames)",
+    "review_samples": 53
+  },
+  "limitations": [
+    "No real model or TTS provider call: API credentials not supplied.",
+    "Canvas 2D + native SVG Path2D + projected 3D, not Three.js/GLSL.",
+    "Demo is authored for runtime verification, not model-generated."
+  ]
+}

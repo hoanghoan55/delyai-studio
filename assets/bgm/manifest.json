@@ -1,0 +1,597 @@
+{
+  "version": 4,
+  "sr": 44100,
+  "channels": 2,
+  "loops": [
+    {
+      "id": "tech-pulse-60s",
+      "file": "tech-pulse-60s.mp3",
+      "bpm": 104,
+      "bars": 26,
+      "dur": 60,
+      "mood": "creator",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "tech-groove-30s",
+      "file": "tech-groove-30s.mp3",
+      "bpm": 104,
+      "bars": 13,
+      "dur": 30,
+      "mood": "groovy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "tech-showreel-30s",
+      "file": "tech-showreel-30s.mp3",
+      "bpm": 104,
+      "bars": 13,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "funk-shorts-60s",
+      "file": "funk-shorts-60s.mp3",
+      "bpm": 100,
+      "bars": 25,
+      "dur": 60,
+      "mood": "groovy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "funk-shorts-30s",
+      "file": "funk-shorts-30s.mp3",
+      "bpm": 100,
+      "bars": 13,
+      "dur": 30,
+      "mood": "groovy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "funk-showreel-30s",
+      "file": "funk-showreel-30s.mp3",
+      "bpm": 100,
+      "bars": 13,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "story-pulse-60s",
+      "file": "story-pulse-60s.mp3",
+      "bpm": 132,
+      "bars": 33,
+      "dur": 60,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "story-flow-30s",
+      "file": "story-flow-30s.mp3",
+      "bpm": 132,
+      "bars": 16,
+      "dur": 30,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "story-showreel-30s",
+      "file": "story-showreel-30s.mp3",
+      "bpm": 132,
+      "bars": 16,
+      "dur": 30,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "synth-indie-120s",
+      "file": "synth-indie-120s.mp3",
+      "bpm": 125,
+      "bars": 63,
+      "dur": 120,
+      "mood": "upbeat",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "synth-indie-60s",
+      "file": "synth-indie-60s.mp3",
+      "bpm": 125,
+      "bars": 31,
+      "dur": 60,
+      "mood": "upbeat",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "synth-indie-showreel-30s",
+      "file": "synth-indie-showreel-30s.mp3",
+      "bpm": 125,
+      "bars": 16,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "neosoul-groove-60s",
+      "file": "neosoul-groove-60s.mp3",
+      "bpm": 105,
+      "bars": 26,
+      "dur": 60,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "neosoul-groove-30s",
+      "file": "neosoul-groove-30s.mp3",
+      "bpm": 105,
+      "bars": 13,
+      "dur": 30,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "neosoul-showreel-30s",
+      "file": "neosoul-showreel-30s.mp3",
+      "bpm": 105,
+      "bars": 13,
+      "dur": 30,
+      "mood": "groovy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "neosoul-vocal-showreel-30s",
+      "file": "neosoul-vocal-showreel-30s.mp3",
+      "bpm": 105,
+      "bars": 13,
+      "dur": 30,
+      "mood": "creator",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "cinematic-doc-120s",
+      "file": "cinematic-doc-120s.mp3",
+      "bpm": 105,
+      "bars": 53,
+      "dur": 120,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "cinematic-doc-90s",
+      "file": "cinematic-doc-90s.mp3",
+      "bpm": 105,
+      "bars": 39,
+      "dur": 90,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "cinematic-doc-showreel-30s",
+      "file": "cinematic-doc-showreel-30s.mp3",
+      "bpm": 105,
+      "bars": 13,
+      "dur": 30,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "chill-rnb-120s",
+      "file": "chill-rnb-120s.mp3",
+      "bpm": 96,
+      "bars": 48,
+      "dur": 120,
+      "mood": "relaxed",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "chill-rnb-90s",
+      "file": "chill-rnb-90s.mp3",
+      "bpm": 96,
+      "bars": 36,
+      "dur": 90,
+      "mood": "relaxed",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "chill-rnb-30s",
+      "file": "chill-rnb-30s.mp3",
+      "bpm": 96,
+      "bars": 12,
+      "dur": 30,
+      "mood": "calm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "chill-rnb-showreel-30s",
+      "file": "chill-rnb-showreel-30s.mp3",
+      "bpm": 96,
+      "bars": 12,
+      "dur": 30,
+      "mood": "relaxed",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "noir-dossier-120s",
+      "file": "noir-dossier-120s.mp3",
+      "bpm": 90,
+      "bars": 45,
+      "dur": 120,
+      "mood": "suspense",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "noir-dossier-90s",
+      "file": "noir-dossier-90s.mp3",
+      "bpm": 90,
+      "bars": 34,
+      "dur": 90,
+      "mood": "suspense",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "noir-dossier-showreel-30s",
+      "file": "noir-dossier-showreel-30s.mp3",
+      "bpm": 90,
+      "bars": 11,
+      "dur": 30,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "news-pulse-90s",
+      "file": "news-pulse-90s.mp3",
+      "bpm": 120,
+      "bars": 45,
+      "dur": 90,
+      "mood": "corporate",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "news-pulse-60s",
+      "file": "news-pulse-60s.mp3",
+      "bpm": 120,
+      "bars": 30,
+      "dur": 60,
+      "mood": "corporate",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "news-pulse-showreel-30s",
+      "file": "news-pulse-showreel-30s.mp3",
+      "bpm": 120,
+      "bars": 15,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "piano-healing-90s",
+      "file": "piano-healing-90s.mp3",
+      "bpm": 76,
+      "bars": 29,
+      "dur": 90,
+      "mood": "calm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "piano-healing-60s",
+      "file": "piano-healing-60s.mp3",
+      "bpm": 76,
+      "bars": 19,
+      "dur": 60,
+      "mood": "calm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "piano-healing-showreel-30s",
+      "file": "piano-healing-showreel-30s.mp3",
+      "bpm": 76,
+      "bars": 10,
+      "dur": 30,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "epic-history-90s",
+      "file": "epic-history-90s.mp3",
+      "bpm": 90,
+      "bars": 34,
+      "dur": 90,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "epic-history-60s",
+      "file": "epic-history-60s.mp3",
+      "bpm": 90,
+      "bars": 23,
+      "dur": 60,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "epic-history-showreel-30s",
+      "file": "epic-history-showreel-30s.mp3",
+      "bpm": 90,
+      "bars": 11,
+      "dur": 30,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "viet-heritage-90s",
+      "file": "viet-heritage-90s.mp3",
+      "bpm": 80,
+      "bars": 30,
+      "dur": 90,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "viet-heritage-60s",
+      "file": "viet-heritage-60s.mp3",
+      "bpm": 80,
+      "bars": 20,
+      "dur": 60,
+      "mood": "storytelling",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "viet-heritage-showreel-30s",
+      "file": "viet-heritage-showreel-30s.mp3",
+      "bpm": 80,
+      "bars": 10,
+      "dur": 30,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "quirky-comedy-90s",
+      "file": "quirky-comedy-90s.mp3",
+      "bpm": 110,
+      "bars": 41,
+      "dur": 90,
+      "mood": "happy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "quirky-comedy-60s",
+      "file": "quirky-comedy-60s.mp3",
+      "bpm": 110,
+      "bars": 28,
+      "dur": 60,
+      "mood": "happy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "quirky-comedy-showreel-30s",
+      "file": "quirky-comedy-showreel-30s.mp3",
+      "bpm": 110,
+      "bars": 14,
+      "dur": 30,
+      "mood": "groovy",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "acoustic-koc-90s",
+      "file": "acoustic-koc-90s.mp3",
+      "bpm": 120,
+      "bars": 45,
+      "dur": 90,
+      "mood": "upbeat",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "acoustic-koc-60s",
+      "file": "acoustic-koc-60s.mp3",
+      "bpm": 120,
+      "bars": 30,
+      "dur": 60,
+      "mood": "upbeat",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "acoustic-koc-showreel-30s",
+      "file": "acoustic-koc-showreel-30s.mp3",
+      "bpm": 120,
+      "bars": 15,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "luxury-velvet-90s",
+      "file": "luxury-velvet-90s.mp3",
+      "bpm": 100,
+      "bars": 38,
+      "dur": 90,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "luxury-velvet-60s",
+      "file": "luxury-velvet-60s.mp3",
+      "bpm": 100,
+      "bars": 25,
+      "dur": 60,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "luxury-velvet-showreel-30s",
+      "file": "luxury-velvet-showreel-30s.mp3",
+      "bpm": 100,
+      "bars": 13,
+      "dur": 30,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "cyber-pulse-90s",
+      "file": "cyber-pulse-90s.mp3",
+      "bpm": 95,
+      "bars": 36,
+      "dur": 90,
+      "mood": "suspense",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "cyber-pulse-60s",
+      "file": "cyber-pulse-60s.mp3",
+      "bpm": 95,
+      "bars": 24,
+      "dur": 60,
+      "mood": "suspense",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "cyber-pulse-showreel-30s",
+      "file": "cyber-pulse-showreel-30s.mp3",
+      "bpm": 95,
+      "bars": 12,
+      "dur": 30,
+      "mood": "epic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "curious-science-90s",
+      "file": "curious-science-90s.mp3",
+      "bpm": 110,
+      "bars": 41,
+      "dur": 90,
+      "mood": "upbeat",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "curious-science-60s",
+      "file": "curious-science-60s.mp3",
+      "bpm": 110,
+      "bars": 28,
+      "dur": 60,
+      "mood": "upbeat",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "curious-science-showreel-30s",
+      "file": "curious-science-showreel-30s.mp3",
+      "bpm": 110,
+      "bars": 14,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "lofi-focus-90s",
+      "file": "lofi-focus-90s.mp3",
+      "bpm": 80,
+      "bars": 30,
+      "dur": 90,
+      "mood": "relaxed",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "lofi-focus-60s",
+      "file": "lofi-focus-60s.mp3",
+      "bpm": 80,
+      "bars": 20,
+      "dur": 60,
+      "mood": "relaxed",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "lofi-focus-showreel-30s",
+      "file": "lofi-focus-showreel-30s.mp3",
+      "bpm": 80,
+      "bars": 10,
+      "dur": 30,
+      "mood": "warm",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "kinetic-showreel-90s",
+      "file": "kinetic-showreel-90s.mp3",
+      "bpm": 128,
+      "bars": 48,
+      "dur": 90,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "kinetic-showreel-60s",
+      "file": "kinetic-showreel-60s.mp3",
+      "bpm": 128,
+      "bars": 32,
+      "dur": 60,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    },
+    {
+      "id": "kinetic-showreel-30s",
+      "file": "kinetic-showreel-30s.mp3",
+      "bpm": 128,
+      "bars": 16,
+      "dur": 30,
+      "mood": "energetic",
+      "sr": 44100,
+      "channels": 2
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+node_modules/
+.env
+projects/
+.cache/
+assets/fonts/*.ttf
+assets/fonts/*.otf
+/* Be Vietnam Pro là font GIAO DIỆN (web/app.html), không phải font model chọn cho video
+   (danh sách đó là assets/fonts/fonts.json). Bốn file tĩnh này phải nằm trong repo: thiếu chúng
+   thì @font-face 404 và cả UI rơi về Segoe UI — đúng lỗi đo được 17/10. Bốn file vì Google Fonts
+   không phát hành bản biến cho family này; weight dùng thật chỉ có 400/500/600/700. */
+!assets/fonts/BeVietnamPro-Regular.ttf
+!assets/fonts/BeVietnamPro-Medium.ttf
+!assets/fonts/BeVietnamPro-SemiBold.ttf
+!assets/fonts/BeVietnamPro-Bold.ttf
+/* Barlow Condensed là tiếng nói DISPLAY của thế giới Contact Sheet (web/app.html + styles.css).
+   Cùng lý do với Be Vietnam Pro: thiếu file thì @font-face 404 và chữ heading rơi về system sans,
+   tức là thế giới hình ảnh biến mất. Google Fonts không phát hành bản biến cho family này. */
+!assets/fonts/BarlowCondensed-Regular.ttf
+!assets/fonts/BarlowCondensed-Medium.ttf
+!assets/fonts/BarlowCondensed-SemiBold.ttf
+!assets/fonts/BarlowCondensed-Bold.ttf
+/* Unbounded là font DISPLAY chính của Landing Page (web/landing.html), bản biến weight 200-900 đầy đủ dấu tiếng Việt. */
+!assets/fonts/Unbounded.ttf
+.superpowers/
+web/dist
+__pycache__/
+bench/run-*/
+bench/visual-quality-complete/
+
+# Local verification output and recoverable workspace archives
+/.workspace-backups/
+/.test-tmp/
+/web/dist.old*/
+/debug.log
+/server-*.log
+/probe-*.txt
+*.log
+scratch/
+data/
+dist-landing/
+film-projects/
+.codegraph/
+audit-chat.md
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+release/
+.vercel
+
+# Legacy unused BGM WAV files (manifest v4 uses MP3 tracks only; locked by Windows sandbox ACL)
+assets/bgm/ambient.wav
+assets/bgm/chill.wav
+assets/bgm/cinematic.wav
+assets/bgm/tension.wav
+assets/bgm/upbeat.wav
+
+Delyai-Pitch-Deck.pdf

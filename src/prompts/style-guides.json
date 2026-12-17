@@ -1,0 +1,515 @@
+[
+  {
+    "id": "isometric",
+    "name": "Isometric 2.5D",
+    "aliases": [
+      "03-isometric",
+      "isometric_2_5d"
+    ],
+    "when": "Hệ thống, hạ tầng AI, phần cứng, kiến trúc, logistics; khi quan hệ không gian giúp hiểu cơ chế.",
+    "engines": [
+      "three"
+    ],
+    "geometry": "Mô hình theo module cùng tỷ lệ; tách đế, thân, nắp và chi tiết chức năng. Bo cạnh nhỏ; silhouette phải nhận ra được trước khi thêm nhãn.",
+    "materials": "Vật liệu PBR có micro-bump (brushedMetal/matte/clay/wood/stone); phân biệt mặt trên, khe và điểm nhấn. Màu thương hiệu đặt đúng vai trò.",
+    "lighting": "Dùng stageBackdrop ('gridStudio'/'cyclorama'/'diorama') + Studio HDRI IBL + key/fill/rim và contactShadow; giữ chi tiết mặt tối.",
+    "typography": "Nhãn ngắn dùng callout3D nối đúng bộ phận với đường kẻ 45° và pill nền tương phản; tránh đặt chữ đè lên khối hero.",
+    "composition": "OrthographicCamera hoặc frame3D preset:'isometricPan' (~35° elev, 45° azim); giữ ≥35% khoảng trống và chừa lề an toàn.",
+    "motion": "Dùng rig3DMotion ('springAssemble'/'explodedView') lắp ráp có trọng lượng từ đế→thân→nắp; camera trượt mượt có lý do.",
+    "transitions": "Theo đường dẫn sang subsystem, match góc hoặc kéo camera qua frame3D sang chi tiết kế tiếp khi cùng không gian.",
+    "avoid": "Không thay mọi đề tài bằng thành phố thu nhỏ; không khối hộp vô danh, wireframe phủ kín, chữ nhỏ hoặc xoay camera làm mất hướng.",
+    "acceptance": "Ở frame hoàn tất phải thấy rõ chủ thể, bộ phận liên quan và quan hệ giữa chúng; hình khối còn đọc được khi thu nhỏ và khi bỏ nhãn."
+  },
+  {
+    "id": "flat_vector",
+    "name": "Flat Vector",
+    "aliases": [
+      "01-flat-vector",
+      "flat-vector"
+    ],
+    "when": "Giải thích khái niệm, hướng dẫn phổ thông, SaaS; cần hình minh họa dễ hiểu và đọc nhanh.",
+    "engines": [
+      "svg",
+      "canvas2d"
+    ],
+    "geometry": "Silhouette gọn, đường cong sạch, cùng hệ bo góc và tỷ lệ. Ghép hình thành đồ vật/nhân vật nhận ra được; tránh dùng icon trừu tượng thay mọi ý.",
+    "materials": "Mảng màu đặc, giới hạn vài vai trò màu và một kiểu viền. Giữ sắc độ ổn định; chỉ thêm texture nhẹ khi concept yêu cầu.",
+    "lighting": "Độ tách lớp đến từ màu và tương phản; không cần ánh sáng 3D. Nếu có bóng, dùng cùng hướng và cùng độ mềm cho cả video.",
+    "typography": "Một họ sans local có dấu tiếng Việt; tiêu đề, nhãn và chú thích có ba cấp rõ. Nhãn trực tiếp cạnh đối tượng thay các khung chú giải lặp lại.",
+    "composition": "Một hành động chính trong mỗi shot, các đối tượng phụ hỗ trợ đường nhìn. Dùng lưới căn và khoảng trống để dẫn mắt, hình minh họa chiếm vai trò chính.",
+    "motion": "Anticipation ngắn, tăng tốc rồi settle; stagger theo quan hệ nhân quả. Squash/stretch nhẹ phù hợp vật thể; giữ điểm neo khi nhân vật tương tác đồ vật.",
+    "transitions": "Một hình có nghĩa biến đổi thành hình kế, shape wipe theo hướng chuyển động hoặc match cut. Hình cũ rời vùng chữ trước khi nhãn mới hiện.",
+    "avoid": "Không biến video thành bộ icon nhảy, card bo tròn lặp hoặc mọi đối tượng cùng bounce; không dùng màu tươi để che nội dung thiếu cụ thể.",
+    "acceptance": "Nhìn frame không có lời vẫn nhận ra ai đang làm gì; thứ bậc chủ thể và nhãn rõ ràng, hình cùng một ngôn ngữ nét/mảng."
+  },
+  {
+    "id": "line_art",
+    "name": "Line Art",
+    "aliases": [
+      "02-line-art",
+      "line-art"
+    ],
+    "when": "Kiến trúc, chế tác, câu chuyện tinh giản, logo; khi đường nét và khoảng trống mang thông điệp.",
+    "engines": [
+      "svg",
+      "canvas2d"
+    ],
+    "geometry": "Path liên tục hoặc các nét có điểm nối được thiết kế; đường cong tiếp tuyến mượt. Chốt một hệ độ dày nét, đầu nét và góc nối trước khi dựng.",
+    "materials": "Mực đơn sắc hoặc một accent trên nền có sắc độ rõ. Giữ nét sạch; chất giấy chỉ là lớp phụ đủ nhẹ để không phá tương phản.",
+    "lighting": "Không giả đèn 3D trên nét phẳng; dùng tương phản nền/nét và mức đậm nhạt để phân lớp. Bóng chỉ có nếu thật sự mô phỏng vật liệu.",
+    "typography": "Chữ ít, spacing thoáng, nhịp chữ hợp độ mảnh của nét. Tránh font quá mảnh ở khổ nhỏ; chữ tiếng Việt phải còn rõ dấu.",
+    "composition": "Đường dẫn mắt qua các điểm có nghĩa; chừa khoảng trống ở phía nét sắp tới. Giữ nội dung chính đủ lớn và tránh đường nối đi xuyên chữ.",
+    "motion": "Reveal theo độ dài cung thay vì số điểm path; đầu bút giảm tốc ở góc quan trọng. Morph giữ topology hoặc dùng điểm nối thật, không nhảy path.",
+    "transitions": "Nét cuối mở thành hình tiếp theo, kéo dài thành khung hoặc dẫn camera. Có thể cắt tại điểm chạm khi nối nét sẽ làm méo nghĩa.",
+    "avoid": "Không mạng đường trang trí vô nghĩa, nét dưới pixel gây nhấp nháy, stroke đè chữ hay ép mọi hình thành một đường liên tục khó nhận ra.",
+    "acceptance": "Nét đều và đọc được ở kích thước phát thực, không góc gãy ngoài ý đồ; đối tượng hoàn chỉnh có silhouette dễ nhận trước khi chuyển cảnh."
+  },
+  {
+    "id": "tactile_3d",
+    "name": "Tactile 3D",
+    "aliases": [
+      "04-3d-render",
+      "3d_render"
+    ],
+    "when": "Sản phẩm, vật liệu, thương hiệu; cần khối tích, bề mặt và ánh sáng tạo cảm giác có thể chạm.",
+    "engines": [
+      "three"
+    ],
+    "geometry": "Silhouette chính xác, bevel mượt (.glb có sẵn hoặc kit bevel), đứng vững trên pedestal/diorama; tuyệt đối không ghép khối thô làm người hay vật hữu cơ.",
+    "materials": "Micro-PBR phân biệt rõ vật liệu (clay, brushedMetal, glass, frostedGlass, wood, fabric, stone) kết hợp Studio HDRI phản xạ.",
+    "lighting": "stageBackdrop ('cyclorama'/'darkShowroom'/'diorama') + key/fill/rim + HDR UnrealBloom ngưỡng cao + atmosphere3D bụi bắt sáng.",
+    "typography": "Type phụ trợ gọn trên nền sạch hoặc callout3D nối điểm neo; giữ tương phản cao và cách xa dải phụ đề.",
+    "composition": "frame3D tự căn khung vừa safe zone 9:16/16:9 ('heroOrbit'/'dollyReveal'/'lowDramatic'); đồ phụ/pedestal tạo quy mô.",
+    "motion": "rig3DMotion ('springAssemble'/'explodedView'/'floatTurntable') có quán tính và điểm dừng; quỹ đạo camera tính thuần theo t.",
+    "transitions": "Match silhouette, chuyển vật liệu hoặc camera qua một bộ phận có ý nghĩa. Chỉ dùng xuyên vật thể khi không gây hiểu sai cấu tạo.",
+    "avoid": "Three.js realtime không mặc nhiên đạt Blender Cycles; không hứa cloth/fluid/photoreal nếu thiếu asset hoặc renderer. Không chrome vô cớ hay vật thể nổi không bóng.",
+    "acceptance": "Ở frame chính, người xem phân biệt được vật liệu, quy mô và mặt khối; sản phẩm tách nền, cạnh sạch, bóng và phản xạ cùng một môi trường."
+  },
+  {
+    "id": "frame_by_frame",
+    "name": "Frame-by-Frame",
+    "aliases": [
+      "05-cel-boil",
+      "cel_boil"
+    ],
+    "when": "Thủ công, giáo dục thân thiện, câu chuyện có cá tính; cần nét vẽ sống động hoặc chuyển động theo pose.",
+    "engines": [
+      "canvas2d",
+      "svg",
+      "image"
+    ],
+    "geometry": "Thiết kế silhouette và pose chủ chốt trước; giữ khối lượng, tỷ lệ nhân vật và độ dày nét. Tạo vài biến thể đường nét có kiểm soát, không nhiễu từng pixel.",
+    "materials": "Mực, màu phẳng hoặc giấy có texture seeded. Giới hạn họ cọ và độ hạt; texture theo vật thể thay vì bơi ngẫu nhiên qua bề mặt.",
+    "lighting": "Bóng mảng theo một quy ước đơn giản, không trộn bóng 3D bóng loáng với nét tay. Đảm bảo lớp giấy không làm nền/chủ thể cùng sắc độ.",
+    "typography": "Chữ tiêu đề có thể mang nét thủ công, nhãn vẫn dùng font local rõ dấu. Giữ baseline và khoảng cách chữ ổn định khi hình có line boil.",
+    "composition": "Pose chính đọc rõ như một tranh đơn; giữ khoảng trống cho đường hành động và dấu chuyển động. Không nhét nhiều nhân vật nhỏ ở cùng điểm nhìn.",
+    "motion": "Chuyển pose theo nhịp khung hình cố định, ví dụ giữ 2–3 frame trên timeline 30fps. Biến thể nét chọn bằng chỉ số frame và seed; chuyển động lớn có arc rõ.",
+    "transitions": "Smear, nét quét, vật thể kéo theo khung mới hoặc cắt theo pose. Chọn vài chỗ nhấn, phần còn lại để pose và diễn xuất kể chuyện.",
+    "avoid": "Không dùng rung camera để giả hoạt hình tay; line boil không thay thế chuyển động. Không Math.random hay nét tự thay khi seek lại cùng t.",
+    "acceptance": "Pose và vật thể nhất quán giữa các khung; nét có cá tính nhưng chữ vẫn đứng vững, cùng timestamp luôn cho cùng hình."
+  },
+  {
+    "id": "collage",
+    "name": "Collage",
+    "aliases": [
+      "06-collage"
+    ],
+    "when": "Văn hóa, lịch sử, editorial, âm nhạc; khi ảnh cắt và tương phản chất liệu giúp kể một ý cụ thể.",
+    "engines": [
+      "canvas2d",
+      "image",
+      "svg"
+    ],
+    "geometry": "Cắt silhouette có chủ đích, cạnh xé và mask theo cùng hệ. Tỷ lệ phi thực chỉ khi phục vụ ẩn dụ; thiết kế anchor cho từng mảnh chuyển động.",
+    "materials": "Ảnh local có nguồn, giấy, halftone và mực với độ hạt tương thích. Thiếu ảnh thì dùng vector/giấy procedural và nêu giới hạn; không tự tải ảnh xa trong runtime.",
+    "lighting": "Bóng tiếp xúc nhỏ giữa các lớp, cùng hướng và độ sâu. Cân sắc độ ảnh nguồn để lớp cắt không giống ảnh dán từ nhiều môi trường không liên quan.",
+    "typography": "Một kiểu headline editorial và một kiểu nhãn; chữ cắt ghép chỉ ở cụm ngắn. Giữ dấu tiếng Việt và độ tương phản trên giấy/ảnh có chi tiết.",
+    "composition": "Bố cục bất đối xứng có trọng tâm; một hình cắt chính và vài mảnh hỗ trợ. Chừa vùng chữ sạch, tránh mọi góc đều có texture và nhãn.",
+    "motion": "Chuyển động từng mảnh với pivot rõ, có thể giữ pose ở cadence thấp hơn video. Parallax theo độ sâu giấy; không trôi toàn bộ mảnh cùng tốc độ.",
+    "transitions": "Một mảnh giấy lật/xé để lộ nội dung sau, match hình cắt hoặc cắt theo collage mới. Chuyển cảnh vẫn giữ được điểm người xem đang theo dõi.",
+    "avoid": "Không dùng ảnh không rõ nguồn, texture che nội dung, viền cắt thiếu nhất quán hoặc random collage không liên hệ lời kể.",
+    "acceptance": "Hình chính tách lớp rõ, mép cắt sạch ở độ phân giải thật; ảnh và chữ cùng một tông thiết kế, ý nghĩa của các mảnh có thể giải thích được."
+  },
+  {
+    "id": "liquid_motion",
+    "name": "Liquid Motion",
+    "aliases": [
+      "07-liquid",
+      "liquid"
+    ],
+    "when": "Biến đổi hữu cơ, đồ uống, mỹ phẩm, nhận diện năng động; khi dòng chảy là ẩn dụ có ích.",
+    "engines": [
+      "shader",
+      "svg",
+      "canvas2d"
+    ],
+    "geometry": "Khối lỏng có cổ nối, giọt và silhouette liên tục; dùng metaball/SDF hoặc path đã chuẩn hóa. Giữ thể tích cảm nhận khi chia và nhập khối.",
+    "materials": "Chọn một loại chất lỏng: mực phẳng, gel hoặc bề mặt bóng. Độ dày, highlight và độ trong phải cùng một quy luật, tránh pha mọi hiệu ứng lên cùng bề mặt.",
+    "lighting": "Với chất lỏng phẳng dùng màu tách nền; với gel dùng highlight rộng theo mặt cong và nền hỗ trợ đọc độ trong. Tránh trắng cháy trên toàn viền.",
+    "typography": "Chữ thường nằm ngoài dòng chảy; chỉ biến chữ thành chất lỏng ở khoảnh khắc ngắn rồi trả về nét đọc được. Không làm méo cả đoạn thông tin.",
+    "composition": "Dòng chảy có nơi xuất phát, hướng đi và điểm kết rõ; giữ vùng nghỉ và vùng chữ sạch. Chừa đủ khoảng để giọt không bị cắt ngoài ý đồ.",
+    "motion": "Kéo dài rồi co lại, chia giọt có quán tính; nhịp theo độ nhớt đã chọn. Dùng hàm t/seed hoặc mô phỏng bake, không bước solver theo lượt draw.",
+    "transitions": "Khối lỏng lan thành mask rồi rút để lộ cảnh mới, hoặc nhập khối thành chủ thể kế. Duy trì màu và hướng chảy qua điểm nối.",
+    "avoid": "Không dùng chất lỏng để nối mọi cảnh, méo logo/nhãn tới mức không đọc được hoặc xem glitch của SDF là texture có chủ đích.",
+    "acceptance": "Bề mặt liên tục, cổ nối không nhấp nháy và chữ cuối rõ; động tác chia/nhập giữ được hướng và khối lượng cảm nhận."
+  },
+  {
+    "id": "shape_morph",
+    "name": "Shape Morph",
+    "aliases": [
+      "08-morph",
+      "morph"
+    ],
+    "when": "So sánh, chuyển đổi chức năng, một vật thành nhiều ý; khi quan hệ trước–sau có thể kể bằng hình.",
+    "engines": [
+      "svg",
+      "canvas2d"
+    ],
+    "geometry": "Chuẩn hóa số điểm, chiều path và điểm bắt đầu trước khi nội suy. Đặt landmark tương ứng giữa hai hình; xử lý lỗ và topology đổi bằng mask/cắt có thiết kế.",
+    "materials": "Màu và viền nhất quán qua phép biến hình; đổi vật liệu có mốc rõ. Ưu tiên bề mặt đơn giản để silhouette mang ý nghĩa chính.",
+    "lighting": "Ánh sáng phẳng hoặc bóng đơn giản ổn định trong morph. Không đổi hướng sáng giữa hai endpoint làm người xem tưởng là hai không gian tách rời.",
+    "typography": "Tên đối tượng xuất hiện sau khi hình đã nhận diện được; chữ cũ ra trước chữ mới vào. Không morph đoạn văn thành hình nếu làm mất thông tin.",
+    "composition": "Giữ tâm hoặc điểm tiếp xúc chung; bố trí hai endpoint ở cùng trọng tâm thị giác. Kích thước cảm nhận không phình bất ngờ chỉ vì bounding box đổi.",
+    "motion": "Cho người xem đọc endpoint đầu, chuyển đổi có arc và settle ở endpoint sau. Tách chuyển vị và morph hình khi hai việc đồng thời gây khó theo dõi.",
+    "transitions": "Dùng hình vừa morph làm chủ thể hoặc cửa sổ của cảnh kế. Chỉ morph những hình có quan hệ nội dung, cắt khi cần tạo đối lập.",
+    "avoid": "Không nội suy path tùy tiện gây xoắn/tự cắt, không biến mọi thứ thành blob trung gian, không dùng morph để che thiếu ý nối cảnh.",
+    "acceptance": "Hai endpoint nhận ra được, khung giữa không có tự giao ngoài ý đồ; người xem hiểu sự chuyển đổi là gì khi xem dải trước–giữa–sau."
+  },
+  {
+    "id": "bauhaus",
+    "name": "Geometric Bauhaus",
+    "aliases": [
+      "09-bauhaus",
+      "geometric_bauhaus"
+    ],
+    "when": "Poster động, nhận diện, số liệu ngắn; khi nhịp hình học và lưới có thể làm thông điệp chính.",
+    "engines": [
+      "svg",
+      "canvas2d"
+    ],
+    "geometry": "Tròn, vuông, tam giác và cung tròn theo module lưới chung. Cạnh, đường kính và khoảng cách liên hệ có hệ thống; ưu tiên ít hình nhưng tỷ lệ mạnh.",
+    "materials": "Mảng màu đặc, bảng màu giới hạn có vai trò rõ. Có thể dùng màu thương hiệu thay màu nguyên cấp nếu vẫn giữ tương phản và cấu trúc hình học.",
+    "lighting": "Thiết kế phẳng, độ sâu nếu có qua chồng lớp hoặc bóng cứng có quy luật. Không thêm glow/gradient bóng loáng làm loãng hệ mảng.",
+    "typography": "Type hình học, headline ngắn với tương phản cỡ rõ; baseline và mép chữ bám lưới. Không bỏ dấu hoặc co ngang chữ để cố nhét vào module.",
+    "composition": "Cân mảng đặc và khoảng trống, có nhịp lặp rồi phá nhịp tại ý chính. Chọn một vùng trội; không chia ô đồng đều như bảng trang trí.",
+    "motion": "Di chuyển theo trục, xoay quanh pivot thiết kế, snap có settle khi hợp nhịp. Chuyển động phải làm lộ quan hệ hoặc cấu trúc, không chỉ quay hình liên tục.",
+    "transitions": "Một module mở rộng thành bố cục kế, đường chia đổi vai trò thành trục hoặc mask; giữ nhịp căn lưới qua các cảnh.",
+    "avoid": "Không dùng bố cục poster cho đoạn giải thích dài, không thêm hình học vô nghĩa để lấp màn hoặc ép tất cả chi tiết di chuyển theo beat.",
+    "acceptance": "Frame đứng đọc như một poster có trọng tâm; màu, tỷ lệ và căn lưới thống nhất, headline và dữ liệu quan trọng đọc ngay được."
+  },
+  {
+    "id": "synthwave",
+    "name": "80s Synthwave",
+    "aliases": [
+      "10-synthwave",
+      "80s_synthwave"
+    ],
+    "when": "Game, hoài niệm thập niên 80, âm nhạc, chiến dịch retro; chỉ khi brief thật sự cần ngôn ngữ thời kỳ.",
+    "engines": [
+      "three",
+      "shader",
+      "canvas2d"
+    ],
+    "geometry": "Chân trời, mặt đường/lưới và silhouette có phối cảnh thống nhất. Chủ thể có hình dáng riêng; không để lưới neon trở thành nội dung duy nhất.",
+    "materials": "Chrome, neon và gradient hoàng hôn theo một bảng màu hạn chế. Kiểm soát độ sáng lõi/viền phát quang, giữ phân biệt giữa kim loại và emissive.",
+    "lighting": "Nền tối có sắc độ, rim light và nguồn sáng rõ; bloom chỉ lan quanh nguồn sáng. Giữ chi tiết vật thể, tránh toàn bộ ảnh đen trừ đường viền.",
+    "typography": "Headline display retro cho cụm ngắn, nhãn thông tin dùng font local sạch. Chrome type cần mặt sáng/tối hợp lý; giảm hiệu ứng ở chữ nhỏ.",
+    "composition": "Chân trời và điểm tụ dẫn tới chủ thể; vùng chữ không đi qua lưới dày. Chừa negative space để neon có độ tương phản.",
+    "motion": "Chuyển động theo chiều sâu và camera có vận tốc hợp lý; hiệu ứng VHS rất nhẹ, seeded theo t. Không rung/chromatic shift liên tục ở thông tin cần đọc.",
+    "transitions": "Đi qua một mặt phẳng/biển hiệu có nghĩa, match chân trời hoặc cắt theo chủ thể. Glitch chỉ ở điểm kể chuyện phù hợp.",
+    "avoid": "Không mặc định mọi đề tài công nghệ thành synthwave; tránh scanline dày, bloom cháy, viền màu làm mất dấu và logo khó đọc.",
+    "acceptance": "Nhận ra chủ thể trước khi nhận ra hiệu ứng; palette và chiều sâu nhất quán, chữ rõ, phần tối vẫn chứa thông tin có ích."
+  },
+  {
+    "id": "aurora_glass",
+    "name": "Aurora & Glassmorphism",
+    "aliases": [
+      "12-aurora-glass",
+      "aurora",
+      "glassmorphism"
+    ],
+    "when": "Giới thiệu app, sản phẩm AI, trải nghiệm nhẹ và tinh tế; phù hợp UI ít thành phần với trạng thái rõ.",
+    "engines": [
+      "shader",
+      "canvas2d",
+      "svg"
+    ],
+    "geometry": "Card/lens có cùng hệ bán kính và độ dày; UI có button, input hoặc dữ liệu thật liên quan brief. Lens là vật có hình dạng, không chỉ một vòng glow.",
+    "materials": "Nền aurora vài màu lân cận; kính có nền xuyên qua đã blur, fill nhẹ và highlight mép. Khúc xạ chỉ khi renderer hỗ trợ; alpha thấp đơn thuần chưa tạo kính.",
+    "lighting": "Nguồn sáng rộng, gradient không banding, highlight tinh tế và bóng tách lớp. Vùng sau chữ ổn định để chữ không mất tương phản khi nền trôi.",
+    "typography": "Sans local rõ nét với title/body/label phân cấp; tránh weight quá mảnh và chữ nhỏ trên kính. Nội dung UI ngắn, trạng thái trước–sau cụ thể.",
+    "composition": "Một panel chính và ít lớp phụ có chiều sâu; khoảng cách rộng, mép căn nhất quán. Không xếp nhiều card tương đương để thay cho một điểm nhìn.",
+    "motion": "Ease sine hoặc đường cong mượt, displacement nhỏ có điểm dừng; parallax theo lớp. UI thay đổi theo hành động được kể, không nhấp nháy chữ để giả sống động.",
+    "transitions": "Panel giữ anchor rồi đổi trạng thái/kích thước, lens lướt để hé chi tiết hoặc dissolve có động cơ. Chữ ra/vào riêng để không chồng nội dung.",
+    "avoid": "Không card rỗng, bokeh che chữ, glow neon phủ khung hoặc áp kính cho mọi sơ đồ. Không gọi API blur/refraction chưa có trong runtime.",
+    "acceptance": "Ở frame chính thấy rõ nội dung panel, phân biệt kính với nền và các lớp có trật tự; chữ đọc tốt cả khi nền aurora ở vị trí sáng nhất."
+  },
+  {
+    "id": "variety_captions",
+    "name": "Variety Captions",
+    "aliases": [
+      "18-hanazi",
+      "hanazi"
+    ],
+    "when": "Vlog, hài, thú cưng, phỏng vấn có footage; cần nhấn cảm xúc bằng vài cụm chữ và doodle.",
+    "engines": [
+      "canvas2d",
+      "svg",
+      "image"
+    ],
+    "geometry": "Chữ tròn/đậm, bubble và doodle có hệ viền chung. Hình trang trí gắn với cảm xúc hay hành động của chủ thể, không phủ ngẫu nhiên quanh màn.",
+    "materials": "Màu đặc, viền nhiều lớp có kiểm soát, bóng offset ngắn. Giữ mặt chữ sạch và độ dày viền theo cỡ chữ; tránh texture phá dấu tiếng Việt.",
+    "lighting": "Độ tách chữ từ viền/plate và tương phản với footage, không cần đèn 3D. Chọn màu dựa trên vùng nền thật phía sau chữ.",
+    "typography": "Chỉ nhấn cụm ngắn ngoài lớp phụ đề runtime, không chép lại toàn bộ lời. Chọn font local có đủ dấu; nới line-height cho dấu và viền.",
+    "composition": "Đặt callout gần hành động nhưng tránh mặt, mắt, tay và vùng phụ đề/UI. Có một cụm nổi bật mỗi thời điểm; chừa đủ thời gian đọc.",
+    "motion": "Spring ngắn rồi settle, thay đổi scale/rotation nhỏ để diễn cảm. Cụm chữ bám hành động đã có mốc; không pulse liên tục hoặc đổi vị trí khi người xem đang đọc.",
+    "transitions": "Callout bật ra/rút theo chủ thể hoặc thay cụm tại nhịp phản ứng. Giữ footage làm nền liên tục khi không có lý do cắt.",
+    "avoid": "Không tạo lớp phụ đề thứ hai, che mặt, đúp câu đọc, font thiếu dấu hoặc dùng caption trang trí để thay hình minh họa khi không có footage.",
+    "acceptance": "Chủ thể vẫn thấy rõ, cụm nhấn đọc ngay và đúng cảm xúc; viền/dấu không cắt, callout không va phụ đề hoặc giao diện nền tảng."
+  },
+  {
+    "id": "sticker_explainer",
+    "name": "Sticker Explainer",
+    "aliases": [
+      "19-paperclip",
+      "paperclip"
+    ],
+    "when": "Khoa học, tài chính, giải thích nhiều tầng; cần ảnh vật thật, sơ đồ và dữ liệu trong cùng một không gian.",
+    "engines": [
+      "canvas2d",
+      "svg",
+      "image"
+    ],
+    "geometry": "Ảnh cắt có viền thống nhất; icon và sơ đồ dùng cùng hệ nét. Tạo cụm nội dung theo quan hệ nhân quả, nối đúng đối tượng thay vì nối các card vô danh.",
+    "materials": "Ảnh local có nguồn, viền sáng và bóng nhỏ tạo sticker. Nền trung tính có texture rất nhẹ; các chart giữ màu vai trò nhất quán.",
+    "lighting": "Đồng nhất bóng của sticker dù ảnh nguồn khác nhau; tương phản đủ với nền. Không ép chiếu sáng 3D lên biểu đồ phẳng hoặc làm ảnh mất chi tiết.",
+    "typography": "Nhãn trực tiếp, số có đơn vị và nguồn khi cần; tiêu đề ngắn ở mỗi cụm. Chỉ dùng dữ kiện được cung cấp, không bịa số để làm chart đầy hơn.",
+    "composition": "Một canvas lớn có các cụm thông tin và đường đi camera được hoạch định. Mỗi shot chỉ mở cụm đang kể, vẫn giữ mốc không gian để người xem định hướng.",
+    "motion": "Pan/zoom có mục đích từ vật thể sang cấu tạo hoặc bằng chứng; vật thể lớn đủ đọc. Reveal theo câu chuyện, giữ thời gian xem chart thay vì lia camera liên tục.",
+    "transitions": "Camera theo đường nối sang cụm kế, zoom từ tổng thể vào bộ phận hoặc match ảnh sang sơ đồ. Chuyển lớn phải có điểm neo chung.",
+    "avoid": "Không infographic quá dày, ảnh sticker thiếu nguồn, đường nối vô nghĩa hay camera bay qua chữ; thiếu ảnh dùng vector phù hợp và nói rõ giới hạn.",
+    "acceptance": "Tại shot chính, người xem nhận ra vật thật và dữ liệu đang giải thích; nhãn, đơn vị và đường nối đọc rõ, vị trí trong sơ đồ không gây lạc hướng."
+  },
+  {
+    "id": "pixel_art",
+    "name": "Pixel Art",
+    "aliases": [
+      "20-pixel",
+      "pixel"
+    ],
+    "when": "Game, retro, mô phỏng hệ thống nhỏ; khi pixel và palette giới hạn là lựa chọn nghệ thuật rõ ràng.",
+    "engines": [
+      "canvas2d",
+      "image"
+    ],
+    "geometry": "Dựng trên lưới pixel logic nhất quán, sprite có silhouette sạch và cụm pixel có ý nghĩa. Không trộn asset khác tỷ lệ pixel hoặc đường chéo anti-alias tùy tiện.",
+    "materials": "Palette giới hạn theo ramp sáng/tối, texture bằng cụm pixel. Dither chỉ ở vùng phù hợp, không rải nhiễu lên toàn hình để giả pixel art.",
+    "lighting": "Bóng theo bậc sắc độ, nguồn sáng thống nhất; palette cycling có thể diễn tả thay đổi ánh sáng. Tránh gradient mượt và bloom làm nhòe sprite.",
+    "typography": "Font pixel chỉ khi có đủ glyph tiếng Việt; nếu thiếu, dùng chữ local sạch trên lớp riêng có chủ ý. Không chấp nhận tofu hoặc bỏ dấu.",
+    "composition": "Giữ tỷ lệ pixel cố định, scale nearest-neighbor; chọn độ phân giải logic theo khung ngang/dọc. Đặt đối tượng chính đủ lớn và tránh UI siêu nhỏ.",
+    "motion": "Sprite pose theo cadence thiết kế, vị trí snap lưới hoặc camera pixel-perfect. Không di chuyển nửa pixel gây shimmer; trạng thái sprite tính từ t.",
+    "transitions": "Cửa sổ game, tile wipe hoặc đổi màn theo logic world. Giữ độ lớn pixel qua chuyển cảnh, không zoom mượt làm mỗi pixel đổi kích thước ngẫu nhiên.",
+    "avoid": "Không chỉ giảm resolution của hình vector rồi gọi pixel art; tránh pixel scale lẫn lộn, filter mờ, đường viền nhấp nháy hoặc chữ không dấu.",
+    "acceptance": "Cụm pixel và sprite rõ ở tỷ lệ phát thực; cạnh giữ sắc, pixel đồng đều, chữ đọc được và cùng timestamp cho cùng pose."
+  },
+  {
+    "id": "cyberpunk_hud",
+    "name": "Cyberpunk HUD",
+    "aliases": [
+      "22-hud",
+      "hud",
+      "cyberpunk"
+    ],
+    "when": "Sci-fi, không gian, game, phân tích kỹ thuật; khi dữ liệu giao diện là phần nội dung cần thấy.",
+    "engines": [
+      "three",
+      "canvas2d",
+      "svg",
+      "shader"
+    ],
+    "geometry": "Một đối tượng/địa hình chính, các ring, reticle và đường đo gắn đúng điểm. Hệ nét chính/phụ rõ; chi tiết micro chỉ là lớp thứ ba.",
+    "materials": "Nền có sắc độ, đường emissive với lõi rõ và halo nhẹ; phân vai hai màu accent. Giữ vùng solid/mờ để vật thể không tan thành đám wireframe.",
+    "lighting": "Rim/fill tách vật thể khỏi nền, bloom có ngưỡng và không cháy chữ. Nét phải còn sắc khi giảm kích thước, không phụ thuộc glow để nhìn thấy.",
+    "typography": "Monospace cho dữ liệu và sans rõ cho tiêu đề; nhãn chính đủ lớn. Chỉ hiển thị trạng thái/số có căn cứ, không bịa latency hoặc độ ổn định làm trang trí.",
+    "composition": "Một tâm theo dõi chính, các panel phụ theo lưới và tránh phụ đề. Khoảng trống quanh reticle giúp định vị chủ thể; hạn chế chrome ở viền màn.",
+    "motion": "Quét/khóa mục tiêu theo sự kiện có nghĩa, đường dữ liệu chạy đúng liên kết. Glitch chỉ tại thay đổi trạng thái hợp nội dung và luôn tất định theo t.",
+    "transitions": "Reticle bám đối tượng sang góc nhìn kế, panel đổi mode hoặc cắt tại lock. Giữ anchor và hệ màu khi vẫn đang theo cùng đối tượng.",
+    "avoid": "Không HUD mặc định cho mọi video AI; không số giả, scanline che hình, lớp viền dày hơn nội dung hay quá nhiều chữ micro không đọc được.",
+    "acceptance": "Chủ thể và trạng thái chính đọc trong một lần nhìn; overlay giải thích quan hệ thật, các lớp nét/halo không làm mất chữ hoặc silhouette."
+  },
+  {
+    "id": "cartoon_2d",
+    "name": "Hoạt hình 2D (Cartoon SVG)",
+    "aliases": [
+      "cartoon",
+      "cartoon-svg",
+      "2d-cartoon",
+      "kurzgesagt"
+    ],
+    "when": "Kể chuyện, giải thích sinh động, mascot dẫn chuyện, giáo dục, review vui nhộn kiểu Kurzgesagt / Duolingo / TED-Ed.",
+    "engines": [
+      "svg",
+      "canvas2d"
+    ],
+    "geometry": "Dựng nhân vật/vật thể SVG đa khớp bằng V.kit.svgRig hoặc V.kit.cartoonMascot (tách thân, đầu, mắt chớp, miệng nhép, tay/cánh có pivot rõ). Đường viền đồng nhất, hình khối bo mềm có silhouette dễ nhận.",
+    "materials": "Mảng màu phẳng tươi sạch kết hợp viền đậm thống nhất và bóng cứng offset nhẹ; nền thoáng từ V.kit.cartoonStage giữ tương phản cao cho nhân vật và chữ.",
+    "lighting": "Độ tách lớp đến từ sắc độ mảng màu, highlight phẳng trên vật thể và bóng tiếp xúc mềm dưới chân nhân vật (`shadow:true`), không trộn đèn 3D tả thực.",
+    "typography": "Chữ sans đậm tròn rõ dấu tiếng Việt; dùng V.kit.speechBubble cho lời nhấn/suy nghĩ ngắn của nhân vật và V.kit.comicBurst cho cảm xúc (!, ?, bóng đèn, starburst) mà không lặp phụ đề runtime.",
+    "composition": "Một nhân vật hoặc cặp nhân vật–đạo cụ dẫn dắt hành động mỗi shot, đặt trên mặt đất rõ ràng (`groundY`), chừa vùng thoáng phía trên/cạnh cho bong bóng thoại và vùng an toàn đáy cho phụ đề.",
+    "motion": "Bật `lipSync:true` khớp giọng đọc VO, `blink:true`, `breath:true`, nhập cảnh `enter:{p,from:'pop'|'bottom'}` có squash-and-stretch đàn hồi, diễn xuất tay/đầu theo `pose` hoặc `V.animate`, điểm xuyết `boil:true` 10fps và `V.kit.comicBurst` đúng nhịp sự kiện.",
+    "transitions": "Nhân vật nhảy/lướt ra vào có đàn hồi, đổi góc sân khấu hoặc chuyển đạo cụ giữa các cảnh cùng hệ nét; giữ nguyên màu và tỷ lệ nhân vật xuyên suốt video.",
+    "avoid": "Không nhét ảnh chụp màn hình web hay video demo tự lấy (research-*) làm vỡ thẩm mỹ vẽ 2D (trừ khi người dùng tự tải ảnh/video lên); không để SVG đứng im như sticker phẳng; không vẽ nhân vật rời rạc thiếu khớp nối; không nhồi chữ dài vào bong bóng thoại hay che phụ đề dưới đáy; không dùng Math.random.",
+    "acceptance": "Nhân vật SVG có cảm xúc rõ ràng (mắt, miệng, cử chỉ tay), tách bật khỏi nền, bong bóng thoại và hiệu ứng Comic FX bám đúng ngữ cảnh và tái tạo giống hệt khi tua ngược."
+  },
+  {
+    "id": "investigative_dossier",
+    "name": "Hồ sơ điều tra (Investigative Dossier 2.5D + 3D Geo)",
+    "aliases": [
+      "dossier",
+      "johnny-harris",
+      "vox-investigative",
+      "phim-tai-lieu-dieu-tra",
+      "true-crime"
+    ],
+    "when": "Phim tài liệu điều tra, đại án tài chính, địa chính trị, phóng sự chuyên sâu kiểu Johnny Harris / Vox / Fern.",
+    "engines": [
+      "three",
+      "canvas2d",
+      "d3"
+    ],
+    "geometry": "Định vị địa lý bằng V.kit.geoEarth3D / V.kit.geoCity3D; quy mô tiền bạc/vật chứng bằng V.kit.scaleVault3D; bàn hồ sơ 2.5D dùng V.kit.dossierCard, V.kit.scatterSlips, V.kit.stampSlam, V.kit.markerHighlight và V.kit.telemetryHud.",
+    "materials": "Bàn gỗ/tối điện ảnh có đèn rọi ấm (V.kit.deskBackdrop), giấy hồ sơ manila sợi mịn, bóng đổ mềm có chiều sâu thật; xen kẽ slate đen Noir (V.kit.docTitleCard) tương phản sắc nét.",
+    "lighting": "Đèn rọi từ trên cao tập trung vào hồ sơ trọng tâm giữa khung; cảnh 3D (geoEarth3D, geoCity3D, scaleVault3D) dùng key light góc nghiêng tạo nhật thực và khối bóng kiến trúc sâu.",
+    "typography": "Tiêu đề serif/condensed tương phản cao, nhãn hồ sơ/tọa độ monospace (`V.kit.telemetryHud`), không lặp phụ đề đáy; con số quy mô đặt cạnh vật thể 3D dễ quét 1 giây.",
+    "composition": "Mỗi cảnh 1 trọng tâm (bản đồ 3D zoom → bàn hồ sơ bôi vàng & rải thẻ → kho pallet tiền 3D → phán quyết dùng V.kit.stampSlam → cảnh kết Noir tối giản với V.kit.docTitleCard), giữ vùng an toàn biên và tách vùng chữ khỏi ảnh.",
+    "motion": "Quét bút dạ quang trái-phải (`markerHighlight`), dập mộc phản hồi vật lý (`stampSlam`), thả cọc tiền rơi xếp lớp theo `progress` (`scaleVault3D`), bay camera bám kinh-vĩ độ (`geoEarth3D`) kết hợp SFX giấy/dạ quang/đóng mộc.",
+    "transitions": "Nối cảnh theo trục phóng to bản đồ → đặt hồ sơ lên bàn → lật/rải chứng cứ → cắt thẳng sang Title Card Noir hoặc nhịp nghỉ 0.5s trước phán quyết → khép bằng fade to black 0.4s trên V.kit.docTitleCard.",
+    "avoid": "Không nhét icon neon Cyberpunk hay meme hài lố; không dùng chữ nhạt thiếu tương phản trên nền ảnh tối; không bịa tọa độ, số liệu hoặc nhãn hồ sơ ngoài sự thật; không dùng Math.random; không nhồi biểu đồ D3 thừa (như biểu đồ 2 thanh đếm số án) hay dãy thẻ trắng placeholder ('Bị cáo 1..4') làm loãng cảnh phán quyết/cảnh kết Noir; không tự vẽ chữ vòng tròn quanh con dấu (phải dùng V.kit.stampSlam).",
+    "acceptance": "Cảnh bản đồ 3D/kho 3D/bàn hồ sơ chuyển đổi mượt, dấu mộc & nét bôi vàng căn đúng dòng chữ, vật thể sắc nét ở cả 16:9 và 9:16 và tái tạo đồng nhất khi tua ngược."
+  },
+  {
+    "id": "launch_minimal",
+    "name": "Ra mắt sản phẩm tối giản (Product Launch Minimal · ElevenLabs/Apple)",
+    "aliases": [
+      "product-launch",
+      "saas-launch",
+      "elevenlabs-style",
+      "apple-keynote",
+      "launch"
+    ],
+    "when": "Video ra mắt sản phẩm công nghệ, tính năng mới, SaaS, API/SDK, AI agent tối giản kiểu ElevenLabs hoặc Apple.",
+    "engines": [
+      "canvas2d",
+      "html",
+      "svg"
+    ],
+    "geometry": "Nền trắng ngà sạch (V.kit.launchBackdrop) kết hợp MỘT dải gradient thương hiệu (V.kit.launchMesh / V.kit.voiceOrb), giao diện sản phẩm dựng lại gọn bằng vector/HTML (V.kit.chatThread, V.kit.codeType, V.kit.ui) làm hero cùng biểu đồ tối giản V.kit.benchmarkBars và quả cầu V.kit.wireGlobe.",
+    "materials": "Giấy trắng ngà dịu (#f3f4f1) và mực đen than (#0f1012), bóng đổ rất nhẹ dưới thẻ nổi, dải màu mesh gradient mượt 2–3 sắc độ thương hiệu, cột so sánh đối thủ dùng xám nhạt trung tính còn cột mình dùng mực đậm.",
+    "lighting": "Ánh sáng phẳng sạch có chiều sâu tối giản; chỉ dùng một điểm sáng nhẹ ở trung tâm quả cầu voiceOrb hoặc lưới hạt tối particleField cho cảnh bảo mật/quy mô.",
+    "typography": "Chữ sạch khoảng cách chữ tinh tế, nhấn câu bằng kích thước lớn vừa phải kèm nhãn kỹ thuật nhỏ; demo giọng nói dùng V.kit.transcriptReveal hiện từng từ khớp đồng hồ lời đọc thực tế.",
+    "composition": "Mỗi cảnh duy nhất MỘT hero trọng tâm, giữ tối thiểu 35% khoảng trống quanh chủ thể; tuyệt đối không đặt chữ đè lên mặt quả cầu voiceOrb hoặc nội dung chính trong khung UI sản phẩm.",
+    "motion": "Chữ thoại hiện đúng nhịp giọng (transcriptReveal với line và t), quả cầu voiceOrb thở theo năng lượng giọng R.energy(R.now), số đo chạy mượt (metricCounter), cột so sánh mọc lên (benchmarkBars), băng chuyền thẻ lướt nhẹ (cardCarousel), kết bằng bộ ba chữ động (wordTriad) và logo (brandLockup).",
+    "transitions": "Ưu tiên nối cảnh liền mạch không cắt cứng: giữ lại một phần tử chung (quả cầu, thẻ gradient hoặc khung UI) rồi biến hình kích thước/vị trí sang cảnh sau qua V.kit.morphRect hoặc zoom xuyên qua.",
+    "avoid": "Không nhồi nhiều màu sắc sặc sỡ hay icon trang trí vô nghĩa; không dùng ảnh chụp màn hình thô mờ khi có thể dựng lại UI sạch; không cắt cảnh giật liên tục; không tự bịa số liệu hay benchmark so sánh ngoài brief/research; không đặt chữ chồng lên quả cầu hay khung UI.",
+    "acceptance": "Mỗi câu lời thoại có đúng một hình chứng minh đi kèm, giữ >=35% khoảng trống sạch trên khung 16:9, 1:1 và 9:16, các chữ nhỏ/nhãn vẫn đọc rõ và không bị đè bởi lớp UI nền tảng."
+  },
+  {
+    "id": "story_chronicle",
+    "name": "Kể chuyện minh họa (Illustrated Story Chronicle · OverSimplified)",
+    "aliases": [
+      "oversimplified",
+      "story-chronicle",
+      "illustrated-history",
+      "ke-chuyen-minh-hoa",
+      "ho-so-vuot-thoi-gian"
+    ],
+    "when": "Kể chuyện nhân vật lịch sử, tiểu sử danh nhân, giai thoại vs đời thật, sử ký minh họa kiểu OverSimplified / Hồ Sơ Vượt Thời Gian.",
+    "engines": [
+      "canvas2d",
+      "svg"
+    ],
+    "geometry": "Phông cảnh sách tranh & phối cảnh 2.5D viền mực đậm (V.kit.storyBackdrop gồm standoffRoad/courtyard/warTent/forgeNight), nhân vật minh họa hoặc đầu tròn trắng đổi 4 góc quay (V.kit.storyActor style:'stick'), dàn quân phối cảnh (V.kit.armyFormation), bản đồ cổ (V.kit.parchmentMap) và đạo cụ (V.kit.symbolicStill).",
+    "materials": "Mảng màu ấm áp cổ điển (kem giấy da #F5ECD8, đất nung #C84B31, vàng đồng #D99B26, xanh lam đậm #23395B) kết hợp viền mực espresso đồng nhất (#231C18) và nhãn pill trắng (#FFFFFF) viền mảnh.",
+    "lighting": "Ánh sáng minh họa phẳng kết hợp bóng đổ dài (longShadow), hiệu ứng lóe sáng flare/nến 2.5D (V.kit.storyGlow) và bảng chương đen #0D0D0D (V.kit.chapterCard).",
+    "typography": "Tiêu đề địa danh–năm hai màu gõ chữ rõ nét (V.kit.placeDateTitle), nhãn pill trắng ngắn 2–6 từ (V.kit.storyPill, traitPills), danh sách điều kiện gạt bỏ có dấu X/tick vector (storyChecklist), mộc nghiêng (storyStamp) và câu thoại trích dẫn (dialogueQuote).",
+    "composition": "Thay đổi góc máy liên tục giữa toàn cảnh thiết lập địa điểm, trung cảnh hành động, cận mặt cảm xúc (closeup), đối thoại qua vai (overShoulder) và góc nhìn từ sau lưng ra chân trời (back); giữ gọn dưới 4–5 phần tử mỗi khung.",
+    "motion": "Camera đẩy/lùi nhẹ qua V.kit.storyCamera, gõ chữ địa danh–năm khi mở chương mới, bật từng pill tính cách theo nhịp lời kể, dấu X đỏ gõ từng mục bị tước bỏ, đóng mộc nghiêng -8° dứt khoát và nhân vật chớp mắt/nhép miệng khớp VO.",
+    "transitions": "Chuyển cảnh theo ngữ nghĩa câu chuyện: bảng chương đen PHẦN N có gạch vàng mở ra nền trời rồi tilt xuống bối cảnh thật; nối đối thoại bằng cặp góc qua vai đảo chiều; dùng cảnh đồ vật tĩnh biểu tượng ở nhịp lắng.",
+    "avoid": "Không giữ mãi một góc toàn cảnh đứng yên suốt video; không viết đoạn văn dài lên màn hình hay lặp phụ đề runtime; không nhét ảnh chụp web/dashboard hay hiệu ứng neon cyberpunk; không dùng Math.random.",
+    "acceptance": "Mỗi chương đổi rõ góc máy (toàn/trung/cận/qua vai/sau lưng), nhân vật giữ đồng bộ tóc/trang phục xuyên suốt, pill/tem/chú thích nằm gọn trong vùng an toàn ở cả 16:9 và 9:16 và tái tạo đồng nhất khi tua ngược."
+  },
+  {
+    "id": "stickman_cartoon",
+    "name": "Hoạt hình Stickman 2D (Action & Comedy)",
+    "aliases": [
+      "stickman",
+      "stikman",
+      "stick-figure",
+      "nguoi-que",
+      "stickman-action"
+    ],
+    "when": "Hoạt hình 2D người que hành động, hài kịch tình huống, màn hình desktop sống động hoặc câu chuyện không cần chữ thuyết trình.",
+    "engines": [
+      "canvas2d",
+      "svg"
+    ],
+    "geometry": "Bắt buộc dùng V.kit.stickRig chung một scale pixel (~0.34*S–0.44*S, đặt trên groundY/floorY) và độ dày nét xuyên suốt mọi cảnh; chọn 16 pose chuẩn và tận dụng handProp/V.kit.stickProp (22 đạo cụ: broom, laptop, megaphone, umbrella, coffee, dumbbell, sword2d, phone2d, flashlight2d, guitar2d, pan, moneyBag, shield2d, briefcase2d, mic2d, camera2d, pizza2d, trophy2d, hammer2d, book2d, balloon2d, sign2d).",
+    "materials": "Đầu tròn trắng tinh, nét mực thích ứng (#111827 trên nền sáng, #f8fafc trên nền đêm/tối hoặc bỏ trống cho tự thích ứng), bóng tiếp xúc mềm dưới chân; dùng 21 bối cảnh V.kit.worldStage (bedroom, poolside, street, office, park, arena, classroom, gym, beach, rooftop, subway, cafe, hospital, kitchen, forestNight, supermarket, cinema, podcastStudio, spaceDeck, concertStage, rainyBusStop) hoặc V.kit.desktopStage (macOS) và V.kit.desktopWindow có 3 nút đỏ-vàng-xanh.",
+    "lighting": "Độ sâu qua bóng mềm dưới chân, chuyển nền ngày–đêm bằng nightOverlay (worldStage timeOfDay) và 17 hiệu ứng VFX gọn (impactBurst, motionSmear, waterSplash, heatWaves, virusSwarm, speedLines, explosionComic, heartPop, angerVein, moneyRain, sparkleShine, shockBolts, rainStreaks2d) từ V.kit.cartoonFx.",
+    "typography": "Không chèn tiêu đề chữ to kiểu slide thuyết trình ở đỉnh mỗi cảnh hành động; dùng ngôn ngữ hình ảnh/biểu cảm 12 sắc thái vàSFX để kể chuyện; giữ sạch vùng đáy cho phụ đề runtime.",
+    "composition": "Một thế giới bối cảnh cố định toàn video (chỉ pan/zoom qua V.kit.worldStage camX/camZoom hoặc chuyển cửa sổ trên V.kit.desktopStage), nhân vật đặt vững trên groundY/floorY.",
+    "motion": "Tăng tốc đánh/chạy/đỡ bằng pose + V.kit.cartoonFx, giữ t làm hàm thuần xác định để tua ngược y hệt; nhấn va chạm bằng impactBurst + virusSwarm phản ứng rõ.",
+    "transitions": "Nối cảnh bằng di chuyển camera dọc cùng thế giới hoặc hành động nhân vật tương tác trực tiếp với cửa sổ/đạo cụ thay vì cắt sang slide chữ trắng.",
+    "avoid": "Không vẽ slide nền trắng với tiêu đề chữ đen lớn trên mỗi cảnh; không đổi kiểu thanh Dock hay bố cục OS giữa các cảnh; không vẽ nét tự do rời rạc thiếu khớp hoặc đè tiêu đề vào dấu/phụ đề đáy; không dùng Math.random.",
+    "acceptance": "Cùng 1 nhân vật stickman giữ nguyên tỷ lệ và biểu cảm rõ từ đầu đến cuối, bối cảnh macOS/thế giới liền mạch không đổi cấu trúc Dock, không đè chữ và tái tạo đồng nhất khi tua ngược."
+  },
+  {
+    "id": "blocky_3d",
+    "name": "Truyện 3D Blocky (Roblox / Stylized 3D)",
+    "aliases": [
+      "roblox",
+      "roblox-3d",
+      "blocky-story",
+      "machinima-3d",
+      "blocky"
+    ],
+    "when": "Truyện kể 3D phong cách Roblox / nhân vật khối có tình tiết twist, hội thoại cảm xúc và đạo cụ 3D đồng nhất.",
+    "engines": [
+      "three",
+      "canvas2d"
+    ],
+    "geometry": "Khai báo một hằng HERO_SPEC (và FRIEND_SPEC/CAST_SPECS cho nhân vật phụ lặp lại >=2 cảnh) ở đầu body.js dùng chung cho mọi V.kit.blockyActor xuyên suốt toàn phim để giữ đồng nhất màu tóc và trang phục; tạo dáng qua V.kit.poseBlockyActor (gồm sit/sleep/usePhone/tired/coverEars/bowApologize/cower/lookBack; pose sleep đặt actor.position tại tâm giường) + setFace (chỉ dùng 'hollow' cho outfit 'shadow', người thường dùng 'sad'|'shocked'|'tired'|'crying'); đặt khoảng cách tối thiểu >=1.1m giữa 2 blockyActor để không đứng đè xuyên nhau; chỉ chọn đạo cụ V.kit.storyProp3D phù hợp chủ đề.",
+    "materials": "Khuôn mặt CanvasTexture biểu cảm rõ (neutral/happy/smug/sad/shocked/angry/cold/crying; hollow chỉ dành cho outfit 'shadow'); áo vest công sở office và shadow giữ sắc độ chống cháy sáng; áo giáp vàng goldArmor ánh kim mượt có kiểm soát. Bối cảnh đúng không gian (interiorRoom, bedroomNight, officeDay, officeRainNight, cafeInterior, hospitalRoom, hauntedHallway, classroom, rooftopNight, vibrantDay, sunsetWarm, rainyNight, nightPark, cityStreet).",
+    "lighting": "Ưu tiên ánh sáng dịu tự nhiên cân bằng cho cảnh sáng/trong nhà/hoàng hôn (interiorRoom/sunsetWarm/officeDay/vibrantDay: giảm key/fill/exposure, tắt hoặc hạ bloom strength <=0.14, threshold >=1.55) để biển chữ, số trên đầu, màn hình điện thoại và khuôn mặt sắc nét không bị cháy lóa — không cần ép chuyển sang cảnh tối nếu kịch bản không yêu cầu. Ban đêm bloom tiết chế strength <=0.32, threshold >=1.28 (ACES tự động bật). Cuối cảnh tối dần không phủ màn đen đè chìm phụ đề.",
+    "typography": "Bảng lệnh dùng V.kit.holoPanel3D với placeBeside(actor, { side: 'above' }) trên khung dọc 9:16; nhãn/biển 2D giữ độ tương phản rõ trên nền sáng đã hạ bloom/exposure và không đặt chồng vào vùng đỉnh nơi holoPanel3D xuất hiện; tuyệt đối không đặt pill/chữ lặp lại phụ đề runtime ở đáy khung.",
+    "composition": "Dùng V.kit.frame3D — MỖI cảnh chỉ dùng 1 preset mượt xuyên suốt cảnh (KHÔNG cắt if/else đổi nhiều preset frame3D giữa chừng 1 cảnh gây giật camera), luân phiên preset giữa các cảnh liên tiếp (heroOrbit/dollyReveal/lowDramatic/isometricPan/macroInspect), không dịch camera ngang sau frame3D trên 9:16 và không gộp vật thể xa >2.5m vào mảng frame3D; nhân vật đối thoại hoặc cạnh biển chữ hướng mặt về camera (rotation.y trong [-0.65..0.65]).",
+    "motion": "Thay đổi dáng đi/chạy/sit/sleep/usePhone/tired/pointMock/kneel/raiseHand/coverEars/bowApologize/cower/lookBack bám đúng nhịp câu thoại VO (không đứng idle suốt câu hoặc nhảy cóc tư thế ở cuối cảnh).",
+    "transitions": "Cắt góc máy điện ảnh đa dạng giữa các cảnh (toàn cảnh thiết lập → trung cảnh hội thoại → cận biểu cảm/bảng lệnh placeBeside → twist biến đổi 3D bằng dissolveObject3D).",
+    "avoid": "Không dùng vibrantDay/rainyNight ngoài trời có cây cỏ cho cảnh văn phòng; không dùng classroom cho cảnh không phải lớp học; không để nhân vật phụ đổi tóc/áo giữa các cảnh; không dùng face:'hollow' cho người thường; không đổi nhiều preset frame3D giật cục trong cùng 1 cảnh; không đặt 2 nhân vật chồng xuyên vào nhau; không để bloom/đèn làm cháy trắng chữ/biển/mặt; không đặt cột/vật thể tiền cảnh chắn giữa camera và nhân vật; không để 3d_clipped_edges/3d_offscreen.",
+    "acceptance": "Nhân vật giữ nguyên spec xuyên suốt và hướng mặt rõ khi đối thoại, bối cảnh đúng trong nhà/ngoài trời, áo sáng không cháy bloom, holoPanel3D không bị che hoặc cắt, các cảnh nối tiếp đổi rõ góc máy qua frame3D và chữ cuối cảnh luôn đọc rõ."
+  },
+  {
+    "id": "world_3d",
+    "name": "3D Mô phỏng & Vật thể khớp lời (World Action)",
+    "aliases": [
+      "world-3d",
+      "world_action",
+      "3d-world",
+      "3d-simulation",
+      "3d-action"
+    ],
+    "when": "Giải thích quy trình, cơ chế vật lý, công trình hoặc câu chuyện dùng chính vật thể & bối cảnh 3D làm ví dụ trực quan diễn hoạt khớp lời đọc — không dùng chữ slide thuyết trình.",
+    "engines": [
+      "three"
+    ],
+    "geometry": "Dựng bối cảnh môi trường 3D liên tục có mặt đất, địa hình/hiện trường, vật thể chính cắt lớp được (hỗ trợ mặt cắt cutaway/cross-section) cùng công cụ/nhân vật/tác nhân tác động vật lý trực tiếp (máy móc, dòng nước, lốp xe, dụng cụ lao động). Dùng bevel mượt hoặc .glb sẵn có; không đặt vật thể cô lập trơ trọi trên nền web trơn.",
+    "materials": "Vật liệu 3D phân biệt rõ kết cấu thực tế (đất ẩm, đá dăm gồ ghề, nhựa đường bóng nhẹ, nước trong suốt nhìn xuyên đáy, kim loại xe cơ giới, thảm cỏ/gỗ tự nhiên) phản ứng biến đổi trạng thái thật khi có mưa, nhiệt, tải trọng hay thao tác.",
+    "lighting": "Ánh sáng môi trường thực tế có chiều sâu bầu trời/thời tiết (stageBackdrop 'vibrantDay'/'sunsetWarm'/'rainyNight'/'diorama' + sương mờ chân trời, tắt bloom ban ngày), đổi sắc độ kịch tính theo diễn biến câu chuyện (nắng gắt, mưa lớn thấm xuống nền, tối dần khi gặp sự cố).",
+    "typography": "CHẾ ĐỘ KHÔNG CHỮ SLIDE: Tuyệt đối KHÔNG vẽ dải tiêu đề Heading/Subhead, banner hay thẻ chữ giới thiệu kiểu slide ở đỉnh khung hình; mọi thông tin truyền tải bằng chuyển động vật thể, hành động 3D khớp lời và phụ đề thoại đáy runtime (tối đa chỉ gắn 1 nhãn callout3D mũi tên <= 3 từ/số đo khi lời đọc nêu đích danh con số cụ thể).",
+    "composition": "Thế giới 3D chiếm trọn khung hình; cắt đa góc quay có mục đích theo từng ý nói (Toàn cảnh thiết lập hiện trường → Cận cảnh bộ phận đang biến đổi → Mặt cắt ngang xuyên lớp thấy cơ chế bên trong → Góc POV/hành động kết quả). Luân phiên preset frame3D giữa các shot/cảnh và giữ nhân vật/vật thể lọt trọn khung 9:16/16:9.",
+    "motion": "Chuyển động vật lý và chuyển góc cắt bám sát từng cụm lời (anchor.phrase/frac, nhịp đổi trạng thái 1.2–2.5s): xe lu lăn đầm lún từng lớp, vòi tưới phun phủ nhựa, giọt nước mưa thấm xuống nền đất yếu rồi bị chặn ở mặt dốc mui lồi, khe co giãn nở khít dưới nắng nóng.",
+    "transitions": "Nối cảnh bằng cắt góc máy điện ảnh trên cùng thế giới 3D liên tục (từ toàn cảnh lặn vào cận bộ phận hoặc trượt dọc mặt cắt xuyên lớp), tránh cắt sang thẻ nền trơn.",
+    "avoid": "TUYỆT ĐỐI KHÔNG biến video thành slide thuyết trình hay website có tiêu đề chữ to ở trên; không đặt vật thể trôi trên nền gradient trơn hay bệ pedestal trưng bày; không để camera đứng im suốt một câu thoại dài.",
+    "acceptance": "Khung hình nhìn như một cảnh phim mô phỏng 3D sống động có đất trời/hiện trường đầy đủ, không có dải chữ tiêu đề slide đè ở trên, các vật thể biến đổi cơ học đúng thời điểm câu nói mô tả."
+  }
+]

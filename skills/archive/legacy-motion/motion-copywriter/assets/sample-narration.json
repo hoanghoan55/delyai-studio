@@ -1,0 +1,11 @@
+{
+  "meta": {"language": "vi", "target_duration_s": 32},
+  "segments": [
+    {"id": "s1", "role": "hook", "text": "Cuối tuần nào bạn cũng thấy mình chưa làm được gì?"},
+    {"id": "s2", "role": "point", "text": "Chỉ cần 10 phút vào mỗi Chủ nhật.", "say": "Chỉ cần mười phút vào mỗi Chủ nhật.", "claims": ["f1"]},
+    {"id": "s3", "role": "how", "text": "Một, viết ra mọi việc cần làm. Hai, chọn ba việc quan trọng nhất. Ba, xếp chúng vào lịch."},
+    {"id": "s4", "role": "point", "text": "Trước đó mọi thứ lộn xộn. Sau đó, mỗi ngày có một trọng tâm."},
+    {"id": "s5", "role": "feature", "text": "Bạn có thể dùng giấy, ứng dụng ghi chú, hoặc lịch số."},
+    {"id": "s6", "role": "cta", "text": "Thử ngay Chủ nhật này, rồi kể mình nghe kết quả nhé!"}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "Unbounded": {
+    "file": "Unbounded.ttf",
+    "weight": "200 900",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/unbounded"
+  },
+  "Montserrat": {
+    "file": "Montserrat.ttf",
+    "weight": "100 900",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/montserrat"
+  },
+  "Space Grotesk": {
+    "file": "SpaceGrotesk.ttf",
+    "weight": "300 700",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk"
+  },
+  "Geist": {
+    "file": "Geist.ttf",
+    "weight": "100 900",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/geist"
+  },
+  "Inter": {
+    "file": "Inter.ttf",
+    "weight": "100 900",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/inter"
+  },
+  "Barlow Condensed": {
+    "file": "BarlowCondensed-Regular.ttf | BarlowCondensed-Medium.ttf | BarlowCondensed-SemiBold.ttf | BarlowCondensed-Bold.ttf",
+    "weight": "400 700",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/barlowcondensed",
+    "note": "Font GIAO DIỆN (tiếng nói display của thế giới Contact Sheet), không phải font model chọn cho video. Bốn file tĩnh vì Google Fonts không phát hành bản biến; gitignore có dòng ! cho chúng."
+  }
+}

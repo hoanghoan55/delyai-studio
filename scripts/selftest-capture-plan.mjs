@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {normalizeCapturePlan,capturePlanFromBrief} from '../src/capture-plan.mjs';
+const base={version:1,duration:6,steps:[{at:1,kind:'scrollTo',duration:2,target:{role:'heading',name:'Quick start'}}]};
+assert.deepEqual(normalizeCapturePlan(base),base);
+assert.equal(normalizeCapturePlan().steps.length,3);
+assert.equal(capturePlanFromBrief('Giới thiệu site; cuộn tới "Quick start"').steps[1].target.name,'Quick start');
+assert.equal(capturePlanFromBrief('Giới thiệu site; mở tab “Activity”').steps[1].kind,'tab');
+assert.equal(capturePlanFromBrief('Trang có các tab để xem'),null);
+for(const steps of [[{at:-1,kind:'hold',duration:1}],[{at:0,kind:'click',target:{role:'button',name:'Buy'}}],[{at:0,kind:'hold',duration:4},{at:3,kind:'hold',duration:2}],[{at:1,kind:'scrollTo',duration:1,target:{role:'heading',name:''}}]])assert.throws(()=>normalizeCapturePlan({...base,steps}));
+console.log('Capture intent limits, exact targets and overlap guards passed');

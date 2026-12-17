@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+ <rect width="960" height="540" fill="#101927"/><circle cx="770" cy="160" r="230" fill="#36d1c4" opacity=".1"/>
+ <path d="M0 450 320 290l160 85 250-175 230 110v230H0Z" fill="#162539"/>
+ <text x="86" y="102" fill="#64e8d8" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">PRODUCT STORY · 01</text>
+ <text x="86" y="215" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="66" font-weight="700">From repo</text>
+ <text x="86" y="290" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="66" font-weight="700">to real value.</text>
+ <text x="90" y="350" fill="#a7b6ff" font-family="Arial,sans-serif" font-size="24">A clear story for builders and product teams.</text>
+ <rect x="630" y="115" width="240" height="245" rx="17" fill="#111c2a" stroke="#36d1c4" stroke-opacity=".65"/>
+ <rect x="630" y="115" width="240" height="43" rx="17" fill="#1b2a3d"/><circle cx="652" cy="137" r="6" fill="#ff765d"/><circle cx="672" cy="137" r="6" fill="#f2c66d"/><circle cx="692" cy="137" r="6" fill="#36d1c4"/>
+ <g fill="#9baaba"><rect x="660" y="190" width="120" height="9" rx="4"/><rect x="685" y="225" width="148" height="9" rx="4"/><rect x="660" y="260" width="102" height="9" rx="4"/><rect x="685" y="295" width="154" height="9" rx="4"/></g>
+ <g fill="#36d1c4"><circle cx="650" cy="194" r="5"/><circle cx="675" cy="229" r="5"/><circle cx="650" cy="264" r="5"/><circle cx="675" cy="299" r="5"/></g>
+ <rect x="87" y="416" width="175" height="8" rx="4" fill="#36d1c4"/><rect x="87" y="416" width="70" height="8" rx="4" fill="#ff765d"/>
+</svg>

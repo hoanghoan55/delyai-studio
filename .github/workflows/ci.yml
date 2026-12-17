@@ -1,0 +1,54 @@
+name: ci
+
+# Hai job, chạy song song, vì hai lời khác nhau:
+#   harness  — "prompt/validator/cổng điểm ảnh vẫn tự sửa được mà không cần mạng lẫn ffmpeg"
+#              (80 check tĩnh + baseline 10 brief cố định, mọi model là mock cục bộ trong
+#              scripts/mock-servers.mjs, nên không tốn token và không phụ thuộc router).
+#   render   — "ra được MP4 thật": 84 check --render, cần ffmpeg + Chromium + font.
+# .env KHÔNG nằm trong repo (gitignore) nên CI luôn ở chế độ mock: muốn smoke model thật thì
+# chạy `node scripts/baseline.mjs --real` có chủ đích, không đưa key vào CI.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Font OFL từ google/fonts; thiếu font thì cổng đo bề rộng chữ tính bằng font hệ thống và
+      # có thể báo oan, nên bước này chạy TRƯỚC test.
+      - run: npm run fonts
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm test
+      - run: npm run baseline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-json
+          path: bench/baseline.json
+
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npm run fonts
+      - run: npx playwright-core install --with-deps chromium
+      # Cờ --render phải gắn vào selftest.mjs — `npm test -- --render` đẩy nó xuống LỆNH CUỐI
+      # của chuỗi `&&` trong package.json, và lệnh cuối đúng là selftest.mjs.
+      - run: npm test -- --render

@@ -1,0 +1,48 @@
+{
+  "version": "0.3.0",
+  "status": "passed",
+  "test_command": "npm test",
+  "checks": {
+    "ui": 14,
+    "legacy_motion_math_and_export": 9,
+    "creative_studio": 10,
+    "pipeline_integration": 6,
+    "total": 39
+  },
+  "engines": {
+    "three": "0.186.1",
+    "gsap": "3.15.0"
+  },
+  "actual_validation": [
+    "WebGL mesh pixels",
+    "GSAP state interpolates",
+    "SVG and local image pixels",
+    "reverse seek returns identical PNG",
+    "temporal sampling repeatable",
+    "invalid GLSL throws",
+    "fake Three declaration rejected",
+    "TTS-free silent pipeline",
+    "local mocked voiceover pipeline renders H.264/AAC"
+  ],
+  "demo_cafe": {
+    "seconds": 15,
+    "resolution": "1280x720",
+    "fps": 30,
+    "frames": 450,
+    "qa": "passed with warnings: soft music LUFS and continuous background"
+  },
+  "limits": [
+    "LLM/TTS production endpoints were not tested",
+    "Demos are authored manually; they demonstrate engines, not provider generation quality",
+    "Core Three only; no built-in GLTF/addon loaders",
+    "Static SVG markup; animation through transforms/clip",
+    "QA aesthetic judgments are advisory"
+  ],
+  "demo_dna": {
+    "seconds": 12,
+    "resolution": "1280x720",
+    "fps": 30,
+    "frames": 360,
+    "qa": "passed with warnings: soft music LUFS and continuous background"
+  }
+}

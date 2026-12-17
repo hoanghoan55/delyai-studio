@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "text": "Xin chào, đây là giọng đọc thử cho video trên Delyai Studio.",
+  "format": "mp3",
+  "generatedAt": "2026-12-06T19:06:53.521Z",
+  "previews": [
+    {
+      "provider": "elevenlabs",
+      "voiceId": "wTJvwlFAK7sKSnLggHpF",
+      "language": "vi",
+      "file": "elevenlabs-wTJvwlFAK7sKSnLggHpF.mp3",
+      "url": "/assets/voice-previews/elevenlabs-wTJvwlFAK7sKSnLggHpF.mp3",
+      "bytes": 60648,
+      "duration": 3.718
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "SdmGnkViMeeyj8437zXa",
+      "language": "vi",
+      "file": "elevenlabs-SdmGnkViMeeyj8437zXa.mp3",
+      "url": "/assets/voice-previews/elevenlabs-SdmGnkViMeeyj8437zXa.mp3",
+      "bytes": 59394,
+      "duration": 3.648
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "XolLxOOJgILOYLdPPksM",
+      "language": "vi",
+      "file": "elevenlabs-XolLxOOJgILOYLdPPksM.mp3",
+      "url": "/assets/voice-previews/elevenlabs-XolLxOOJgILOYLdPPksM.mp3",
+      "bytes": 58140,
+      "duration": 3.578
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "mqUFuKPOFCIdUubk2RVb",
+      "language": "vi",
+      "file": "elevenlabs-mqUFuKPOFCIdUubk2RVb.mp3",
+      "url": "/assets/voice-previews/elevenlabs-mqUFuKPOFCIdUubk2RVb.mp3",
+      "bytes": 61902,
+      "duration": 3.791
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "UsgbMVmY3U59ijwK5mdh",
+      "language": "vi",
+      "file": "elevenlabs-UsgbMVmY3U59ijwK5mdh.mp3",
+      "url": "/assets/voice-previews/elevenlabs-UsgbMVmY3U59ijwK5mdh.mp3",
+      "bytes": 62737,
+      "duration": 3.851
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "3VnrjnYrskPMDsapTr8X",
+      "language": "vi",
+      "file": "elevenlabs-3VnrjnYrskPMDsapTr8X.mp3",
+      "url": "/assets/voice-previews/elevenlabs-3VnrjnYrskPMDsapTr8X.mp3",
+      "bytes": 60648,
+      "duration": 3.728
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "IGtlBHdBES5Eg7GWNRLm",
+      "language": "vi",
+      "file": "elevenlabs-IGtlBHdBES5Eg7GWNRLm.mp3",
+      "url": "/assets/voice-previews/elevenlabs-IGtlBHdBES5Eg7GWNRLm.mp3",
+      "bytes": 61902,
+      "duration": 3.798
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "DvG3I1kDzdBY3u4EzYh6",
+      "language": "vi",
+      "file": "elevenlabs-DvG3I1kDzdBY3u4EzYh6.mp3",
+      "url": "/assets/voice-previews/elevenlabs-DvG3I1kDzdBY3u4EzYh6.mp3",
+      "bytes": 67753,
+      "duration": 4.156
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "jpmnSYDOADVEpZksbLmc",
+      "language": "vi",
+      "file": "elevenlabs-jpmnSYDOADVEpZksbLmc.mp3",
+      "url": "/assets/voice-previews/elevenlabs-jpmnSYDOADVEpZksbLmc.mp3",
+      "bytes": 61902,
+      "duration": 3.789
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-nPczCjzI2devNBz1zQrb.mp3",
+      "url": "/assets/voice-previews/elevenlabs-nPczCjzI2devNBz1zQrb.mp3",
+      "bytes": 97010,
+      "duration": 6
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-JBFqnCBsd6RMkjVDRZzb.mp3",
+      "url": "/assets/voice-previews/elevenlabs-JBFqnCBsd6RMkjVDRZzb.mp3",
+      "bytes": 102026,
+      "duration": 6.32
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-onwK4e9ZLuTAKqWW03F9.mp3",
+      "url": "/assets/voice-previews/elevenlabs-onwK4e9ZLuTAKqWW03F9.mp3",
+      "bytes": 106205,
+      "duration": 6.56
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-TX3LPaxmHKxFdv7VOQHJ.mp3",
+      "url": "/assets/voice-previews/elevenlabs-TX3LPaxmHKxFdv7VOQHJ.mp3",
+      "bytes": 91995,
+      "duration": 5.68
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "cjVigY5qzO86Huf0OWal",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-cjVigY5qzO86Huf0OWal.mp3",
+      "url": "/assets/voice-previews/elevenlabs-cjVigY5qzO86Huf0OWal.mp3",
+      "bytes": 93248,
+      "duration": 5.76
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-EXAVITQu4vr4xnSDxMaL.mp3",
+      "url": "/assets/voice-previews/elevenlabs-EXAVITQu4vr4xnSDxMaL.mp3",
+      "bytes": 103279,
+      "duration": 6.4
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-Xb7hH8MSUJpSbSDYk0k2.mp3",
+      "url": "/assets/voice-previews/elevenlabs-Xb7hH8MSUJpSbSDYk0k2.mp3",
+      "bytes": 102026,
+      "duration": 6.32
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-pFZP5JQG7iQjIQuC4Bku.mp3",
+      "url": "/assets/voice-previews/elevenlabs-pFZP5JQG7iQjIQuC4Bku.mp3",
+      "bytes": 106205,
+      "duration": 6.56
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "cgSgspJ2msm6clMCkdW9",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-cgSgspJ2msm6clMCkdW9.mp3",
+      "url": "/assets/voice-previews/elevenlabs-cgSgspJ2msm6clMCkdW9.mp3",
+      "bytes": 98264,
+      "duration": 6.08
+    },
+    {
+      "provider": "elevenlabs",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "language": "en",
+      "text": "Hello, welcome to Delyai Studio — turning your ideas into captivating motion videos.",
+      "file": "elevenlabs-XrExE9yKIg1WjnnlVkGX.mp3",
+      "url": "/assets/voice-previews/elevenlabs-XrExE9yKIg1WjnnlVkGX.mp3",
+      "bytes": 103279,
+      "duration": 6.4
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Hải Đăng",
+      "language": "vi",
+      "file": "vieneu-hai-dang.mp3",
+      "url": "/assets/voice-previews/vieneu-hai-dang.mp3",
+      "bytes": 56050,
+      "duration": 3.44
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Trúc Ly",
+      "language": "vi",
+      "file": "vieneu-truc-ly.mp3",
+      "url": "/assets/voice-previews/vieneu-truc-ly.mp3",
+      "bytes": 58558,
+      "duration": 3.6
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Minh Đức",
+      "language": "vi",
+      "file": "vieneu-minh-duc.mp3",
+      "url": "/assets/voice-previews/vieneu-minh-duc.mp3",
+      "bytes": 75276,
+      "duration": 4.64
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Phạm Tuyên",
+      "language": "vi",
+      "file": "vieneu-pham-tuyen.mp3",
+      "url": "/assets/voice-previews/vieneu-pham-tuyen.mp3",
+      "bytes": 66499,
+      "duration": 4.08
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Thái Sơn",
+      "language": "vi",
+      "file": "vieneu-thai-son.mp3",
+      "url": "/assets/voice-previews/vieneu-thai-son.mp3",
+      "bytes": 69007,
+      "duration": 4.24
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Xuân Vĩnh",
+      "language": "vi",
+      "file": "vieneu-xuan-vinh.mp3",
+      "url": "/assets/voice-previews/vieneu-xuan-vinh.mp3",
+      "bytes": 67753,
+      "duration": 4.16
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Thanh Bình",
+      "language": "vi",
+      "file": "vieneu-thanh-binh.mp3",
+      "url": "/assets/voice-previews/vieneu-thanh-binh.mp3",
+      "bytes": 65245,
+      "duration": 4
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Ngọc Linh",
+      "language": "vi",
+      "file": "vieneu-ngoc-linh.mp3",
+      "url": "/assets/voice-previews/vieneu-ngoc-linh.mp3",
+      "bytes": 66499,
+      "duration": 4.08
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Đoan Trang",
+      "language": "vi",
+      "file": "vieneu-doan-trang.mp3",
+      "url": "/assets/voice-previews/vieneu-doan-trang.mp3",
+      "bytes": 67753,
+      "duration": 4.16
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Mai Anh",
+      "language": "vi",
+      "file": "vieneu-mai-anh.mp3",
+      "url": "/assets/voice-previews/vieneu-mai-anh.mp3",
+      "bytes": 65245,
+      "duration": 4
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Thục Đoan",
+      "language": "vi",
+      "file": "vieneu-thuc-doan.mp3",
+      "url": "/assets/voice-previews/vieneu-thuc-doan.mp3",
+      "bytes": 63991,
+      "duration": 3.92
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Minh Triết",
+      "language": "vi",
+      "file": "vieneu-minh-triet.mp3",
+      "url": "/assets/voice-previews/vieneu-minh-triet.mp3",
+      "bytes": 54796,
+      "duration": 3.36
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Thùy Dung",
+      "language": "vi",
+      "file": "vieneu-thuy-dung.mp3",
+      "url": "/assets/voice-previews/vieneu-thuy-dung.mp3",
+      "bytes": 56050,
+      "duration": 3.44
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Quang Sơn",
+      "language": "vi",
+      "file": "vieneu-quang-son.mp3",
+      "url": "/assets/voice-previews/vieneu-quang-son.mp3",
+      "bytes": 74022,
+      "duration": 4.56
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Ngọc Trân",
+      "language": "vi",
+      "file": "vieneu-ngoc-tran.mp3",
+      "url": "/assets/voice-previews/vieneu-ngoc-tran.mp3",
+      "bytes": 75276,
+      "duration": 4.64
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Mỹ Duyên",
+      "language": "vi",
+      "file": "vieneu-my-duyen.mp3",
+      "url": "/assets/voice-previews/vieneu-my-duyen.mp3",
+      "bytes": 82799,
+      "duration": 5.12
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Quỳnh Anh",
+      "language": "vi",
+      "file": "vieneu-quynh-anh.mp3",
+      "url": "/assets/voice-previews/vieneu-quynh-anh.mp3",
+      "bytes": 65245,
+      "duration": 4
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Đức Trí",
+      "language": "vi",
+      "file": "vieneu-duc-tri.mp3",
+      "url": "/assets/voice-previews/vieneu-duc-tri.mp3",
+      "bytes": 89487,
+      "duration": 5.52
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Kim Thanh",
+      "language": "vi",
+      "file": "vieneu-kim-thanh.mp3",
+      "url": "/assets/voice-previews/vieneu-kim-thanh.mp3",
+      "bytes": 89487,
+      "duration": 5.52
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Ngọc Huyền",
+      "language": "vi",
+      "file": "vieneu-ngoc-huyen.mp3",
+      "url": "/assets/voice-previews/vieneu-ngoc-huyen.mp3",
+      "bytes": 66499,
+      "duration": 4.08
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Adam",
+      "language": "vi",
+      "file": "vieneu-adam.mp3",
+      "url": "/assets/voice-previews/vieneu-adam.mp3",
+      "bytes": 59812,
+      "duration": 3.68
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Adam bựa",
+      "language": "vi",
+      "file": "vieneu-adam-bua.mp3",
+      "url": "/assets/voice-previews/vieneu-adam-bua.mp3",
+      "bytes": 67753,
+      "duration": 4.16
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Thiện Minh",
+      "language": "vi",
+      "file": "vieneu-thien-minh.mp3",
+      "url": "/assets/voice-previews/vieneu-thien-minh.mp3",
+      "bytes": 66499,
+      "duration": 4.08
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Thiền Tâm Đức",
+      "language": "vi",
+      "file": "vieneu-thien-tam-duc.mp3",
+      "url": "/assets/voice-previews/vieneu-thien-tam-duc.mp3",
+      "bytes": 80292,
+      "duration": 4.96
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Quốc Tuấn",
+      "language": "vi",
+      "file": "vieneu-quoc-tuan.mp3",
+      "url": "/assets/voice-previews/vieneu-quoc-tuan.mp3",
+      "bytes": 57304,
+      "duration": 3.52
+    },
+    {
+      "provider": "vieneu",
+      "voiceId": "Nam Trẻ Trung",
+      "language": "vi",
+      "file": "vieneu-nam-tre-trung.mp3",
+      "url": "/assets/voice-previews/vieneu-nam-tre-trung.mp3",
+      "bytes": 57304,
+      "duration": 3.52
+    }
+  ]
+}

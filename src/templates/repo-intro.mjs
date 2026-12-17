@@ -1,0 +1,32 @@
+export const repoIntro = Object.freeze({
+  id: 'repo-intro', version: 1, published: true,
+  title: 'Giới thiệu repo / phần mềm',
+  description: 'Biến một repository hoặc sản phẩm phần mềm thành video rõ ràng cho lập trình viên và đội sản phẩm.',
+  category: 'Phần mềm', formats: ['youtube', 'tiktok'], durationRange: { min: 30, max: 90 },
+  poster: '/app/templates/repo-intro/poster.svg', preview: '/app/templates/repo-intro/preview.svg',
+  previewVideo: '/app/templates/repo-intro/preview.mp4', previewLayout: 'landscape',
+  tags: ['GitHub', 'SaaS', 'Lập trình viên', 'Sản phẩm'],
+  inputs: [
+    { id: 'url', label: 'URL GitHub hoặc website', required: false, maxLength: 500, placeholder: 'https://github.com/owner/repo' },
+    { id: 'description', label: 'Mô tả sản phẩm', required: false, maxLength: 1000, placeholder: 'Sản phẩm giải quyết vấn đề gì?' },
+    { id: 'audience', label: 'Người xem', required: false, maxLength: 240, placeholder: 'Lập trình viên, đội sản phẩm...' },
+    { id: 'focus', label: 'Điểm muốn nhấn mạnh', required: false, maxLength: 500, placeholder: 'Tính năng, cách dùng, giá trị...' },
+    { id: 'closing', label: 'Lời kêu gọi cuối video', required: false, maxLength: 180, placeholder: 'Dùng thử, xem repo, để lại góp ý...' },
+  ],
+  requiresOneOf: [['url', 'description']],
+  sceneTypes: ['hook', 'problem', 'proof', 'use', 'close'],
+  sceneGuides: {
+    hook: 'Mở bằng tên sản phẩm và lợi ích chính; không dùng card mở đầu chung chung.',
+    problem: 'Nêu vấn đề người xem đang gặp bằng một câu và hình minh họa trực quan.',
+    proof: 'Chứng minh bằng tính năng, số liệu có nguồn hoặc cấu trúc repo thật; không bịa số.',
+    use: 'Cho thấy cách dùng qua giao diện, code hoặc sơ đồ có nhãn dễ đọc.',
+    close: 'Tóm lại giá trị và CTA đã được người dùng cung cấp.',
+  },
+  design: {
+    palette: { ink: '#101927', paper: '#F5F7FA', accent1: '#36D1C4', accent2: '#FF765D', accent3: '#A7B6FF' },
+    font: 'Be Vietnam Pro', style_id: 'product-editorial', style_name: 'Product editorial',
+    visual_direction: 'Nền xanh than, typography sáng rõ, chi tiết giao diện dạng cửa sổ sản phẩm, xanh ngọc làm điểm nhấn và màu cam cho hành động.',
+    motion: { captions: true, camera: 'locked', hud: 'minimal', material: 'clean UI surfaces' },
+  },
+  compiler: 'repo-intro-v1',
+});

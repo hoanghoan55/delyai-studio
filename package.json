@@ -1,0 +1,144 @@
+{
+  "name": "motion-agent",
+  "version": "0.3.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "description": "Open-source AI Video & Motion Graphics Studio: Prompt -> Script -> TTS -> Animated 2D/3D Scenes + BGM/SFX -> MP4",
+  "keywords": [
+    "ai-video",
+    "motion-graphics",
+    "video-generation",
+    "threejs",
+    "gsap",
+    "canvas",
+    "ffmpeg",
+    "creative-agent"
+  ],
+  "author": "Motion Agent Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoanghoan55/motion-agent-studio.git"
+  },
+  "homepage": "https://github.com/hoanghoan55/motion-agent-studio#readme",
+  "bugs": {
+    "url": "https://github.com/hoanghoan55/motion-agent-studio/issues"
+  },
+  "bin": {
+    "motion-agent": "bin/motion-agent.mjs"
+  },
+  "scripts": {
+    "start": "node bin/motion-agent.mjs serve",
+    "desktop": "MotionAgent-Desktop.bat",
+    "desktop:electron": "electron desktop/main.cjs",
+    "desktop:pack": "electron-builder --dir",
+    "desktop:dist": "electron-builder --win --x64 --publish never",
+    "desktop:publish": "electron-builder --win --x64 --publish always",
+    "doctor": "node bin/motion-agent.mjs doctor",
+    "tts:vieneu": "uv run --project ../VieNeu-TTS python tools/vieneu_adapter.py",
+    "tts:modal:deploy": "modal deploy tools/modal_vieneu_tts.py",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "logos": "node scripts/fetch-logos.mjs",
+    "models": "node scripts/fetch-models.mjs",
+    "models:builtin": "node scripts/build-builtin-models.mjs",
+    "mock": "node scripts/mock-servers.mjs",
+    "dev": "vite",
+    "build": "npm run build:runtime && vite build",
+    "baseline": "node scripts/baseline.mjs",
+    "test": "node scripts/selftest-templates.mjs && node scripts/selftest-project-collections.mjs && node scripts/selftest-project-brief-intake.mjs && node scripts/selftest-theme-audio.mjs && node scripts/selftest-chat-continuation.mjs && node scripts/selftest-ask-user.mjs && node scripts/selftest-duration-contract.mjs && node scripts/selftest-fact-provenance.mjs && node scripts/selftest-session-restore.mjs && node scripts/selftest-layer-repair.mjs && node scripts/selftest-continuity-layout.mjs && node scripts/selftest-visual-kit.mjs && node scripts/selftest-scene-engines.mjs && node scripts/selftest-research-capture.mjs && node scripts/selftest-creative-brief.mjs && node scripts/selftest-style-guides.mjs && node scripts/selftest-render-encoding.mjs && node scripts/selftest-ui.mjs && node scripts/selftest-ui-visual.mjs && node scripts/selftest-prompt-contract.mjs && node scripts/selftest-finish.mjs && node scripts/selftest-logos.mjs && node scripts/selftest-project-selection.mjs && node scripts/selftest-design.mjs && node scripts/selftest-studio.mjs && node scripts/selftest-phase-a.mjs && node scripts/selftest-phase-b.mjs && node scripts/selftest-timing-contract.mjs && node scripts/selftest-voice-segmentation.mjs && node scripts/selftest-phase-c.mjs && node scripts/selftest-speech-contract.mjs && node scripts/selftest-phase-d.mjs && node scripts/selftest.mjs && npm run test:visual-quality",
+    "test:edit-budget": "node scripts/selftest-edit-budget.mjs && node scripts/selftest-edit-http.mjs && node scripts/selftest-edit-stream-limit.mjs && node scripts/selftest-edit-vision.mjs && node scripts/selftest-render-input-check.mjs",
+    "test:pipeline-latency": "node scripts/selftest-pipeline-metrics.mjs && node scripts/selftest-llm-timeout-usage.mjs && node scripts/selftest-llm-request-options.mjs && node scripts/selftest-pipeline-context.mjs && node scripts/selftest-scene-dependencies.mjs && node scripts/selftest-repair-progress.mjs && node scripts/selftest-fast-review.mjs && node scripts/selftest-speech-reuse.mjs && node scripts/selftest-layer-repair.mjs && node scripts/selftest-provider-regressions.mjs",
+    "test:video-pipeline": "node scripts/selftest-scene-manifest.mjs && node scripts/selftest-scene-manifest-render.mjs && node scripts/selftest-scene-setup.mjs && node scripts/selftest-scene-dependencies.mjs && npm run test:pipeline-latency",
+    "test:templates": "node scripts/selftest-templates.mjs",
+    "test:theme-audio": "node scripts/selftest-theme-audio.mjs",
+    "test:collections": "node scripts/selftest-project-collections.mjs && node scripts/selftest-project-brief-intake.mjs",
+    "test:ask-user": "node scripts/selftest-ask-user.mjs",
+    "test:duration": "node scripts/selftest-duration-contract.mjs",
+    "test:provenance": "node scripts/selftest-fact-provenance.mjs",
+    "test:session": "node scripts/selftest-session-restore.mjs",
+    "test:phase-a": "node scripts/selftest-phase-a.mjs",
+    "test:style-guides": "node scripts/selftest-style-guides.mjs",
+    "test:render-encoding": "node scripts/selftest-render-encoding.mjs",
+    "test:phase-b": "node scripts/selftest-phase-b.mjs && node scripts/selftest-timing-contract.mjs && node scripts/selftest-voice-segmentation.mjs",
+    "test:phase-c": "node scripts/selftest-phase-c.mjs",
+    "ci": "npm test && node scripts/baseline.mjs",
+    "design:inspect": "node scripts/design-inspect.mjs",
+    "test:design": "node scripts/selftest-design.mjs",
+    "test:editor": "node scripts/selftest-studio-editor.mjs && node scripts/selftest-scene-manifest.mjs && node scripts/selftest-scene-manifest-render.mjs",
+    "test:editor:mp4": "node scripts/selftest-studio-editor-mp4.mjs",
+    "test:editor:ui": "node scripts/selftest-studio-ui.mjs",
+    "demo": "node scripts/install-demo.mjs",
+    "build:runtime": "node scripts/build-runtime.mjs",
+    "demo:studio": "node scripts/install-studio-demo.mjs",
+    "test:studio": "node scripts/selftest-studio.mjs",
+    "test:visual-kit": "node scripts/selftest-visual-kit.mjs",
+    "test:cartoon-kit": "node scripts/selftest-cartoon-kit.mjs",
+    "test:continuity-layout": "node scripts/selftest-continuity-layout.mjs",
+    "test:text-layout": "node scripts/selftest-text-layout.mjs",
+    "demo:visual-kit": "node scripts/install-visual-kit-demo.mjs",
+    "demo:scene-engines": "node scripts/install-scene-engines-demo.mjs",
+    "test:scene-engines": "node scripts/selftest-scene-engines.mjs",
+    "test:research-capture": "node scripts/selftest-research-capture.mjs",
+    "test:creative-brief": "node scripts/selftest-creative-brief.mjs",
+    "test:layer-repair": "node scripts/selftest-layer-repair.mjs",
+    "test:ui-visual": "node scripts/selftest-ui-visual.mjs",
+    "test:ui": "node scripts/selftest-ui.mjs",
+    "test:visual-quality": "node scripts/selftest-visual-treatment.mjs && node scripts/selftest-media-shot-plan.mjs && node scripts/selftest-media-relevance-hero.mjs && node scripts/selftest-chart-layout.mjs && node scripts/selftest-media-framing.mjs && node scripts/selftest-capture-plan.mjs && node scripts/selftest-ui-visual-kit.mjs",
+    "demo:visual-quality": "node scripts/selftest-visual-quality.mjs --export"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.91",
+    "acorn": "8.19.0",
+    "ai": "7.0.137",
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "electron-updater": "^6.8.11",
+    "gsap": "3.15.0",
+    "lottie-web": "5.13.0",
+    "playwright-core": "1.56.1",
+    "three": "0.186.1",
+    "unpdf": "^1.9.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "^45.3.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vite": "8.3.4"
+  },
+  "build": {
+    "appId": "org.motionagent.studio",
+    "productName": "Motion Agent Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Motion Agent Studio"
+    }
+  }
+}

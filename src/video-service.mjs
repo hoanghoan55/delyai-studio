@@ -1,0 +1,79 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { SceneStore, atomicJson } from './scenes/store.mjs';
+import { SceneError, assertVideoSpec, safeId } from './scenes/schema.mjs';
+import { THEMES, ref, scene, hash, pinnedRegistry, catalog } from './scenes/registry.mjs';
+import { pinRuntime, contentHash } from './scenes/compiler.mjs';
+import { applySceneCommands } from './scenes/commands.mjs';
+import { buildSceneVideo, resolveBuild, missingVoices } from './scenes/build.mjs';
+import { paidRequest, proposeCommands, plannerMessages, estimatePlanner } from './scenes/planner.mjs';
+import { editBudget, estimateEdit, budgetView } from './edit-budget.mjs';
+import { renderProject } from './render.mjs';
+import { getFormat } from './presets.mjs';
+import { getTemplate } from './templates/catalog.mjs';
+import { inspectLegacyConversion } from './scenes/migrate.mjs';
+import { LegacyProjectAdapter } from './legacy-project-adapter.mjs';
+import { automaticVideo } from './scenes/automatic.mjs';
+
+export class VideoService {
+  constructor(agent) { this.agent=agent;this.cfg=agent.cfg;this.store=new SceneStore(this.cfg.projectsDir);this.legacy=new LegacyProjectAdapter(agent); }
+  get mode(){const mode=this.cfg.projectMode||'legacy';if(!['legacy','transition','scenes'].includes(mode))throw new SceneError('PROJECT_MODE không hợp lệ');return mode;}
+  engine(id){if(!safeId(id))throw new SceneError('Video ID không hợp lệ');const m=this.agent.meta(id);if(m.engine&&!['scenes-v1','legacy-code'].includes(m.engine))throw new SceneError('Engine không được hỗ trợ',422,'UNSUPPORTED_ENGINE');return m.engine||'legacy-code';}
+  capabilities(id){if(this.engine(id)==='legacy-code')return this.legacy.capabilities(this.mode);return {engine:'scenes-v1',editable:true,automatic:true,plan:true,commands:true,build:true,render:true,convert:false,codeEdit:false};}
+  assertLegacyWrite(id){if(this.engine(id)!=='legacy-code')throw new SceneError('Video này dùng lệnh dữ liệu cảnh; không chạy pipeline sinh code',409,'SCENE_COMMANDS_REQUIRED');this.legacy.assertWritable(this.mode);}
+  execute(id,action,payload={}){const engine=this.engine(id);if(engine==='legacy-code'){if(action==='render')return this.legacy.render(id,payload);if(action==='convert')return this.convert(id,payload);this.assertLegacyWrite(id);if(['edit','chat','generate','generatePipeline'].includes(action))return this.agent[action](id,payload.instruction||payload);}else if(['automatic','commands','plan','propose','applyProposal','undo','build','render','addAsset','addSource'].includes(action))return this[action](id,payload);throw new SceneError('Thao tác không thuộc capability của engine',422,'ENGINE_ACTION_UNSUPPORTED');}
+  production(id,meta){
+    try {const spec=this.store.read(id),d=this.store.dir(id),read=f=>{try{return JSON.parse(fs.readFileSync(path.join(d,f),'utf8'));}catch{return null;}},build=read('build.json'),current=build?.contentHash===contentHash(spec),review=current?read('build-reviews/'+build.buildId+'.json'):null,output=read('export.json'),rendered=current&&output?.buildId===build.buildId&&fs.existsSync(path.join(this.agent.dir(id),'exports',output.exportId,'out.mp4'));
+      return {schemaVersion:4,technical:review?.ok?'pass':'unreviewed',editorial:'pending',motion:review?.motionAudit?.ok?'pass':'unreviewed',layout:review?.ok?'reviewed_clear':'unreviewed',art:'unreviewed',audio:'unreviewed',export:rendered?'rendered':'not_rendered',exportQA:rendered?(meta.qa?.ok?'pass':'unreviewed'):'unreviewed',artifactExists:!!rendered,reviewReasons:current?['Cần duyệt nội dung và thẩm mỹ trước khi công bố.']:['Cần dựng bản xem trước cho nội dung hiện tại.']};
+    }catch{return {schemaVersion:4,technical:'unreviewed',export:'not_rendered',reviewReasons:['Chưa có revision hợp lệ.']};}
+  }
+  create(brief,options={}) {
+    const text=String(brief||'').trim();if(!text||text.length>12000)throw new SceneError('Brief cần 1–12000 ký tự');
+    const runtime=pinRuntime(this.cfg),id='v-'+randomUUID();
+    const recipe=options.templateSnapshot?getTemplate(options.templateSnapshot.id,options.templateSnapshot.version):null;
+    const duration=options.duration??30;
+    const spec={schemaVersion:1,videoId:id,revision:1,brief:{text,audience:(options.briefIntake?.audience||options.templateInputs?.audience||'').slice(0,1000),goal:(options.briefIntake?.outcome||options.templateInputs?.focus||'').slice(0,1000)},settings:{format:options.format||'youtube',targetSeconds:duration,language:options.language||'vi',captions:true,voice:null},theme:options.sharedDesign?.sceneTheme||ref(THEMES.midnight),runtime,recipe:recipe?{id:recipe.id,version:recipe.version,hash:hash(recipe)}:null,sources:[],assets:[],scenes:[scene('intro','title',{headline:String(options.title||text).slice(0,90),subhead:'Nội dung bản nháp — chỉnh sửa hoặc nhờ AI lập cảnh'},duration*.6),scene('closing','closing',{headline:options.templateInputs?.closing||'Cảm ơn bạn đã theo dõi'},duration*.4)]};
+    assertVideoSpec(spec);fs.mkdirSync(this.agent.dir(id),{recursive:true});this.store.create(spec);
+    this.agent.saveMeta(id,{id,engine:'scenes-v1',title:options.title||text.slice(0,80),brief:text,duration,language:spec.settings.language,format:spec.settings.format,collectionId:options.collectionId||id,status:'draft',createdAt:new Date().toISOString(),sceneRevision:1,recipe:spec.recipe,...(options.tts?{tts:options.tts}:{})});return id;
+  }
+  snapshot(id){const spec=this.store.read(id),d=this.store.dir(id);let build=null,output=null;try{build=JSON.parse(fs.readFileSync(path.join(d,'build.json'),'utf8'));build.stale=build.contentHash!==contentHash(spec);if(!build.stale){const b=resolveBuild(this.cfg,id,build.buildId),f=getFormat(spec.settings.format);build.previewUrl='/projects/'+b.artifactId+'/render.html?'+new URLSearchParams({base:'/projects/'+b.artifactId,w:f.w,h:f.h});}}catch{build=null;}try{output=JSON.parse(fs.readFileSync(path.join(d,'export.json'),'utf8'));output.stale=output.buildId!==build?.buildId||!!build?.stale;}catch{}return {spec,build,output,previousRevision:this.store.pointer(id).previousRevision,conversion:(()=>{try{return JSON.parse(fs.readFileSync(path.join(d,'conversion.json'),'utf8'));}catch{return null;}})(),capabilities:this.capabilities(id),busy:this.store.busy.has(id)};}
+  changed(id,spec){this.agent.saveMeta(id,{sceneError:null,sceneRevision:spec.revision,status:'draft',duration:spec.settings.targetSeconds,format:spec.settings.format,language:spec.settings.language});return this.snapshot(id);}
+  async addAsset(id,request){this.requireScenes(id);return this.store.update(id,request.expectedRevision,spec=>{
+    if(typeof request.data!=='string'||request.data.length>1400000||!/^[A-Za-z0-9+/]*={0,2}$/.test(request.data))throw new SceneError('Ảnh tối đa 1 MiB, định dạng PNG/JPEG/WebP');
+    const bytes=Buffer.from(request.data,'base64');let ext=null;if(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))ext='png';else if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)ext='jpg';else if(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP')ext='webp';
+    if(!ext||bytes.length>1048576)throw new SceneError('Chỉ nhận ảnh PNG/JPEG/WebP tối đa 1 MiB');
+    const digest=hash(bytes),asset={id:'img-'+digest.slice(0,16),file:'assets/'+digest+'.'+ext,hash:digest,kind:'image'};if(spec.assets.some(a=>a.id===asset.id))return spec;
+    const file=path.join(this.agent.dir(id),asset.file);fs.mkdirSync(path.dirname(file),{recursive:true});if(!fs.existsSync(file))fs.writeFileSync(file,bytes,{flag:'wx'});
+    return {...spec,assets:[...spec.assets,asset]};
+  }).then(v=>this.changed(id,v));}
+  async addSource(id,request){this.requireScenes(id);const spec=await this.store.update(id,request.expectedRevision,v=>({...v,sources:[...v.sources,{id:'src-'+randomUUID(),title:request.title,url:request.url,excerpt:request.excerpt,claims:[]}]}));return this.changed(id,spec);}
+  async commands(id,request,{source='user'}={}) {this.requireScenes(id);const spec=await this.store.update(id,request.expectedRevision,v=>applySceneCommands(v,request.commands,pinnedRegistry(this.cfg.projectsDir,v.runtime),{source}));return this.changed(id,spec);}
+  requireScenes(id){if(this.engine(id)!=='scenes-v1')throw new SceneError('Video cũ cần chuyển đổi trước khi sửa',409,'LEGACY_READ_ONLY');}
+  catalog(id){this.requireScenes(id);return catalog(pinnedRegistry(this.cfg.projectsDir,this.store.read(id).runtime).snapshot);}
+  current(id,revision){this.requireScenes(id);const spec=this.store.read(id);if(!Number.isInteger(revision)||spec.revision!==revision)throw new SceneError('Video đã thay đổi; tải lại trước khi tiếp tục',409,'STALE_REVISION');return spec;}
+  preflightPlan(id,request){const spec=this.current(id,request.expectedRevision),estimate=estimatePlanner(plannerMessages(spec,request.instruction,request.sceneId||null,this.catalog(id)));const budget=budgetView(editBudget(this.agent.meta(id),this.cfg),estimate);return {status:budget.fits?'ready':'needs_budget_choice',baseRevision:spec.revision,budget,maxCalls:2};}
+  async plan(id,request,deps={}) {this.requireScenes(id);return this.store.lock(id,()=>paidRequest(this.agent,id,'plan',request,async()=>{const spec=this.current(id,request.expectedRevision),proposal=await proposeCommands(this.agent,spec,request,{...deps,checkCancelled:()=>this.store.checkCancelled(id)});if(proposal.status!=='proposal')return proposal;const proposalId=randomUUID();atomicJson(path.join(this.store.dir(id),'proposals',proposalId+'.json'),{...proposal,proposalId});return {...proposal,proposalId};}));}
+  async propose(id,request){this.requireScenes(id);return this.store.lock(id,()=>{const spec=this.current(id,request.expectedRevision),candidate=applySceneCommands(spec,request.commands,pinnedRegistry(this.cfg.projectsDir,spec.runtime),{source:'model'}),proposalId=randomUUID(),proposal={status:'proposal',proposalId,baseRevision:spec.revision,commands:request.commands,before:spec.scenes,after:candidate.scenes};atomicJson(path.join(this.store.dir(id),'proposals',proposalId+'.json'),proposal);return proposal;});}
+  async applyProposal(id,request) {this.requireScenes(id);if(!/^[a-f0-9-]{36}$/i.test(request.proposalId||''))throw new SceneError('Proposal ID không hợp lệ');const proposal=JSON.parse(fs.readFileSync(path.join(this.store.dir(id),'proposals',request.proposalId+'.json'),'utf8'));if(proposal.baseRevision!==request.expectedRevision)throw new SceneError('Đề xuất đã cũ',409,'STALE_REVISION');return this.commands(id,{expectedRevision:request.expectedRevision,commands:proposal.commands},{source:'model'});}
+  async undo(id,request){this.requireScenes(id);const spec=await this.store.undo(id,request.expectedRevision,request.revision);return this.changed(id,spec);}
+  async automatic(id,request,deps={}) {this.requireScenes(id);return this.store.lock(id,()=>automaticVideo(this,id,request,deps));}
+  async _buildCurrent(id,request,deps={}) {this.requireScenes(id);const spec=this.current(id,request.expectedRevision);const result=await buildSceneVideo(this.cfg,spec,{...deps,base:deps.base||this.agent.base,consentTts:request.consentTts===true,checkCancelled:()=>this.store.checkCancelled(id)});this.agent.saveMeta(id,{sceneError:null,status:'built',sceneRevision:spec.revision,sceneBuild:result.buildId});return result;}
+  async build(id,request,deps={}) {this.requireScenes(id);return this.store.lock(id,async()=>{const execute=()=>this._buildCurrent(id,request,deps);const spec=this.store.read(id);if(request.idempotencyKey||missingVoices(this.cfg,spec).length)return paidRequest(this.agent,id,'build',request,execute);return execute();});}
+  async render(id,request={},options={}) {this.requireScenes(id);return this.store.lock(id,()=>this._renderCurrent(id,request,options));}
+  async _renderCurrent(id,request={},options={}) {this.requireScenes(id);const spec=this.current(id,request.expectedRevision),snap=this.snapshot(id);if(!snap.build||snap.build.stale)throw new SceneError('Dựng bản xem trước cho revision hiện tại trước khi xuất',409,'BUILD_REQUIRED');if(request.buildId&&request.buildId!==snap.build.buildId)throw new SceneError('Build đã thay đổi',409,'STALE_BUILD');const build=resolveBuild(this.cfg,id,snap.build.buildId),fmt=getFormat(spec.settings.format);const review=JSON.parse(fs.readFileSync(path.join(this.store.dir(id),'build-reviews',snap.build.buildId+'.json'),'utf8'));const gate=this.agent.renderGate({validation:review});if(gate)throw new SceneError(gate.msg,422,'BUILD_REVIEW_FAILED');const quality={draft:{fps:30,samples:1},smooth:{fps:60,samples:1},studio:{fps:60,samples:4,shutter:.5}}[request.quality||'draft'];if(!quality)throw new SceneError('Chất lượng không hợp lệ');const exportId=randomUUID(),out=path.join(this.agent.dir(id),'exports',exportId,'out.mp4');fs.mkdirSync(path.dirname(out),{recursive:true});const result=await (options.renderFn||renderProject)(this.cfg,build.artifactId,{base:this.agent.base,width:fmt.w,height:fmt.h,...quality,out,...options,onProgress:p=>{this.store.checkCancelled(id);this.agent._emit({id,type:'stage',stage:'render',status:'progress',...p});options.onProgress?.(p);}});if(result.errors?.length||!fs.existsSync(out)||fs.statSync(out).size<=0||result.frames!==Math.round(result.seconds*result.fps))throw new SceneError('Bản xuất có lỗi hoặc thiếu frame',422,'EXPORT_FAILED',result.errors);
+      this.store.checkCancelled(id);const qa=await this.agent.stageQA(id,result);this.store.checkCancelled(id);
+      const output={revision:spec.revision,buildId:build.manifest.buildId,exportId,url:'/projects/'+id+'/exports/'+exportId+'/out.mp4',width:result.width,height:result.height,qa};atomicJson(path.join(this.store.dir(id),'export.json'),output);this.agent.saveMeta(id,{sceneError:null,status:qa?.errors?.length?'needs_qa_fix':'rendered',sceneExport:output});return {...result,...output};}
+  async convert(id,request={}) {
+    if(this.engine(id)!=='legacy-code')throw new SceneError('Chỉ chuyển đổi video cũ');
+    return this.store.lock(id,async()=>{const dir=this.agent.dir(id),meta=this.agent.meta(id);let sb;try{sb=JSON.parse(fs.readFileSync(path.join(dir,'storyboard.json'),'utf8'));}catch{throw new SceneError('Video không có dữ liệu cảnh có cấu trúc để chuyển đổi',422,'CONVERSION_UNSUPPORTED');}
+      const inspection=inspectLegacyConversion(meta,sb);
+      if(!inspection.supported)throw new SceneError('Video code tự do không hỗ trợ chuyển tự động; bản gốc vẫn có thể tải xuống',422,'CONVERSION_UNSUPPORTED',inspection);
+      const {scenes:converted,...preview}=inspection,confirmationHash=hash(preview);
+      if(request.confirmedLosses!==confirmationHash)return {status:'needs_conversion_confirmation',...preview,confirmationHash};
+      // Validate the candidate before allocating a new project, leaving the original untouched.
+      const runtime=pinRuntime(this.cfg),candidate={schemaVersion:1,videoId:'conversion',revision:1,brief:{text:meta.brief||sb.title||'Chuyển video',audience:'',goal:''},settings:{format:meta.format||'youtube',targetSeconds:Math.max(10,Math.min(120,meta.duration||30)),language:meta.language||'vi',captions:true,voice:null},theme:ref(THEMES.midnight),runtime,recipe:null,sources:[],assets:[],scenes:converted};assertVideoSpec(candidate);
+      const target=this.create(candidate.brief.text,{duration:candidate.settings.targetSeconds,format:candidate.settings.format,language:candidate.settings.language,title:(meta.title||'Video')+' — bản cảnh',collectionId:meta.collectionId||id});const initial=this.store.read(target);const convertedSpec=this.store.publish({...candidate,videoId:target},initial.revision);this.changed(target,convertedSpec);const report={sourceVideoId:id,targetVideoId:target,...preview,sourceChanged:false};atomicJson(path.join(this.store.dir(target),'conversion.json'),report);return report;
+    });
+  }
+}

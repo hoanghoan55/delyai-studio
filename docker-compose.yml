@@ -1,0 +1,18 @@
+services:
+  motion-agent:
+    build: .
+    container_name: motion-agent-saas
+    restart: unless-stopped
+    ports:
+      - "3134:3134"
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3134
+      - PROJECTS_DIR=/app/projects
+      - CACHE_DIR=/app/.cache
+      - RENDER_CONCURRENCY=2
+    volumes:
+      - ./projects:/app/projects
+      - ./.cache:/app/.cache

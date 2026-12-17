@@ -1,0 +1,244 @@
+{
+ "mode": "real",
+ "started": "2026-10-13T09:14:25.431Z",
+ "secs": 2286,
+ "render": false,
+ "failOnWarn": false,
+ "rows": [
+  {
+   "i": 1,
+   "brief": "Video 20 giây giới thiệu đèn bàn chống cận Xiaomi cho học sinh, nêu độ rọi và giá",
+   "want": 20,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 784,
+   "metrics": {
+    "want": 20,
+    "got": 22.5,
+    "driftPct": 12.5,
+    "scenes": 3,
+    "lines": 6,
+    "errors": 0,
+    "warns": 0,
+    "lawLeft": 0,
+    "cam": 3,
+    "clock": 3,
+    "prim": 0,
+    "hand": 0,
+    "repeatMax": 0,
+    "unexplained": 3,
+    "rounds": {
+     "code": 2,
+     "repair": 1,
+     "edit": 1
+    },
+    "tries": {
+     "drift": 3,
+     "law": 4
+    },
+    "tokens": {
+     "into": 124750,
+     "out": 74347,
+     "selfRepair": 73788
+    },
+    "critic": 2,
+    "qa": true,
+    "mp4": {
+     "seconds": 22.5,
+     "size": 4471365,
+     "width": 1920,
+     "height": 1080
+    },
+    "model": "gemini-3.8-flash-n",
+    "canvas": "960x540",
+    "at": "2026-10-13T08:49:20.792Z"
+   },
+   "error": null,
+   "dir": "20261013-083619-video-20-giay-gioi-thieu-den-ban-chong-c",
+   "platform": "DELYAI (chua xac minh dump)",
+   "models": {
+    "note": "baseline cu khong luu map per-phase",
+    "recorded": "gemini-3.8-flash-n"
+   }
+  },
+  {
+   "i": 2,
+   "brief": "Video 30 giây giải thích vì sao skybox trong game không bao giờ tới được đích, phong cách terminal",
+   "want": 30,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 1502,
+   "metrics": {
+    "want": 30,
+    "got": 33.75,
+    "driftPct": 12.5,
+    "scenes": 5,
+    "lines": 10,
+    "errors": 0,
+    "warns": 1,
+    "lawLeft": 1,
+    "cam": 5,
+    "clock": 5,
+    "prim": 5,
+    "hand": 2,
+    "repeatMax": 0,
+    "unexplained": 5,
+    "rounds": {
+     "code": 2,
+     "repair": 1,
+     "edit": 3
+    },
+    "tries": {
+     "drift": 3,
+     "law": 4
+    },
+    "tokens": {
+     "into": 194732,
+     "out": 192581,
+     "selfRepair": 252319
+    },
+    "critic": 4,
+    "qa": null,
+    "mp4": null,
+    "model": "gemini-3.8-flash-n",
+    "canvas": "960x540",
+    "at": "2026-10-13T09:14:17.054Z"
+   },
+   "error": null,
+   "dir": "20261013-084923-video-30-giay-giai-thich-vi-sao-skybox-t",
+   "platform": "DELYAI (chua xac minh dump)",
+   "models": {
+    "note": "baseline cu khong luu map per-phase",
+    "recorded": "gemini-3.8-flash-n"
+   }
+  },
+  {
+   "i": 3,
+   "brief": "video 120 giây giải thích Wi-FiMesh cho người dùng phổ thông",
+   "want": 120,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 741,
+   "platform": "DELYAI",
+   "models": {
+    "storyboard": "gpt-6.1-sol",
+    "code": "gemini-3.8-flash-n",
+    "repair": "gemini-3.8-flash-n",
+    "critic": "gpt-6.1-sol",
+    "orchestrator": "gpt-5.6-luna-review"
+   },
+   "metrics": {
+    "want": 120,
+    "got": 146,
+    "driftPct": 21.7,
+    "scenes": 12,
+    "lines": 60,
+    "errors": 0,
+    "warns": 6,
+    "lawLeft": 6,
+    "cam": 10,
+    "clock": 10,
+    "prim": 9,
+    "hand": 2,
+    "repeatMax": 0,
+    "unexplained": 10,
+    "rounds": {
+     "code": 4,
+     "repair": 2,
+     "edit": 0
+    },
+    "tries": {
+     "drift": 1,
+     "law": 1
+    },
+    "tokens": {
+     "into": 199161,
+     "out": 74189,
+     "selfRepair": 95082
+    },
+    "critic": 13,
+    "qa": null,
+    "mp4": null,
+    "model": "gpt-6.1-sol",
+    "canvas": "960x540",
+    "at": "2026-10-13T20:45:04.218Z"
+   },
+   "error": "Cổng ship chặn: drift +21.7 % (>15 %) và lawLeft 6 — không có out.mp4",
+   "gate": {
+    "warns0": false,
+    "drift15": false,
+    "mp4": false,
+    "passed": false
+   },
+   "dir": "20261013-203317-video-120-giay-giai-thich-wi-fimesh-cho-"
+  },
+  {
+   "i": 4,
+   "brief": "Video 60 giây giải thích Wi‑Fi Mesh cho người dùng phổ thông đang cân nhắc phủ sóng căn nhà 2 tầng, giúp họ tự quyết định có nên mua bộ Mesh hay không. — tra loi: muc dich de ngui xem tu quyet dinh co mua Mesh cho nha 2 tang",
+   "want": 60,
+   "format": "youtube",
+   "language": "vi",
+   "secs": 584,
+   "platform": "DELYAI",
+   "models": {
+    "storyboard": "gpt-6.1-sol",
+    "code": "gemini-3.8-flash-n",
+    "critic": "gpt-6.1-sol",
+    "edit": "gemini-3.8-flash-n",
+    "orchestrator": "gpt-5.6-luna-review"
+   },
+   "metrics": {
+    "want": 60,
+    "got": 60,
+    "driftPct": 0,
+    "scenes": 8,
+    "lines": 24,
+    "errors": 0,
+    "warns": 0,
+    "lawLeft": 0,
+    "cam": 5,
+    "clock": 8,
+    "prim": 1,
+    "hand": 1,
+    "repeatMax": 0,
+    "unexplained": 4,
+    "rounds": {
+     "code": 2,
+     "repair": 0,
+     "edit": 1
+    },
+    "tries": {
+     "drift": 1,
+     "law": 2
+    },
+    "tokens": {
+     "into": 117169,
+     "out": 51585,
+     "selfRepair": 49000
+    },
+    "critic": 5,
+    "qa": true,
+    "mp4": {
+     "seconds": 60,
+     "size": 8880311,
+     "width": 1920,
+     "height": 1080
+    },
+    "model": "gemini-3.8-flash-n",
+    "canvas": "960x540",
+    "at": "2026-10-14T12:21:48.445Z"
+   },
+   "note": "agent loop: build_video -> revise_project -> render_video -> finish (steps 4, fallback null); luot HOI truoc do ton them 4.246 vao / 46 ra; chu trinh hoi-tra loi-dung = 121.415 vao / 51.631 ra",
+   "error": null,
+   "gate": {
+    "warns0": true,
+    "drift15": true,
+    "mp4": true,
+    "passed": true
+   },
+   "dir": "20261014-115719-video-60-giay-giai-thich-wi-fimesh"
+  }
+ ],
+ "platformNote": "Dong 3 = nen DELYAI da xac minh (doctor + dump llm, commit d7bfab7). Dong 1-2 mat dump tren dia (projects cua bench da don), nen ghi chu \"chua xac minh\": khong so ngang token/chat luong voi dong 3.",
+ "note120": "Dòng 3 (120 s) là build THẬT đầu tiên ở trần sản phẩm, commit d7bfab7, nền DELYAI; agent loop dừng sau 1 bước (model chat hỏi lại, generate() coi lượt thuần-text là lỗi) nên mọi pha đi qua pipeline fallback — vì vậy không có lượt viết lại kịch bản nào sửa drift, cổng chỉ phát hiện ở lúc xuất."
+}

@@ -1,0 +1,364 @@
+{
+ "version": 1,
+ "note": "Danh mục layout chung. Đổi tên/mapping cho khớp repo thật (xem SKILL.md mục \"Adapter\"). variant: base=nền chính, alt=nền đảo/sáng-tối ngược, accent=nền màu nhấn.",
+ "layouts": [
+  {
+   "id": "hook_title",
+   "roles": [
+    "hook"
+   ],
+   "variant": "base",
+   "items": null,
+   "max_words": 8,
+   "duration": [
+    2.5,
+    5
+   ],
+   "alternatives": [
+    "hook_question",
+    "big_stat"
+   ],
+   "recipe": "KineticTitle",
+   "cvs": "hero",
+   "data": "headline, sub?",
+   "use": "mở đầu bằng tên/tuyên bố ngắn, chữ lớn kinetic"
+  },
+  {
+   "id": "hook_question",
+   "roles": [
+    "hook"
+   ],
+   "variant": "base",
+   "items": null,
+   "max_words": 10,
+   "duration": [
+    2.5,
+    5
+   ],
+   "alternatives": [
+    "hook_title",
+    "big_stat"
+   ],
+   "recipe": "KineticTitle",
+   "cvs": "hero",
+   "data": "headline (câu hỏi), sub?",
+   "use": "mở đầu bằng câu hỏi đánh trúng nỗi đau/tò mò"
+  },
+  {
+   "id": "big_stat",
+   "roles": [
+    "point",
+    "proof",
+    "data"
+   ],
+   "variant": "base",
+   "items": [
+    1,
+    1
+   ],
+   "max_words": 8,
+   "duration": [
+    3,
+    6
+   ],
+   "alternatives": [
+    "stat_row",
+    "bar_chart"
+   ],
+   "recipe": "CounterStat",
+   "cvs": "stat",
+   "data": "items[0]={value,prefix?,suffix?,label}",
+   "use": "MỘT con số gây sốc/ấn tượng"
+  },
+  {
+   "id": "stat_row",
+   "roles": [
+    "point",
+    "proof",
+    "data"
+   ],
+   "variant": "base",
+   "items": [
+    2,
+    3
+   ],
+   "max_words": 14,
+   "duration": [
+    3.5,
+    7
+   ],
+   "alternatives": [
+    "big_stat",
+    "bar_chart",
+    "icon_grid"
+   ],
+   "recipe": "CounterStat",
+   "cvs": "stat",
+   "data": "items[]={value,prefix?,suffix?,label}",
+   "use": "2–3 con số đặt cạnh nhau"
+  },
+  {
+   "id": "bar_chart",
+   "roles": [
+    "data",
+    "proof"
+   ],
+   "variant": "alt",
+   "items": [
+    3,
+    6
+   ],
+   "max_words": 18,
+   "duration": [
+    4,
+    8
+   ],
+   "alternatives": [
+    "stat_row",
+    "big_stat"
+   ],
+   "recipe": "BarChart",
+   "cvs": null,
+   "data": "items[]={label,value}, unit?",
+   "use": "so sánh định lượng giữa 3–6 mục"
+  },
+  {
+   "id": "before_after",
+   "roles": [
+    "point",
+    "proof"
+   ],
+   "variant": "alt",
+   "items": [
+    2,
+    2
+   ],
+   "max_words": 16,
+   "duration": [
+    4,
+    7
+   ],
+   "alternatives": [
+    "feature_cards",
+    "chat_demo"
+   ],
+   "recipe": "SplitCompare",
+   "cvs": null,
+   "data": "items[0]=trước {label,text}, items[1]=sau {label,text}",
+   "use": "tương phản trước/sau, sai/đúng"
+  },
+  {
+   "id": "steps_checklist",
+   "roles": [
+    "how",
+    "point"
+   ],
+   "variant": "alt",
+   "items": [
+    3,
+    5
+   ],
+   "max_words": 22,
+   "duration": [
+    4,
+    8
+   ],
+   "alternatives": [
+    "timeline_roadmap",
+    "feature_cards"
+   ],
+   "recipe": "Timeline",
+   "cvs": "steps",
+   "data": "items[]={title,desc?}",
+   "use": "các bước làm / danh sách việc cần làm"
+  },
+  {
+   "id": "timeline_roadmap",
+   "roles": [
+    "how",
+    "story"
+   ],
+   "variant": "alt",
+   "items": [
+    3,
+    5
+   ],
+   "max_words": 22,
+   "duration": [
+    4,
+    8
+   ],
+   "alternatives": [
+    "steps_checklist",
+    "feature_cards"
+   ],
+   "recipe": "Timeline",
+   "cvs": "steps",
+   "data": "items[]={title,desc?,time?}",
+   "use": "lộ trình/mốc thời gian"
+  },
+  {
+   "id": "feature_cards",
+   "roles": [
+    "point",
+    "feature"
+   ],
+   "variant": "alt",
+   "items": [
+    2,
+    4
+   ],
+   "max_words": 20,
+   "duration": [
+    4,
+    7
+   ],
+   "alternatives": [
+    "icon_grid",
+    "steps_checklist"
+   ],
+   "recipe": "GlassCard",
+   "cvs": "cards",
+   "data": "items[]={title,desc?,icon?}",
+   "use": "2–4 tính năng/lợi ích có mô tả ngắn"
+  },
+  {
+   "id": "icon_grid",
+   "roles": [
+    "point",
+    "feature"
+   ],
+   "variant": "accent",
+   "items": [
+    3,
+    6
+   ],
+   "max_words": 18,
+   "duration": [
+    3.5,
+    7
+   ],
+   "alternatives": [
+    "feature_cards",
+    "stat_row"
+   ],
+   "recipe": "GlassCard",
+   "cvs": "tiles",
+   "data": "items[]={title,icon?}",
+   "use": "lưới biểu tượng + nhãn ngắn (danh mục, nền tảng)"
+  },
+  {
+   "id": "quote_card",
+   "roles": [
+    "proof",
+    "story"
+   ],
+   "variant": "base",
+   "items": null,
+   "max_words": 28,
+   "duration": [
+    3.5,
+    7
+   ],
+   "alternatives": [
+    "feature_cards",
+    "big_stat"
+   ],
+   "recipe": "GlassCard",
+   "cvs": null,
+   "data": "quote, author?",
+   "use": "trích dẫn/đánh giá khách hàng"
+  },
+  {
+   "id": "code_card",
+   "roles": [
+    "how",
+    "feature"
+   ],
+   "variant": "base",
+   "items": null,
+   "max_words": 30,
+   "duration": [
+    4,
+    8
+   ],
+   "alternatives": [
+    "chat_demo",
+    "steps_checklist"
+   ],
+   "recipe": "CodeCard",
+   "cvs": "cards",
+   "data": "lines[] (≤8 dòng), language?, title?",
+   "use": "đoạn code/lệnh/prompt gõ dần"
+  },
+  {
+   "id": "chat_demo",
+   "roles": [
+    "feature",
+    "how",
+    "proof"
+   ],
+   "variant": "accent",
+   "items": [
+    2,
+    4
+   ],
+   "max_words": 30,
+   "duration": [
+    4.5,
+    8
+   ],
+   "alternatives": [
+    "code_card",
+    "quote_card"
+   ],
+   "recipe": "ChatDemo",
+   "cvs": "chat",
+   "data": "items[]={from:\"user\"|\"ai\",text}",
+   "use": "minh hoạ hội thoại hỏi-đáp"
+  },
+  {
+   "id": "image_spotlight",
+   "roles": [
+    "proof",
+    "feature",
+    "story"
+   ],
+   "variant": "base",
+   "items": null,
+   "max_words": 14,
+   "duration": [
+    3.5,
+    7
+   ],
+   "alternatives": [
+    "feature_cards",
+    "quote_card"
+   ],
+   "recipe": "ImageSpotlight",
+   "cvs": null,
+   "data": "image (đường dẫn thật), caption, callouts?[]",
+   "use": "ảnh/video thật làm nhân vật chính (chỉ cảnh này dùng ảnh thật)"
+  },
+  {
+   "id": "cta_end",
+   "roles": [
+    "cta"
+   ],
+   "variant": "base",
+   "items": null,
+   "max_words": 10,
+   "duration": [
+    3,
+    6
+   ],
+   "alternatives": [
+    "hook_title"
+   ],
+   "recipe": "CtaEnd",
+   "cvs": "finale",
+   "data": "headline, button, url?",
+   "use": "kêu gọi hành động, chốt video"
+  }
+ ]
+}
