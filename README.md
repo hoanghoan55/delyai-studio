@@ -1,6 +1,6 @@
-# Motion Agent — Open-Source AI Video & Motion Graphics Studio
+# Delyai Studio — Open-Source AI Video & Motion Graphics Studio
 
-**Motion Agent** turns a text prompt, document, or set of media assets into a fully animated 2D/3D motion-graphics video with synchronized voiceover, background music, sound effects, and 60 fps MP4 export — running **100% locally with your own LLM & TTS API keys (BYOK)**.
+**Delyai Studio** turns a text prompt, document, or set of media assets into a fully animated 2D/3D motion-graphics video with synchronized voiceover, background music, sound effects, and 60 fps MP4 export — running **100% locally with your own LLM & TTS API keys (BYOK)**.
 
 > Built with Node.js, React 19, Vite, Three.js, GSAP, D3, Canvas 2D, Lottie, Playwright, and FFmpeg. Licensed under [MIT](LICENSE).
 
@@ -31,8 +31,8 @@
 ### 1. Clone & install dependencies
 
 ```bash
-git clone https://github.com/hoanghoan55/motion-agent-studio.git
-cd motion-agent-studio
+git clone https://github.com/hoanghoan55/delyai-studio.git
+cd delyai-studio
 npm ci
 npx playwright-core install chromium
 npm run build

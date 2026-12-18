@@ -2,7 +2,7 @@
 
 ## Local-First & API Key Safety
 
-Motion Agent is designed to run locally on your machine with your own API keys (`.env`):
+Delyai Studio is designed to run locally on your machine with your own API keys (`.env`):
 
 - **Never commit `.env` files** or embed API keys in source code, templates, or exported project bundles.
 - By default, the local server binds to `127.0.0.1` (`HOST=127.0.0.1`). If you expose it on a LAN or public interface, place it behind a reverse proxy with authentication.

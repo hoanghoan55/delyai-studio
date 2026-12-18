@@ -15,14 +15,14 @@
     "ffmpeg",
     "creative-agent"
   ],
-  "author": "Motion Agent Contributors",
+  "author": "Delyai Studio Contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hoanghoan55/motion-agent-studio.git"
+    "url": "https://github.com/hoanghoan55/delyai-studio.git"
   },
-  "homepage": "https://github.com/hoanghoan55/motion-agent-studio#readme",
+  "homepage": "https://github.com/hoanghoan55/delyai-studio#readme",
   "bugs": {
-    "url": "https://github.com/hoanghoan55/motion-agent-studio/issues"
+    "url": "https://github.com/hoanghoan55/delyai-studio/issues"
   },
   "bin": {
     "motion-agent": "bin/motion-agent.mjs"
@@ -113,7 +113,7 @@
   },
   "build": {
     "appId": "org.motionagent.studio",
-    "productName": "Motion Agent Studio",
+    "productName": "Delyai Studio",
     "directories": {
       "output": "release"
     },
@@ -138,7 +138,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Motion Agent Studio"
+      "shortcutName": "Delyai Studio"
     }
   }
 }

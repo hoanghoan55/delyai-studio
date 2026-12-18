@@ -1,6 +1,6 @@
-# Contributing to Motion Agent
+# Contributing to Delyai Studio
 
-Thank you for your interest in contributing to **Motion Agent**!
+Thank you for your interest in contributing to **Delyai Studio**!
 
 ## Development Setup
 
