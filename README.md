@@ -1,5 +1,7 @@
 # Delyai Studio — Open-Source AI Video & Motion Graphics Studio
 
+> **English** | [Tiếng Việt](README.vi.md)
+
 **Delyai Studio** turns a text prompt, document, or set of media assets into a fully animated 2D/3D motion-graphics video with synchronized voiceover, background music, sound effects, and 60 fps MP4 export — running **100% locally with your own LLM & TTS API keys (BYOK)**.
 
 > Built with Node.js, React 19, Vite, Three.js, GSAP, D3, Canvas 2D, Lottie, Playwright, and FFmpeg. Licensed under [MIT](LICENSE).
@@ -14,6 +16,7 @@
 - **Self-Checking Creative Agent:** Tool-calling orchestrator that drafts narrative scripts, storyboards, scene code, runs automated layout/text-clipping/overlap validation & visual critic checks, and patches issues automatically before rendering.
 - **Brand Kits, Templates & Media Assets:** Upload images, video clips, PDFs, DOCX, Markdown, or CSV files as grounded source material; save reusable Brand Kits and video style templates.
 - **Direct MP4 Export (Web & Desktop):** Render crisp 16:9 (YouTube), 9:16 (TikTok/Reels/Shorts), or 1:1 (Square) MP4 videos directly from the browser UI or the optional Electron Desktop app.
+- **Bilingual Studio UI:** Defaults to **English** with an instant **EN | VI** toggle in the top navigation bar.
 
 ---
 

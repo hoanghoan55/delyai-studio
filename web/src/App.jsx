@@ -1289,12 +1289,12 @@ export function StudioTopbar({ s, libraryTab, onLibraryTab }) {
     }
   };
 
-  const isEn = s.uiLang === 'en';
+  const isEn = s.uiLang !== 'vi';
   const tx = (vi, en) => (isEn ? en : vi);
 
   return <header className={`studio-globalbar${isElectron ? ' is-electron-titlebar' : ''}`} aria-label={tx('Điều hướng Studio', 'Studio Navigation')}>
     <div className="pd-top-left">
-      <button type="button" className="studio-global-brand" onClick={openStudio} aria-label="Motion Agent Studio">
+      <button type="button" className="studio-global-brand" onClick={openStudio} aria-label="Delyai Studio">
         <DelyaiMark size={26} />
         <span><strong>Delyai Studio</strong><small>{isElectron ? 'Desktop Studio' : 'AI Motion'}</small></span>
       </button>
@@ -1319,21 +1319,21 @@ export function StudioTopbar({ s, libraryTab, onLibraryTab }) {
       <div className="pd-mode-switch pd-seg-mode" role="group" aria-label={tx('Ngôn ngữ giao diện', 'Interface language')}>
         <button
           type="button"
-          className={!isEn ? 'active' : ''}
-          aria-pressed={!isEn}
-          onClick={() => setUiLang('vi')}
-          title="Giao diện Tiếng Việt"
-        >
-          VI
-        </button>
-        <button
-          type="button"
           className={isEn ? 'active' : ''}
           aria-pressed={isEn}
           onClick={() => setUiLang('en')}
           title="English Interface"
         >
           EN
+        </button>
+        <button
+          type="button"
+          className={!isEn ? 'active' : ''}
+          aria-pressed={!isEn}
+          onClick={() => setUiLang('vi')}
+          title="Giao diện Tiếng Việt"
+        >
+          VI
         </button>
       </div>
 

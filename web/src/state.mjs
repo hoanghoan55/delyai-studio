@@ -121,18 +121,22 @@ const initialLiveCode = (() => {
   catch { return true; }
 })();
 const initialUiLang = (() => {
+  let resolved = 'en';
   try {
     if (typeof location !== 'undefined' && location.search) {
       const q = new URLSearchParams(location.search).get('lang');
       if (q === 'en' || q === 'vi') {
         try { localStorage.setItem('ma_ui_lang', q); } catch { /* ignore */ }
-        return q;
+        resolved = q;
+        try { if (typeof document !== 'undefined') document.documentElement.lang = resolved; } catch { /* ignore */ }
+        return resolved;
       }
     }
     const saved = localStorage.getItem('ma_ui_lang');
-    if (saved === 'en' || saved === 'vi') return saved;
+    if (saved === 'en' || saved === 'vi') resolved = saved;
   } catch { /* ignore */ }
-  return 'vi';
+  try { if (typeof document !== 'undefined') document.documentElement.lang = resolved; } catch { /* ignore */ }
+  return resolved;
 })();
 const NOTIF_STORAGE_KEY = 'delyai:studio-notifications-v1';
 const MAX_NOTIFICATIONS = 40;
