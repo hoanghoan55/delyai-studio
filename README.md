@@ -170,6 +170,16 @@ node scripts/secret-scan.mjs
 
 ---
 
+## Support the Project
+
+If **Delyai Studio** is useful to you, consider giving it a ⭐ on GitHub or buying me a coffee via VietQR (supports ZaloPay and 50+ Vietnamese banking apps):
+
+<p align="center">
+  <img src="docs/donate-qr.jpg" alt="Donate QR - NONG HOANG HOAN (VietQR / ZaloPay)" width="260" />
+</p>
+
+---
+
 ## License
 
 This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.

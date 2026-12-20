@@ -170,6 +170,16 @@ node scripts/secret-scan.mjs
 
 ---
 
+## Ủng hộ dự án
+
+Nếu **Delyai Studio** hữu ích với bạn, bạn có thể tặng dự án 1 ⭐ trên GitHub hoặc mời mình ly cà phê qua mã QR bên dưới (hỗ trợ ZaloPay và hơn 50 ứng dụng ngân hàng tại Việt Nam):
+
+<p align="center">
+  <img src="docs/donate-qr.jpg" alt="QR ủng hộ - NONG HOANG HOAN (VietQR / ZaloPay)" width="260" />
+</p>
+
+---
+
 ## Giấy phép (License)
 
 Dự án phát hành theo **Giấy phép MIT** — xem chi tiết tại [LICENSE](LICENSE).
